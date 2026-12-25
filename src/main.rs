@@ -1,0 +1,187 @@
+// LocalPilot 0.5.0 — offline-first local agent TUI.
+// One module split across files with include!:
+//   config · store(SQLite) · context(budget/compaction) · tools(+dynamic exposure) · stream(SSE)
+//   · proc(process-tree runner) · ui · turn loop · slash commands · main
+use anyhow::{anyhow, Context, Result};
+use chrono::Utc;
+use command_group::{CommandGroup, GroupChild};
+use crossterm::{
+    event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
+    execute,
+    terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
+};
+use futures_util::StreamExt;
+use ratatui::{
+    backend::CrosstermBackend,
+    layout::{Constraint, Direction, Layout},
+    style::{Color, Modifier, Style},
+    text::{Line, Span},
+    widgets::{Block, Borders, Paragraph},
+    Terminal,
+};
+use rusqlite::{params, Connection};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::{
+    collections::{BTreeMap, HashSet},
+    fs,
+    io::{self, Read, Seek, SeekFrom},
+    path::{Component, Path, PathBuf},
+    process::{Child, Command, Stdio},
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
+};
+
+type Term = Terminal<CrosstermBackend<io::Stdout>>;
+
+const VERSION: &str = "0.5.0";
+const READ_CHUNK: usize = 8_000;
+const DATA_DIR: &str = "localpilot-data";
+const MAX_TOOL_OUTPUT: usize = 64_000;
+const MAX_LIVE_LINES: usize = 3_000;
+const DEFAULT_TITLE: &str = "LocalPilot session";
+const CHARS_PER_TOKEN_DEFAULT: f32 = 3.0; // conservative; calibrated from server usage when reported
+const CTX_SAFETY_TOKENS: usize = 128;
+
+// ───────────────────────────── config ─────────────────────────────
+#[derive(Clone, Deserialize)]
+#[serde(default)]
+struct Config {
+    endpoint: String,
+    model: String,
+    system_prompt: String,
+    workspace: String,
+    temperature: f32,
+    max_tokens: u32,
+    max_tool_rounds: usize,
+    database: String,
+    command_timeout_secs: u64,
+    server_command: Option<String>,
+    server_args: Option<Vec<String>>,
+    server_working_dir: Option<String>,
+    server_startup_wait_secs: u64,
+    keep_server_alive_after_exit: bool,
+    /// Model context window in tokens. If unset, read from llama-server `/props`, else 4096.
+    context_tokens: Option<usize>,
+    /// "dynamic" (expose tools by relevance) or "all".
+    tool_exposure: String,
+    export_dir: String,
+    /// Abort if the model server sends nothing for this long (prompt processing counts as waiting).
+    model_idle_timeout_secs: u64,
+    /// Extra directories (besides the workspace) the file tools may use.
+    extra_dirs: Vec<String>,
+}
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            endpoint: "http://127.0.0.1:8080/v1".into(),
+            model: "local-model".into(),
+            system_prompt: "You are LocalPilot, a careful local coding and research agent. Use tools only when useful. Work only inside the configured workspace when using file tools. PowerShell commands require explicit user approval. Never claim a tool succeeded unless its result confirms success. Prefer concise answers and small, reversible changes. When running commands, explain their purpose and inspect their actual output and exit code.".into(),
+            workspace: "workspace".into(),
+            temperature: 0.2,
+            max_tokens: 2048,
+            max_tool_rounds: 8,
+            database: "localpilot-data/localpilot.sqlite3".into(),
+            command_timeout_secs: 120,
+            server_command: None,
+            server_args: None,
+            server_working_dir: None,
+            server_startup_wait_secs: 20,
+            keep_server_alive_after_exit: true,
+            context_tokens: None,
+            tool_exposure: "dynamic".into(),
+            export_dir: "localpilot-data/exports".into(),
+            model_idle_timeout_secs: 300,
+            extra_dirs: Vec::new(),
+        }
+    }
+}
+/// Returns the config and an optional warning (a broken file must not be silently ignored).
+fn load_config(path: &str) -> (Config, Option<String>) {
+    match fs::read_to_string(path) {
+        Ok(raw) => match toml::from_str::<Config>(&raw) {
+            Ok(c) => (c, None),
+            Err(e) => (Config::default(), Some(format!("{} is invalid, using defaults: {}", path, e))),
+        },
+        Err(_) => (Config::default(), Some(format!("{} not found, using defaults", path))),
+    }
+}
+
+// ───────────────────────────── messages ─────────────────────────────
+#[derive(Clone, Debug, PartialEq)]
+struct ChatMessage { role: String, content: Option<String>, tool_calls: Option<Value>, tool_call_id: Option<String> }
+impl ChatMessage {
+    fn simple(role: &str, content: impl Into<String>) -> Self { Self { role: role.into(), content: Some(content.into()), tool_calls: None, tool_call_id: None } }
+    fn tool(id: String, content: String) -> Self { Self { role: "tool".into(), content: Some(content), tool_calls: None, tool_call_id: Some(id) } }
+    fn to_value(&self) -> Value {
+        let mut v = json!({"role": self.role});
+        if let Some(c) = &self.content { v["content"] = json!(c); }
+        if let Some(t) = &self.tool_calls { v["tool_calls"] = t.clone(); }
+        if let Some(id) = &self.tool_call_id { v["tool_call_id"] = json!(id); }
+        v
+    }
+    fn from_value(v: &Value) -> Self {
+        Self { role: v["role"].as_str().unwrap_or("user").into(), content: v["content"].as_str().map(str::to_owned), tool_calls: v.get("tool_calls").filter(|t| !t.is_null()).cloned(), tool_call_id: v["tool_call_id"].as_str().map(str::to_owned) }
+    }
+    fn chars(&self) -> usize { self.content.as_ref().map_or(0, |c| c.len()) + self.tool_calls.as_ref().map_or(0, |t| t.to_string().len()) + 24 }
+    fn call_ids(&self) -> Vec<String> {
+        self.tool_calls.as_ref().and_then(|t| t.as_array()).map(|a| a.iter().filter_map(|c| c["id"].as_str().map(str::to_owned)).collect()).unwrap_or_default()
+    }
+}
+
+include!("store.rs");
+include!("context.rs");
+include!("tools.rs");
+include!("model.rs");
+include!("proc.rs");
+include!("ui.rs");
+include!("turn.rs");
+include!("commands.rs");
+include!("server.rs");
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let (config, cfg_warn) = load_config("localpilot.toml");
+    let store = Store::open(&config.database)?;
+    let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
+    let mut managed_server: Option<Child> = None;
+    if !server_ready(&client, &config).await && config.server_command.as_ref().map(|s| !s.trim().is_empty()).unwrap_or(false) {
+        managed_server = maybe_start_managed_server(&config)?;
+        if let Err(e) = wait_for_server(&client, &config, &mut managed_server).await { if let Some(mut p) = managed_server.take() { let _ = p.kill(); } return Err(e); }
+    }
+    let mut notes: Vec<String> = Vec::new();
+    if let Some(w) = cfg_warn { notes.push(format!("[config] {}", w)); }
+    notes.extend(store.notes.iter().cloned());
+    let n_ctx = match config.context_tokens { Some(n) => n, None => match detect_n_ctx(&client, &config).await { Some(n) => { notes.push(format!("[context window {} tokens, read from server /props]", n)); n } None => { notes.push("[context window unknown (server /props unavailable); assuming 4096 — set context_tokens in localpilot.toml]".into()); 4096 } } };
+    if prompt_budget_tokens(n_ctx, config.max_tokens) < 1024 { notes.push(format!("[warning: only ~{} tokens of the {}-token window remain for the prompt; lower max_tokens or raise the server context]", prompt_budget_tokens(n_ctx, config.max_tokens), n_ctx)); }
+    enable_raw_mode()?; let mut stdout = io::stdout(); execute!(stdout, EnterAlternateScreen)?;
+    let mut terminal = Terminal::new(CrosstermBackend::new(stdout))?;
+    let mut app = App::new(config.clone(), store, n_ctx, notes)?;
+    let result = async {
+        loop {
+            draw(&mut terminal, &app)?;
+            if event::poll(Duration::from_millis(100))? {
+                if let Event::Key(key) = event::read()? {
+                    if key.kind != KeyEventKind::Press { continue; }
+                    if is_ctrl_c(&key) { app.quit = true; }
+                    else if key.code == KeyCode::Enter {
+                        let text = app.input.trim().to_string(); app.input.clear(); app.cursor = 0; app.hist_pos = None; if text.is_empty() { continue; }
+                        app.history.push(text.clone());
+                        if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
+                        app.busy = true; app.busy_since = Instant::now(); app.scroll = 0;
+                        if let Err(e) = run_turn(&client, &mut terminal, &mut app, text).await { app.log(format!("[error] {:#}", e)); app.status = "Error — inspect server/configuration".into(); }
+                        app.busy = false; app.live.clear();
+                    } else { edit_key(&mut app, &key); }
+                }
+            }
+            if app.quit { break; }
+        }
+        Ok::<(), anyhow::Error>(())
+    }.await;
+    disable_raw_mode().ok(); execute!(terminal.backend_mut(), LeaveAlternateScreen).ok(); terminal.show_cursor().ok();
+    if let Some(mut proc) = managed_server.take() { if !config.keep_server_alive_after_exit { let _ = proc.kill(); let _ = proc.wait(); } }
+    result
+}
+
+include!("tests.rs");
