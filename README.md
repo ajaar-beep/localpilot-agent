@@ -1,0 +1,84 @@
+# LocalPilot 0.5.0
+
+LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
+
+## What's new in 0.5.0
+
+- Colors per message type (you, assistant, tools, output, errors, approvals, commands) and a READY / WORKING / YOUR APPROVAL badge with elapsed time.
+- Line editing (arrows, Ctrl-arrows, Home/End, Delete), Up/Down history, Ctrl-End jumps to latest output.
+- `/exit`, `/shutdown`, `/delete`, `/undo`, `/workdir`, `/allow`, `/disallow`, `/tools`, `/perm`, `/memory`, `/skill(s)`; `/help` lists all.
+- `workspace_write` and PowerShell now ask by default.
+- Files of any size are read in 8000-byte chunks; listings show sizes.
+- PowerShell now starts in the working directory; the model is told its absolute path.
+- Memory: `localpilot-data/memory.md`. Skills: `localpilot-data/skills/<name>.md`.
+
+Build: GitHub Actions (`.github/workflows/build.yml`) tests and builds the Windows exe; download it from the run's artifacts.
+
+## What's new in 0.4.0
+
+- **Streaming:** SSE token streaming; the TUI keeps redrawing and accepts typing/scroll during generation and during command runs. Ctrl-C cancels a generation (partial text is kept). Transcript now follows the bottom; PgUp/PgDn/End scroll.
+- **Context budgeting/compaction:** window size from `context_tokens` or llama-server `/props` (else 4096 with a warning). Each request is trimmed to fit: old tool output/args are shortened, then whole oldest turns are replaced by a lossy summary folded into the system message. Tool-call/result pairs are never split. Stored history is never modified. Token counts are estimates (3 chars/token, calibrated from server `usage` when reported).
+- **Process-tree cancellation:** commands run in a Job Object (Windows) / process group (Unix) via `command-group`; Ctrl-C, timeout and command end terminate the whole tree. Background processes left attached to a command are terminated when it ends.
+- **Sessions:** `/sessions`, `/resume <n|id>`, `/title`, `/export [md|json] [n|id]`, `/backup [path]`. Startup recovery: integrity check, runs interrupted by a crash marked `interrupted`, dangling tool calls repaired. 0.3.0 databases migrate automatically.
+- **Dynamic tool exposure:** only relevant tool groups (read/write/shell) are sent, chosen by keywords in your message; the model can call `enable_tools` to add more. Sticky until `/clear`, `/new`, `/resume`. `tool_exposure = "all"` restores 0.3.0 behaviour.
+- Control characters/ANSI in output are stripped before display. A broken `localpilot.toml` now produces a visible warning instead of silent defaults.
+
+## User-visible command execution
+
+A PowerShell tool call follows this sequence:
+
+1. LocalPilot prints the exact command in a clearly marked block.
+2. The user approves with `Y` or denies with `N`/Esc. Denied commands are never launched.
+3. During execution, output is displayed with `[stdout]` and `[stderr]` prefixes.
+4. On completion, LocalPilot displays the exit code and elapsed time, stores the execution record, and sends the captured result back to the model.
+5. Ctrl-C during execution requests termination of the managed PowerShell child process.
+
+Output capture is bounded (64 KiB combined per tool call) to avoid unbounded memory growth. Output beyond the cap is discarded after the cap is reached and a notice is shown. The UI transcript retains a bounded recent window; SQLite stores the captured output for tool executions.
+
+## Build and run
+
+1. Build using `LocalPilot-0.4.0-Windows-Build.ipynb` in Google Colab, or build natively with Rust on Windows.
+2. Extract the release archive to a user-writable directory.
+3. Edit `localpilot.toml`.
+4. Either start `llama-server.exe` separately or configure `server_command` and `server_args` for on-demand startup.
+5. Run `localpilot.exe` from Windows Terminal or Command Prompt.
+
+Example external server command:
+
+```powershell
+llama-server.exe -m C:\models\your-model.gguf -c 4096 -t 4 --host 127.0.0.1 --port 8080
+```
+
+Example managed server configuration is included as comments in `localpilot.toml`. The API endpoint must be the base `/v1` URL; LocalPilot checks `/v1/models` for readiness.
+
+## Keys and commands
+
+- Enter: send message
+- Esc: clear the input line (when not awaiting approval)
+- Ctrl-C: quit; while a command is running, request child-process cancellation
+- `/help` lists all commands; session commands are above
+- `/new`: create a new persistent conversation session
+- `/clear`: clear the current model context; prior messages remain in SQLite
+- `Y`: approve the exact displayed PowerShell command
+- `N` or Esc: deny the command
+
+## Storage
+
+Default database: `localpilot-data/localpilot.sqlite3` (relative to the working directory). SQLite is embedded in the executable; there is no database server. The database uses WAL mode. Back up the database after exiting LocalPilot, and preserve any `-wal`/`-shm` files if copying while the program is running. The database may contain sensitive prompts, source snippets, commands, and command output; protect it accordingly.
+
+## Important security limitations
+
+- Approval is not a sandbox. An approved PowerShell command can do anything permitted to the Windows account running LocalPilot. Run as a standard, non-Administrator user.
+- Keep the llama.cpp API bound to `127.0.0.1`; do not expose it to an untrusted network.
+- Workspace path checks are defense-in-depth, not a hardened filesystem sandbox. Avoid concurrent untrusted processes modifying workspace paths or symlinks.
+- A command can have side effects before it is cancelled or times out. Review it before approval.
+- The managed server is launched with the current user's privileges. Do not configure it to run elevated.
+- Tool calling depends on the model's chat template and tool-use training. Some GGUF models may ignore tool instructions or return malformed tool calls.
+
+## Current limitations
+
+- Estimated token counts can be off; if the server rejects a prompt, lower `context_tokens`.
+- `/props` n_ctx may be the total (not per-slot) window when llama-server runs multiple slots; override with `context_tokens`.
+- PowerShell runs non-interactively with stdin closed. Interactive terminal applications are not yet supported; ConPTY support is a future feature.
+- Command output capture is capped at 64 KiB combined per invocation.
+- Verified on Linux only (18 unit tests incl. process-tree kill, plus a mock-server TUI smoke test). The Windows Job Object path and PowerShell execution are NOT tested. The Colab notebook performs a cross-build; a real Windows smoke test is still required.
