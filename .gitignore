@@ -1,0 +1,4 @@
+target/
+localpilot-data/
+workspace/
+*.gguf
