@@ -1,0 +1,30 @@
+# LocalPilot 0.5.0 configuration
+endpoint = "http://127.0.0.1:8080/v1"
+model = "local-model"
+system_prompt = "You are LocalPilot, a careful local coding and research agent. Use tools only when useful. Work only inside the configured workspace when using file tools. PowerShell commands require explicit user approval. Never claim a tool succeeded unless its result confirms success. Prefer concise answers and small, reversible changes. When running commands, explain their purpose and inspect their actual output and exit code."
+workspace = "workspace"
+temperature = 0.2
+max_tokens = 2048
+max_tool_rounds = 8
+
+database = "localpilot-data/localpilot.sqlite3"
+command_timeout_secs = 120
+
+# Optional managed llama.cpp server. Leave server_command unset to use an external server.
+# LocalPilot first checks whether endpoint is already healthy. It only launches this command if needed.
+# Example Windows configuration:
+# server_command = "C:\\llama.cpp\\llama-server.exe"
+# server_args = ["-m", "C:\\models\\your-model.gguf", "-c", "4096", "-t", "4", "--host", "127.0.0.1", "--port", "8080"]
+# server_working_dir = "C:\\llama.cpp"
+server_startup_wait_secs = 60
+keep_server_alive_after_exit = true
+
+# Context window in tokens. Unset = read from llama-server /props, else 4096.
+# context_tokens = 4096
+# "dynamic" exposes tools by relevance (smaller prompt); "all" exposes every tool.
+tool_exposure = "dynamic"
+export_dir = "localpilot-data/exports"
+# Abort if the model server sends nothing for this long.
+model_idle_timeout_secs = 300
+# Extra directories the file tools may use (also settable with /allow).
+# extra_dirs = ["C:\\projects"]
