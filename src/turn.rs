@@ -1,0 +1,162 @@
+// ───────────────────────────── model call (streaming) ─────────────────────────────
+async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &mut App, msgs: &[ChatMessage], tools: &[Value]) -> Result<ModelReply> {
+    let cfg = app.config.clone();
+    let idle = Duration::from_secs(cfg.model_idle_timeout_secs.max(5));
+    let url = format!("{}/chat/completions", cfg.endpoint.trim_end_matches('/'));
+    let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":cfg.max_tokens});
+    if !tools.is_empty() { body["tools"] = json!(tools); body["tool_choice"] = json!("auto"); }
+    let mut reply = ModelReply { content: String::new(), calls: vec![], usage_prompt: None, finish: None, cancelled: false };
+    let resp = match with_ui(client.post(url).json(&body).send(), terminal, app, idle).await? { None => { reply.cancelled = true; return Ok(reply); } Some(r) => r.context("Could not reach local model server")? };
+    let status = resp.status();
+    if !status.is_success() { let t = resp.text().await.unwrap_or_default(); return Err(anyhow!("Model server returned {}: {}", status, t)); }
+    let is_sse = resp.headers().get(reqwest::header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).map(|v| v.contains("event-stream")).unwrap_or(false);
+    if !is_sse { // server ignored stream=true: parse a classic JSON response
+        let text = match with_ui(resp.text(), terminal, app, idle).await? { None => { reply.cancelled = true; return Ok(reply); } Some(t) => t? };
+        let v: Value = serde_json::from_str(&text).context("Invalid API response JSON")?;
+        let m = v["choices"][0]["message"].as_object().ok_or_else(|| anyhow!("Missing assistant message in response"))?;
+        reply.content = m.get("content").and_then(|c| c.as_str()).unwrap_or("").to_string();
+        reply.calls = m.get("tool_calls").and_then(|t| t.as_array()).cloned().unwrap_or_default();
+        reply.usage_prompt = v["usage"]["prompt_tokens"].as_u64();
+        return Ok(reply);
+    }
+    let mut stream = resp.bytes_stream(); let mut acc = StreamAcc::default(); let mut buf: Vec<u8> = Vec::new(); let mut done = false;
+    while !done {
+        let item = match with_ui(stream.next(), terminal, app, idle).await? { None => { reply.cancelled = true; break; } Some(i) => i };
+        let Some(chunk) = item else { break };
+        buf.extend_from_slice(&chunk.context("Model stream interrupted")?);
+        for line in split_lines(&mut buf) {
+            match acc.feed(&line)? { Feed::Done => { done = true; } Feed::Text => { app.live = acc.content.clone(); app.status = format!("Model is writing… ({} chars)", acc.content.chars().count()); } Feed::Thought => { app.status = format!("Model reasoning… ({} chars)", acc.reasoning_chars); } Feed::Skip => {} }
+        }
+        if !acc.calls.is_empty() && acc.content.is_empty() { app.status = "Model is composing a tool call…".into(); }
+    }
+    if !buf.is_empty() { let _ = acc.feed(String::from_utf8_lossy(&buf).trim()); }
+    reply.calls = acc.tool_calls(app.messages.len());
+    reply.content = acc.content; reply.usage_prompt = acc.usage_prompt; reply.finish = acc.finish;
+    Ok(reply)
+}
+
+// ───────────────────────────── turn loop ─────────────────────────────
+struct UiHost<'a> { terminal: &'a mut Term, app: &'a mut App, partial: [String; 2] }
+impl Host for UiHost<'_> {
+    fn data(&mut self, stream: &'static str, bytes: &[u8]) {
+        let i = if stream == "stdout" { 0 } else { 1 };
+        self.partial[i].push_str(&String::from_utf8_lossy(bytes));
+        while let Some(p) = self.partial[i].find('\n') { let line: String = self.partial[i].drain(..=p).collect(); self.app.log(format!("[{}] {}", stream, line.trim_end())); }
+    }
+    fn tick(&mut self) -> Result<bool> { pump_ui(self.terminal, self.app) }
+}
+fn wait_for_approval(terminal: &mut Term, app: &mut App) -> Result<bool> {
+    loop {
+        draw(terminal, app)?;
+        if event::poll(Duration::from_millis(100))? { if let Event::Key(k) = event::read()? { if k.kind != KeyEventKind::Press { continue; } match k.code {
+            KeyCode::Char('y') | KeyCode::Char('Y') if !k.modifiers.contains(KeyModifiers::CONTROL) => return Ok(true),
+            KeyCode::Char('n') | KeyCode::Char('N') | KeyCode::Esc => return Ok(false),
+            KeyCode::Char('c') if k.modifiers.contains(KeyModifiers::CONTROL) => return Ok(false),
+            KeyCode::PageUp => app.scroll = app.scroll.saturating_add(10),
+            KeyCode::PageDown => app.scroll = app.scroll.saturating_sub(10),
+            _ => {}
+        } } }
+    }
+}
+async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, user_text: String) -> Result<()> {
+    app.log(format!("You: {}", user_text)); app.store.auto_title(&user_text)?; app.push_message(ChatMessage::simple("user", user_text.clone()))?;
+    for g in groups_for_text(&user_text) { app.enabled.insert(g.to_string()); }
+    let rounds = app.config.max_tool_rounds.min(12);
+    for round in 0..=rounds {
+        let tools = app.tools(); let env = app.environment(); let tools_chars = serde_json::to_string(&tools)?.len() + env.len();
+        let (mut ctx, info) = build_context(&app.messages, app.budget_chars(tools_chars));
+        if let Some(first) = ctx.iter_mut().find(|m| m.role == "system") { first.content = Some(format!("{}{}", first.content.clone().unwrap_or_default(), env)); }
+        app.ctx_tokens = est_tokens(info.chars + tools_chars, app.cpt);
+        if info.dropped_groups > 0 { app.log(format!("[context compacted: {} older turn(s) summarized away to fit {} tokens]", info.dropped_groups, app.n_ctx)); }
+        else if info.elided { app.log("[context compacted: old tool output shortened]"); }
+        if info.overflow { app.log("[warning: context still exceeds the budget; raise the server -c / context_tokens or lower max_tokens]"); }
+        app.status = format!("Waiting for model (round {})", round + 1); app.busy_since = Instant::now(); app.live.clear(); draw(terminal, app)?;
+        let sent_chars = info.chars + tools_chars;
+        let reply = call_model_stream(client, terminal, app, &ctx, &tools).await;
+        let reply = match reply { Ok(r) => r, Err(e) => { app.live.clear(); return Err(e); } };
+        app.live.clear();
+        if let Some(p) = reply.usage_prompt { if p > 0 { app.cpt = (0.5 * app.cpt + 0.5 * (sent_chars as f32 / p as f32)).clamp(1.5, 6.0); app.ctx_tokens = p as usize; } }
+        if reply.cancelled {
+            if !reply.content.trim().is_empty() { app.log(format!("Assistant: {}", reply.content)); app.push_message(ChatMessage::simple("assistant", format!("{}\n[generation cancelled by user]", reply.content)))?; }
+            app.log("[generation cancelled]"); app.status = "Cancelled".into(); return Ok(());
+        }
+        let calls = reply.calls; let content = reply.content;
+        let mut assistant = ChatMessage::simple("assistant", content.clone()); if !calls.is_empty() { assistant.tool_calls = Some(Value::Array(calls.clone())); } app.push_message(assistant)?;
+        if !content.trim().is_empty() { app.log(format!("Assistant: {}", content)); }
+        if reply.finish.as_deref() == Some("length") { app.log("[model stopped at max_tokens/context limit; output may be cut off]"); }
+        if calls.is_empty() { app.status = "Ready".into(); return Ok(()); }
+        if round == rounds {
+            for c in &calls { app.push_message(ChatMessage::tool(c["id"].as_str().unwrap_or("").to_string(), "Not executed: tool-call round limit reached.".into()))?; }
+            app.log("[agent stopped: maximum tool-call rounds reached]"); app.status = "Tool-call limit reached".into(); return Ok(());
+        }
+        for call in calls {
+            let id = call["id"].as_str().unwrap_or("").to_string(); let name = call["function"]["name"].as_str().unwrap_or("").to_string();
+            let args: Value = serde_json::from_str(call["function"]["arguments"].as_str().unwrap_or("{}")).unwrap_or_else(|e| json!({"_parse_error": e.to_string()}));
+            let exposed = name == "enable_tools" || name == "skill_load" || app.config.tool_exposure == "all" || tool_group(&name).map_or(true, |g| app.enabled.contains(g));
+            if !exposed {
+                let msg = format!("Tool '{}' is not enabled. Call enable_tools with groups [\"{}\"] first.", name, tool_group(&name).unwrap_or("read"));
+                app.log(format!("[tool blocked: {}]", msg)); app.store.begin_tool(&id, &name, None, None, "not_enabled")?; app.push_message(ChatMessage::tool(id, msg))?; continue;
+            }
+            app.status = format!("Using tool: {}", name);
+            if app.perm(&name) == "deny" {
+                app.log(format!("[tool blocked: {} is denied by /perm]", name)); app.store.begin_tool(&id, &name, None, Some(false), "denied")?; app.push_message(ChatMessage::tool(id, "Tool is disabled by the user.".into()))?; continue;
+            }
+            if name == "skill_load" {
+                let n = args["name"].as_str().unwrap_or("");
+                let out = skill_body(n).unwrap_or_else(|e| format!("Tool error: {}", e));
+                app.log(format!("[skill] {} loaded by model", n)); app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, out))?; continue;
+            }
+            if name == "enable_tools" {
+                let mut ok = Vec::new();
+                for g in args["groups"].as_array().into_iter().flatten().filter_map(|g| g.as_str()) { let g = tool_group(g).unwrap_or(g); if GROUPS.iter().any(|(n, _)| *n == g) { app.enabled.insert(g.to_string()); ok.push(g.to_string()); } }
+                let msg = if ok.is_empty() { "No valid groups. Valid: read, write, shell.".to_string() } else { format!("Enabled: {}. They are available from the next step.", ok.join(", ")) };
+                app.log(format!("[enable_tools] {}", msg)); let rid = app.store.begin_tool(&id, &name, None, None, "running")?; app.store.finish_tool(rid, &msg, "", Some(0), 0, "completed")?; app.push_message(ChatMessage::tool(id, msg))?; continue;
+            }
+            if name == "powershell" {
+                let command = args["command"].as_str().unwrap_or("(missing command)").to_string();
+                app.log("┌── EXACT POWERSHELL COMMAND REQUESTED BY MODEL ──┐"); for line in command.lines() { app.log(format!("│ {}", line)); } app.log("└─────────────────────────────────────────────────┘");
+                let approved = app.perm(&name) == "allow" || { app.approval = Some(command.clone()); app.status = "Review exact command".into(); app.scroll = 0; let a = wait_for_approval(terminal, app)?; app.approval = None; app.busy_since = Instant::now(); a };
+                if !approved {
+                    app.log("[command denied by user; nothing was executed]"); app.store.begin_tool(&id, &name, Some(&command), Some(false), "denied")?;
+                    app.push_message(ChatMessage::tool(id, "User denied this exact command. It was not executed.".into()))?; continue;
+                }
+                let rid = app.store.begin_tool(&id, &name, Some(&command), Some(true), "running")?;
+                app.status = "Command running — Ctrl-C cancels the whole process tree".into(); app.log("[process started; live output follows]");
+                let timeout = Duration::from_secs(app.config.command_timeout_secs.max(1));
+                let run = powershell_command(&command).and_then(|mut cmd| { cmd.current_dir(plain(&workspace_root(&app.config)?)); let mut host = UiHost { terminal, app, partial: [String::new(), String::new()] }; let r = run_group(cmd, timeout, &mut host); for (i, s) in ["stdout", "stderr"].iter().enumerate() { if !host.partial[i].is_empty() { let p = std::mem::take(&mut host.partial[i]); host.app.log(format!("[{}] {}", s, p)); } } r });
+                match run {
+                    Ok(r) => {
+                        let (out, err) = (String::from_utf8_lossy(&r.stdout).to_string(), String::from_utf8_lossy(&r.stderr).to_string());
+                        if r.truncated { app.log("[output capture limit reached; remaining process output was discarded]"); }
+                        if r.leftover_killed { app.log("[background processes still attached to the command were terminated]"); }
+                        app.log(format!("[process status: {}; exit code: {}; duration: {} ms]", r.status, r.code.map(|v| v.to_string()).unwrap_or_else(|| "unavailable".into()), r.ms));
+                        app.store.finish_tool(rid, &out, &err, r.code, r.ms, r.status)?;
+                        let result = format!("stdout:\n{}\nstderr:\n{}\nexit_code: {}\nexecution_status: {}\nduration_ms: {}{}", out, err, r.code.map(|v| v.to_string()).unwrap_or_else(|| "unavailable".into()), r.status, r.ms, if r.truncated { "\noutput_truncated: true" } else { "" });
+                        app.log("[captured command result delivered to model]"); app.push_message(ChatMessage::tool(id, truncate(result)))?;
+                    }
+                    Err(e) => { let msg = e.to_string(); app.store.finish_tool(rid, "", &msg, None, 0, "spawn_failed")?; app.log(format!("[command failed to start] {}", msg)); app.push_message(ChatMessage::tool(id, format!("Command execution failed: {}", msg)))?; }
+                }
+            } else {
+                app.log(format!("[tool request] {} {}", name, head(&args.to_string(), 300)));
+                if app.perm(&name) == "ask" {
+                    let target = resolve(&app.config, args["path"].as_str().unwrap_or("")).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string());
+                    let preview = head(args["content"].as_str().unwrap_or(""), 600).to_string();
+                    app.log(format!("[APPROVAL NEEDED] {} → {}\n{}", name, target, preview));
+                    app.approval = Some(target); app.status = "Review the request".into(); app.scroll = 0;
+                    let ok = wait_for_approval(terminal, app)?; app.approval = None; app.busy_since = Instant::now();
+                    if !ok { app.log("[command denied by user; nothing was done]"); app.store.begin_tool(&id, &name, None, Some(false), "denied")?; app.push_message(ChatMessage::tool(id, "User denied this request. Nothing was done.".into()))?; continue; }
+                }
+                let start = Instant::now();
+                let rid = app.store.begin_tool(&id, &name, None, None, "running")?;
+                let output = match execute_non_shell(&app.config, &name, &args) {
+                    Ok(s) => { app.log(format!("[tool result: {}]\n{}", name, s)); app.store.finish_tool(rid, &s, "", Some(0), start.elapsed().as_millis(), "completed")?; s }
+                    Err(e) => { let msg = e.to_string(); app.log(format!("[tool error: {}] {}", name, msg)); app.store.finish_tool(rid, "", &msg, None, start.elapsed().as_millis(), "failed")?; format!("Tool error: {}", msg) }
+                };
+                app.push_message(ChatMessage::tool(id, truncate(output)))?;
+            }
+            app.status = "Tool result delivered; continuing".into(); draw(terminal, app)?;
+        }
+    }
+    Ok(())
+}
+
