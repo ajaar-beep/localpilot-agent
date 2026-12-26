@@ -121,7 +121,7 @@ mod tests {
     }
     #[cfg(unix)] #[test] fn proc_output_cap() {
         let mut h = Mock { cancel_after: None, t0: Instant::now(), got: vec![] };
-        let r = run_group(sh("head -c 200000 /dev/zero | tr '\\0' a"), Duration::from_secs(20), &mut h).unwrap(); assert!(r.truncated && r.stdout.len() == MAX_TOOL_OUTPUT);
+        let r = run_group(sh("dd if=/dev/zero bs=1000 count=200 2>/dev/null | tr '\\0' a"), Duration::from_secs(20), &mut h).unwrap(); assert!(r.truncated && r.stdout.len() == MAX_TOOL_OUTPUT);
     }
 }
 
