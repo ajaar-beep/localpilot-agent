@@ -35,11 +35,12 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.6.0";
+const VERSION: &str = "0.7.0";
+const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
 const MAX_TOOL_OUTPUT: usize = 64_000;
-const MAX_LIVE_LINES: usize = 3_000;
+const MAX_LIVE_LINES: usize = 20_000;
 const DEFAULT_TITLE: &str = "LocalPilot session";
 const CHARS_PER_TOKEN_DEFAULT: f32 = 3.0; // conservative; calibrated from server usage when reported
 const CTX_SAFETY_TOKENS: usize = 128;
@@ -48,6 +49,9 @@ const CTX_SAFETY_TOKENS: usize = 128;
 #[derive(Clone, Deserialize)]
 #[serde(default)]
 struct Config {
+    /// llama-server repetition controls; sent to local endpoints only, when set.
+    repeat_penalty: Option<f32>,
+    dry_multiplier: Option<f32>,
     skills_dir: String,
     /// Name of the environment variable holding the API key (never the key itself).
     api_key_env: Option<String>,
@@ -102,6 +106,8 @@ impl Default for Config {
             export_dir: "localpilot-data/exports".into(),
             model_idle_timeout_secs: 300,
             extra_dirs: Vec::new(),
+            repeat_penalty: None,
+            dry_multiplier: None,
             skills_dir: "skills".into(),
             api_key_env: None,
             profiles: BTreeMap::new(),
@@ -146,6 +152,7 @@ include!("context.rs");
 include!("tools.rs");
 include!("model.rs");
 include!("proc.rs");
+include!("guard.rs");
 include!("ui.rs");
 include!("turn.rs");
 include!("commands.rs");
@@ -176,7 +183,9 @@ async fn main() -> Result<()> {
                 if let Event::Key(key) = event::read()? {
                     if key.kind != KeyEventKind::Press { continue; }
                     if is_ctrl_c(&key) { app.quit = true; }
-                    else if key.code == KeyCode::Enter {
+                    else if key.code == KeyCode::Enter && !key.modifiers.contains(KeyModifiers::ALT) {
+                        // More key presses already queued means this Enter is part of a paste.
+                        if let Some(next) = next_press()? { edit_key(&mut app, &key); if is_ctrl_c(&next) { app.quit = true; } else { edit_key(&mut app, &next); } continue; }
                         let text = app.input.trim().to_string(); app.input.clear(); app.cursor = 0; app.hist_pos = None; if text.is_empty() { continue; }
                         app.history.push(text.clone());
                         let mut text = text;
@@ -186,10 +195,21 @@ async fn main() -> Result<()> {
                             if let Some(bad) = names.iter().find(|n| skill_body(&app.config, n).is_err()) { app.log(format!("[error] No skill '{}'", bad)); continue; }
                             app.once = names; text = msg.trim().to_string();
                         }
+                        if let Some(rest) = text.strip_prefix("/paste ") {
+                            let (file, instruction) = rest.trim().split_once(' ').unwrap_or((rest.trim(), ""));
+                            let done = match fs::read_to_string(workspace_root(&app.config)?.join(file.trim_matches('"'))) {
+                                Ok(body) => run_parts(&client, &mut terminal, &mut app, instruction, &body).await,
+                                Err(e) => Err(anyhow!("Cannot read {}: {}", file, e)),
+                            };
+                            if let Err(e) = done { app.log(format!("[error] {:#}", e)); }
+                            app.once.clear(); continue;
+                        }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
-                        app.busy = true; app.busy_since = Instant::now(); app.scroll = 0;
-                        if let Err(e) = run_turn(&client, &mut terminal, &mut app, text).await { app.log(format!("[error] {:#}", e)); app.status = "Error — inspect server/configuration".into(); }
-                        app.busy = false; app.live.clear(); app.once.clear();
+                        let limit = app.chunk_chars();
+                        if text.len() > limit {
+                            if let Err(e) = run_parts(&client, &mut terminal, &mut app, "", &text).await { app.log(format!("[error] {:#}", e)); }
+                        } else { run_one(&client, &mut terminal, &mut app, text).await; }
+                        app.once.clear();
                     } else { edit_key(&mut app, &key); }
                 }
             }

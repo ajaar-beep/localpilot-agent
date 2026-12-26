@@ -46,7 +46,7 @@ struct App {
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
     config: Config, store: Store, approval: Option<String>,
-    live: String, scroll: usize, enabled: HashSet<String>, skills: Vec<String>, once: Vec<String>, profile: String, home: (Config, usize), n_ctx: usize, cpt: f32, ctx_tokens: usize,
+    live: String, scroll: usize, enabled: HashSet<String>, skills: Vec<String>, once: Vec<String>, stats: Stats, profile: String, home: (Config, usize), n_ctx: usize, cpt: f32, ctx_tokens: usize,
 }
 impl App {
     fn new(mut config: Config, store: Store, n_ctx: usize, notes: Vec<String>) -> Result<Self> {
@@ -54,7 +54,7 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let mut app = Self { stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · PgUp/PgDn scroll · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
@@ -64,7 +64,7 @@ impl App {
     fn log(&mut self, s: impl Into<String>) {
         let s: String = s.into();
         let k = kind_of(&s, Kind::Plain);
-        for l in clean(&s).split('\n') { self.lines.push((k, l.to_string())); }
+        for l in clean(&s).split('\n') { self.lines.push((k, l.to_string())); if self.scroll > 0 { self.scroll += 1; } }
         if self.lines.len() > MAX_LIVE_LINES { let excess = self.lines.len() - MAX_LIVE_LINES; self.lines.drain(0..excess); }
     }
     fn reload(&mut self) -> Result<()> {
@@ -94,6 +94,8 @@ impl App {
         for n in self.active_skills() { if let Ok(body) = skill_body(&self.config, &n) { s.push_str(&format!("\nSkill {}:\n{}", n, body)); } }
         s
     }
+    /// Largest single message: about half of the prompt budget.
+    fn chunk_chars(&self) -> usize { ((prompt_budget_tokens(self.n_ctx, self.config.max_tokens) as f32 * self.cpt) as usize / 2).clamp(1_000, 24_000) }
     fn default_skills(&self) -> Vec<String> { self.store.setting("default_skills").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default() }
     /// Defaults + session + this-message skills, without duplicates.
     fn active_skills(&self) -> Vec<String> {
@@ -146,9 +148,10 @@ fn skill_body(cfg: &Config, name: &str) -> Result<String> {
 fn byte_at(s: &str, chars: usize) -> usize { s.char_indices().nth(chars).map_or(s.len(), |(i, _)| i) }
 fn draw(terminal: &mut Term, app: &App) -> Result<()> {
     terminal.draw(|f| {
-        let chunks = Layout::default().direction(Direction::Vertical).constraints([Constraint::Min(4), Constraint::Length(3), Constraint::Length(1)]).split(f.area());
+        let input_rows = app.input.split('\n').count().min(6) as u16;
+        let chunks = Layout::default().direction(Direction::Vertical).constraints([Constraint::Min(4), Constraint::Length(input_rows + 2), Constraint::Length(1)]).split(f.area());
         let w = (chunks[0].width.saturating_sub(2) as usize).max(1); let h = chunks[0].height.saturating_sub(2) as usize;
-        let mut src: Vec<(Kind, String)> = app.lines.iter().rev().take(600).rev().cloned().collect();
+        let mut src: Vec<(Kind, String)> = app.lines.iter().rev().take(app.scroll + h + 1).rev().cloned().collect();
         if !app.live.is_empty() { let live = clean(&format!("Assistant: {}", app.live)); src.extend(live.split('\n').map(|l| (Kind::Agent, l.to_string()))); }
         let mut rows: Vec<(Kind, String)> = Vec::new();
         for (k, l) in &src { for r in wrap_rows(std::slice::from_ref(l), w) { rows.push((*k, r)); } }
@@ -163,10 +166,12 @@ fn draw(terminal: &mut Term, app: &App) -> Result<()> {
             else if app.busy { (format!("{} WORKING {}s", spin, secs), Color::Magenta, " Working… (you can type; Ctrl-C cancels) ") }
             else { ("● READY".to_string(), Color::Green, " Message ") };
         let iw = (chunks[1].width.saturating_sub(2) as usize).max(1);
-        let off = app.cursor.saturating_sub(iw.saturating_sub(1));
-        let shown: String = app.input.chars().skip(off).take(iw).collect();
+        let before: String = app.input.chars().take(app.cursor).collect();
+        let row = before.matches('\n').count(); let col = before.rsplit('\n').next().unwrap_or("").chars().count();
+        let top = row.saturating_sub(input_rows as usize - 1); let off = col.saturating_sub(iw.saturating_sub(1));
+        let shown: Vec<Line> = app.input.split('\n').enumerate().skip(top).take(input_rows as usize).map(|(i, l)| Line::from(l.chars().skip(if i == row { off } else { 0 }).take(iw).collect::<String>())).collect();
         f.render_widget(Paragraph::new(shown).block(Block::default().title(title).borders(Borders::ALL).border_style(Style::default().fg(color))), chunks[1]);
-        f.set_cursor_position((chunks[1].x + 1 + (app.cursor - off) as u16, chunks[1].y + 1));
+        f.set_cursor_position((chunks[1].x + 1 + (col - off) as u16, chunks[1].y + 1 + (row - top) as u16));
         let tools: Vec<&str> = GROUPS.iter().filter(|(g, _)| app.config.tool_exposure == "all" || app.enabled.contains(*g)).map(|(g, _)| *g).collect();
         f.render_widget(Paragraph::new(Line::from(vec![Span::styled(format!(" {} ", badge), Style::default().fg(Color::Black).bg(color).add_modifier(Modifier::BOLD)), Span::styled(if online { format!(" ONLINE: {} ", app.profile) } else { String::new() }, Style::default().fg(Color::White).bg(Color::Red).add_modifier(Modifier::BOLD)), Span::raw(format!(" {} | ctx ~{}/{} | tools: {} ", app.status, app.ctx_tokens, app.n_ctx, if tools.is_empty() { "-".to_string() } else { tools.join("+") }))])), chunks[2]);
     })?; Ok(())
@@ -177,6 +182,9 @@ fn edit_key(app: &mut App, k: &KeyEvent) -> bool {
     let len = app.input.chars().count(); app.cursor = app.cursor.min(len);
     let chars: Vec<char> = app.input.chars().collect();
     match k.code {
+        // Newline: Alt+Enter, Ctrl+J, or Enter inside a paste (the caller only passes those here).
+        KeyCode::Enter => { let i = byte_at(&app.input, app.cursor); app.input.insert(i, '\n'); app.cursor += 1; }
+        KeyCode::Char('j') if ctrl => { let i = byte_at(&app.input, app.cursor); app.input.insert(i, '\n'); app.cursor += 1; }
         KeyCode::Char(c) if !ctrl || alt => { let i = byte_at(&app.input, app.cursor); app.input.insert(i, c); app.cursor += 1; } // ctrl+alt = AltGr
         KeyCode::Backspace => { if app.cursor > 0 { app.cursor -= 1; let i = byte_at(&app.input, app.cursor); app.input.remove(i); } }
         KeyCode::Delete => { if app.cursor < len { let i = byte_at(&app.input, app.cursor); app.input.remove(i); } }
@@ -204,6 +212,10 @@ fn edit_key(app: &mut App, k: &KeyEvent) -> bool {
         _ => return false,
     }
     true
+}
+fn next_press() -> Result<Option<KeyEvent>> {
+    while event::poll(Duration::from_millis(15))? { if let Event::Key(k) = event::read()? { if k.kind == KeyEventKind::Press { return Ok(Some(k)); } } }
+    Ok(None)
 }
 fn is_ctrl_c(k: &KeyEvent) -> bool { k.kind == KeyEventKind::Press && k.code == KeyCode::Char('c') && k.modifiers.contains(KeyModifiers::CONTROL) }
 /// Drains pending input while a long operation runs. Returns true if the user pressed Ctrl-C.

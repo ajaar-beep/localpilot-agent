@@ -1,5 +1,7 @@
 // ───────────────────────────── slash commands ─────────────────────────────
 const HELP: &[&str] = &[
+    "  Alt+Enter new line · /paste <file> [instruction] sends a big file in parts",
+    "  /stats · /task [text|clear]   token totals · pin the current task",
     "  /exit, /quit          leave LocalPilot",
     "  /shutdown             stop the model server",
     "  /new · /clear         new session · empty the model context",
@@ -27,6 +29,12 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
     match cmd {
         "/help" => for l in HELP { app.log(*l); },
         "/exit" | "/quit" => app.quit = true,
+        "/stats" => { let s = &app.stats; let line = format!("[since launch: {} requests · {} tokens in · {} out · {:.0}s waiting and generating]", s.requests, s.prompt, s.output, s.seconds); app.log(line); }
+        "/task" => {
+            let key = format!("task.{}", app.store.session_id);
+            if arg == "clear" { app.store.set_setting(&key, "")?; } else if !arg.is_empty() { app.store.set_setting(&key, arg)?; }
+            let now = app.store.setting(&key).unwrap_or_default(); app.log(format!("[pinned task: {}]", if now.is_empty() { "none".to_string() } else { now }));
+        }
         "/shutdown" => {
             if let Some(mut p) = server.take() { if confirm(app, terminal, "Stop the model server LocalPilot started?".into())? { p.kill()?; let _ = p.wait(); app.log("[model server stopped]"); } else { *server = Some(p); } }
             else {
