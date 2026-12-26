@@ -6,7 +6,9 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
     let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":cfg.max_tokens});
     if !tools.is_empty() { body["tools"] = json!(tools); body["tool_choice"] = json!("auto"); }
     let mut reply = ModelReply { content: String::new(), calls: vec![], usage_prompt: None, finish: None, cancelled: false };
-    let resp = match with_ui(client.post(url).json(&body).send(), terminal, app, idle).await? { None => { reply.cancelled = true; return Ok(reply); } Some(r) => r.context("Could not reach local model server")? };
+    let mut req = client.post(url).json(&body);
+    if let Some(key) = cfg.api_key_env.as_ref().and_then(|k| std::env::var(k).ok()) { req = req.bearer_auth(key); }
+    let resp = match with_ui(req.send(), terminal, app, idle).await? { None => { reply.cancelled = true; return Ok(reply); } Some(r) => r.context("Could not reach local model server")? };
     let status = resp.status();
     if !status.is_success() { let t = resp.text().await.unwrap_or_default(); return Err(anyhow!("Model server returned {}: {}", status, t)); }
     let is_sse = resp.headers().get(reqwest::header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).map(|v| v.contains("event-stream")).unwrap_or(false);
@@ -103,7 +105,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             }
             if name == "skill_load" {
                 let n = args["name"].as_str().unwrap_or("");
-                let out = skill_body(n).unwrap_or_else(|e| format!("Tool error: {}", e));
+                let out = skill_body(&app.config, n).unwrap_or_else(|e| format!("Tool error: {}", e));
                 app.log(format!("[skill] {} loaded by model", n)); app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, out))?; continue;
             }
             if name == "enable_tools" {
@@ -123,7 +125,9 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                 let rid = app.store.begin_tool(&id, &name, Some(&command), Some(true), "running")?;
                 app.status = "Command running — Ctrl-C cancels the whole process tree".into(); app.log("[process started; live output follows]");
                 let timeout = Duration::from_secs(app.config.command_timeout_secs.max(1));
-                let run = powershell_command(&command).and_then(|mut cmd| { cmd.current_dir(plain(&workspace_root(&app.config)?)); let mut host = UiHost { terminal, app, partial: [String::new(), String::new()] }; let r = run_group(cmd, timeout, &mut host); for (i, s) in ["stdout", "stderr"].iter().enumerate() { if !host.partial[i].is_empty() { let p = std::mem::take(&mut host.partial[i]); host.app.log(format!("[{}] {}", s, p)); } } r });
+                let run = powershell_command(&command).and_then(|mut cmd| { cmd.current_dir(plain(&workspace_root(&app.config)?));
+                    // Keep API keys out of model-requested commands.
+                    for k in app.home.0.profiles.values().filter_map(|p| p.api_key_env.as_ref()).chain(app.home.0.api_key_env.as_ref()) { cmd.env_remove(k); } let mut host = UiHost { terminal, app, partial: [String::new(), String::new()] }; let r = run_group(cmd, timeout, &mut host); for (i, s) in ["stdout", "stderr"].iter().enumerate() { if !host.partial[i].is_empty() { let p = std::mem::take(&mut host.partial[i]); host.app.log(format!("[{}] {}", s, p)); } } r });
                 match run {
                     Ok(r) => {
                         let (out, err) = (String::from_utf8_lossy(&r.stdout).to_string(), String::from_utf8_lossy(&r.stderr).to_string());
