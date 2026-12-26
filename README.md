@@ -2,6 +2,11 @@
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
 
+## What's new in 0.6.0
+
+- **Skills:** `skills/<category>/<name>/SKILL.md` ([Agent Skills](https://agentskills.io/specification) format). `/skills [category]`, `/skill load|unload|default <name>`, `/use a,b <message>`. The bundled skills are original short texts; several topics follow [obra/superpowers](https://github.com/obra/superpowers).
+- **Model profiles:** `[profiles.<name>]` in `localpilot.toml`, `/model <name>`. Online profiles need HTTPS, an API key in an environment variable, and a confirmation; there is no automatic fallback, and each start is local. Everything in the conversation is sent to the provider.
+
 ## What's new in 0.5.0
 
 - Colors per message type (you, assistant, tools, output, errors, approvals, commands) and a READY / WORKING / YOUR APPROVAL badge with elapsed time.

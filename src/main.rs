@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.5.0";
+const VERSION: &str = "0.6.0";
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
 const MAX_TOOL_OUTPUT: usize = 64_000;
@@ -48,6 +48,10 @@ const CTX_SAFETY_TOKENS: usize = 128;
 #[derive(Clone, Deserialize)]
 #[serde(default)]
 struct Config {
+    skills_dir: String,
+    /// Name of the environment variable holding the API key (never the key itself).
+    api_key_env: Option<String>,
+    profiles: BTreeMap<String, Profile>,
     endpoint: String,
     model: String,
     system_prompt: String,
@@ -72,6 +76,10 @@ struct Config {
     /// Extra directories (besides the workspace) the file tools may use.
     extra_dirs: Vec<String>,
 }
+#[derive(Clone, Deserialize, Default)]
+#[serde(default)]
+struct Profile { endpoint: String, model: String, api_key_env: Option<String>, context_tokens: Option<usize>, max_tokens: Option<u32> }
+fn is_local(endpoint: &str) -> bool { reqwest::Url::parse(endpoint).ok().and_then(|u| u.host_str().map(|h| matches!(h, "127.0.0.1" | "localhost" | "[::1]"))).unwrap_or(false) }
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -94,6 +102,9 @@ impl Default for Config {
             export_dir: "localpilot-data/exports".into(),
             model_idle_timeout_secs: 300,
             extra_dirs: Vec::new(),
+            skills_dir: "skills".into(),
+            api_key_env: None,
+            profiles: BTreeMap::new(),
         }
     }
 }
@@ -168,10 +179,17 @@ async fn main() -> Result<()> {
                     else if key.code == KeyCode::Enter {
                         let text = app.input.trim().to_string(); app.input.clear(); app.cursor = 0; app.hist_pos = None; if text.is_empty() { continue; }
                         app.history.push(text.clone());
+                        let mut text = text;
+                        if let Some(rest) = text.strip_prefix("/use ") {
+                            let Some((names, msg)) = rest.trim().split_once(' ') else { app.log("[error] Usage: /use <name,name> <message>"); continue };
+                            let names: Vec<String> = names.split(',').map(str::to_string).collect();
+                            if let Some(bad) = names.iter().find(|n| skill_body(&app.config, n).is_err()) { app.log(format!("[error] No skill '{}'", bad)); continue; }
+                            app.once = names; text = msg.trim().to_string();
+                        }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
                         app.busy = true; app.busy_since = Instant::now(); app.scroll = 0;
                         if let Err(e) = run_turn(&client, &mut terminal, &mut app, text).await { app.log(format!("[error] {:#}", e)); app.status = "Error — inspect server/configuration".into(); }
-                        app.busy = false; app.live.clear();
+                        app.busy = false; app.live.clear(); app.once.clear();
                     } else { edit_key(&mut app, &key); }
                 }
             }

@@ -46,14 +46,15 @@ struct App {
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
     config: Config, store: Store, approval: Option<String>,
-    live: String, scroll: usize, enabled: HashSet<String>, skills: Vec<String>, n_ctx: usize, cpt: f32, ctx_tokens: usize,
+    live: String, scroll: usize, enabled: HashSet<String>, skills: Vec<String>, once: Vec<String>, profile: String, home: (Config, usize), n_ctx: usize, cpt: f32, ctx_tokens: usize,
 }
 impl App {
     fn new(mut config: Config, store: Store, n_ctx: usize, notes: Vec<String>) -> Result<Self> {
         if let Some(w) = store.setting("workspace") { if Path::new(&w).is_dir() { config.workspace = w; } }
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
-        let mut app = Self { input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let home = (config.clone(), n_ctx);
+        let mut app = Self { once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · PgUp/PgDn scroll · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
@@ -80,7 +81,7 @@ impl App {
     fn tools(&self) -> Vec<Value> {
         let mut v = exposed_tools(&self.enabled, self.config.tool_exposure == "all");
         v.retain(|t| self.perm(t["function"]["name"].as_str().unwrap_or("")) != "deny");
-        let names = skill_names();
+        let names: Vec<String> = skills(&self.config).into_iter().map(|s| s.name).collect();
         if !names.is_empty() { v.push(json!({"type":"function","function":{"name":"skill_load","description":format!("Load instructions for a skill. Available: {}", names.join(", ")),"parameters":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}}})); }
         v
     }
@@ -90,8 +91,28 @@ impl App {
         let mut s = format!("\n\nEnvironment: OS={}. Working directory: {}\nRelative paths in file tools and PowerShell resolve from it; prefer relative paths.", std::env::consts::OS, wd);
         if !self.config.extra_dirs.is_empty() { s.push_str(&format!("\nAlso allowed: {}", self.config.extra_dirs.join(", "))); }
         let mem = memory_lines(); if !mem.is_empty() { s.push_str(&format!("\nMemory:\n- {}", mem.join("\n- "))); }
-        for n in &self.skills { if let Ok(body) = skill_body(n) { s.push_str(&format!("\nSkill {}:\n{}", n, body)); } }
+        for n in self.active_skills() { if let Ok(body) = skill_body(&self.config, &n) { s.push_str(&format!("\nSkill {}:\n{}", n, body)); } }
         s
+    }
+    fn default_skills(&self) -> Vec<String> { self.store.setting("default_skills").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default() }
+    /// Defaults + session + this-message skills, without duplicates.
+    fn active_skills(&self) -> Vec<String> {
+        let mut v = self.default_skills();
+        for n in self.skills.iter().chain(&self.once) { if !v.contains(n) { v.push(n.clone()); } }
+        v
+    }
+    /// Switches model profile. "local" restores the settings from the top of localpilot.toml.
+    fn use_profile(&mut self, name: &str) -> Result<()> {
+        let (home, home_ctx) = self.home.clone();
+        let (endpoint, model, key, ctx, max) = if name == "local" { (home.endpoint, home.model, home.api_key_env, home_ctx, home.max_tokens) } else {
+            let p = home.profiles.get(name).ok_or_else(|| anyhow!("No profile '{}' (see /model)", name))?.clone();
+            if !is_local(&p.endpoint) && !p.endpoint.starts_with("https://") { return Err(anyhow!("Online endpoints must use https://")); }
+            if let Some(k) = &p.api_key_env { if std::env::var(k).map_or(true, |v| v.is_empty()) { return Err(anyhow!("Environment variable {} is not set", k)); } }
+            (p.endpoint, p.model, p.api_key_env, p.context_tokens.unwrap_or(32_000), p.max_tokens.unwrap_or(home.max_tokens))
+        };
+        self.config.endpoint = endpoint; self.config.model = model; self.config.api_key_env = key; self.config.max_tokens = max; self.n_ctx = ctx;
+        self.profile = name.to_string(); self.cpt = CHARS_PER_TOKEN_DEFAULT;
+        Ok(())
     }
     fn budget_chars(&self, tools_chars: usize) -> usize {
         let t = prompt_budget_tokens(self.n_ctx, self.config.max_tokens);
@@ -101,14 +122,26 @@ impl App {
 fn memory_path() -> PathBuf { Path::new(DATA_DIR).join("memory.md") }
 fn memory_lines() -> Vec<String> { fs::read_to_string(memory_path()).unwrap_or_default().lines().map(|l| l.trim().trim_start_matches("- ").to_string()).filter(|l| !l.is_empty()).collect() }
 fn save_memory(v: &[String]) -> Result<()> { fs::create_dir_all(DATA_DIR)?; fs::write(memory_path(), v.iter().map(|l| format!("- {}\n", l)).collect::<String>())?; Ok(()) }
-fn skill_names() -> Vec<String> {
-    let mut v: Vec<String> = fs::read_dir(Path::new(DATA_DIR).join("skills")).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x == "md")).filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().to_string())).collect();
-    v.sort(); v
+struct Skill { category: String, name: String, description: String, body: String }
+/// Agent Skills format: <skills_dir>/<category>/<name>/SKILL.md with name/description frontmatter.
+fn skills(cfg: &Config) -> Vec<Skill> {
+    let dirs = |p: &Path| -> Vec<PathBuf> { fs::read_dir(p).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect() };
+    let mut v = Vec::new();
+    for c in dirs(Path::new(&cfg.skills_dir)) {
+        for d in dirs(&c) {
+            let Ok(raw) = fs::read_to_string(d.join("SKILL.md")) else { continue };
+            let raw = raw.replace("\r\n", "\n");
+            let (front, body) = raw.strip_prefix("---\n").and_then(|r| r.split_once("\n---")).unwrap_or(("", raw.as_str()));
+            let field = |k: &str| front.lines().find_map(|l| l.strip_prefix(k)).map(|x| x.trim().to_string()).unwrap_or_default();
+            let part = |p: &Path| p.file_name().map(|x| x.to_string_lossy().to_string()).unwrap_or_default();
+            v.push(Skill { category: part(&c), name: part(&d), description: field("description:"), body: head(body.trim(), READ_CHUNK).to_string() });
+        }
+    }
+    v.sort_by(|a, b| (&a.category, &a.name).cmp(&(&b.category, &b.name)));
+    v
 }
-fn skill_body(name: &str) -> Result<String> {
-    if !skill_names().iter().any(|n| n == name) { return Err(anyhow!("No skill '{}'", name)); }
-    let body = fs::read_to_string(Path::new(DATA_DIR).join("skills").join(format!("{}.md", name)))?;
-    Ok(head(&body, READ_CHUNK).to_string())
+fn skill_body(cfg: &Config, name: &str) -> Result<String> {
+    skills(cfg).into_iter().find(|s| s.name == name).map(|s| s.body).ok_or_else(|| anyhow!("No skill '{}' (see /skills)", name))
 }
 fn byte_at(s: &str, chars: usize) -> usize { s.char_indices().nth(chars).map_or(s.len(), |(i, _)| i) }
 fn draw(terminal: &mut Term, app: &App) -> Result<()> {
@@ -125,6 +158,7 @@ fn draw(terminal: &mut Term, app: &App) -> Result<()> {
         f.render_widget(Paragraph::new(text).block(Block::default().title(title).borders(Borders::ALL)), chunks[0]);
         let secs = app.busy_since.elapsed().as_secs();
         let spin = ['|', '/', '-', '\\'][(app.busy_since.elapsed().as_millis() / 150 % 4) as usize];
+        let online = !is_local(&app.config.endpoint);
         let (badge, color, title) = if app.approval.is_some() { ("? YOUR APPROVAL".to_string(), Color::Yellow, " Y approve / N deny (PgUp to review) ") }
             else if app.busy { (format!("{} WORKING {}s", spin, secs), Color::Magenta, " Working… (you can type; Ctrl-C cancels) ") }
             else { ("● READY".to_string(), Color::Green, " Message ") };
@@ -134,7 +168,7 @@ fn draw(terminal: &mut Term, app: &App) -> Result<()> {
         f.render_widget(Paragraph::new(shown).block(Block::default().title(title).borders(Borders::ALL).border_style(Style::default().fg(color))), chunks[1]);
         f.set_cursor_position((chunks[1].x + 1 + (app.cursor - off) as u16, chunks[1].y + 1));
         let tools: Vec<&str> = GROUPS.iter().filter(|(g, _)| app.config.tool_exposure == "all" || app.enabled.contains(*g)).map(|(g, _)| *g).collect();
-        f.render_widget(Paragraph::new(Line::from(vec![Span::styled(format!(" {} ", badge), Style::default().fg(Color::Black).bg(color).add_modifier(Modifier::BOLD)), Span::raw(format!(" {} | ctx ~{}/{} | tools: {} ", app.status, app.ctx_tokens, app.n_ctx, if tools.is_empty() { "-".to_string() } else { tools.join("+") }))])), chunks[2]);
+        f.render_widget(Paragraph::new(Line::from(vec![Span::styled(format!(" {} ", badge), Style::default().fg(Color::Black).bg(color).add_modifier(Modifier::BOLD)), Span::styled(if online { format!(" ONLINE: {} ", app.profile) } else { String::new() }, Style::default().fg(Color::White).bg(Color::Red).add_modifier(Modifier::BOLD)), Span::raw(format!(" {} | ctx ~{}/{} | tools: {} ", app.status, app.ctx_tokens, app.n_ctx, if tools.is_empty() { "-".to_string() } else { tools.join("+") }))])), chunks[2]);
     })?; Ok(())
 }
 /// Line editing, history and scrolling; usable in every state. Returns true if consumed.

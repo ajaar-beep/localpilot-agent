@@ -28,3 +28,14 @@ export_dir = "localpilot-data/exports"
 model_idle_timeout_secs = 300
 # Extra directories the file tools may use (also settable with /allow).
 # extra_dirs = ["C:\\projects"]
+
+# Folder of skills: <skills_dir>/<category>/<name>/SKILL.md
+skills_dir = "skills"
+
+# Online or extra model profiles; switch with /model <name>. Keys come from environment variables only.
+# Keep these [profiles.*] sections at the END of this file.
+# [profiles.openrouter]
+# endpoint = "https://openrouter.ai/api/v1"
+# model = "vendor/model-name"
+# api_key_env = "OPENROUTER_API_KEY"
+# context_tokens = 32000

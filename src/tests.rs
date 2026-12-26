@@ -143,3 +143,17 @@ mod tests05 {
         let id = s.session_id.clone(); std::thread::sleep(Duration::from_millis(5)); s.delete_session(&id).unwrap(); assert!(s.history().is_empty());
     }
 }
+
+#[cfg(test)]
+mod tests06 {
+    use super::*;
+    #[test] fn skills_and_profiles() {
+        let d = std::env::temp_dir().join(format!("lp06-{}", std::process::id())); let dir = d.join("code").join("demo"); fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("SKILL.md"), "---\r\nname: demo\r\ndescription: A demo\r\n---\r\nDo it.").unwrap();
+        let cfg = Config { skills_dir: d.display().to_string(), ..Config::default() };
+        let s = skills(&cfg); assert_eq!((s[0].category.as_str(), s[0].description.as_str(), s[0].body.as_str()), ("code", "A demo", "Do it."));
+        let c: Config = toml::from_str("[profiles.x]\nendpoint=\"https://example.com/v1\"\nmodel=\"m\"").unwrap(); assert_eq!(c.profiles["x"].model, "m");
+        assert!(is_local("http://127.0.0.1:8080/v1") && !is_local("https://127.0.0.1.example.com/v1"));
+        let _ = fs::remove_dir_all(&d);
+    }
+}
