@@ -14,3 +14,32 @@ jobs:
             target/release/localpilot.exe
             localpilot.toml
             README.md
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: rustup target add x86_64-unknown-linux-musl
+      - run: cargo test --release --target x86_64-unknown-linux-musl
+      - run: cargo build --release --target x86_64-unknown-linux-musl
+      - run: tar -czf LocalPilot-linux-x64.tar.gz localpilot.toml README.md -C target/x86_64-unknown-linux-musl/release localpilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalPilot-linux-x64
+          path: LocalPilot-linux-x64.tar.gz
+  openbsd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vmactions/openbsd-vm@v1
+        with:
+          sync: rsync
+          prepare: pkg_add rust
+          run: |
+            cargo test --release
+            cargo build --release
+            tar -czf LocalPilot-openbsd-x64.tar.gz localpilot.toml README.md -C target/release localpilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocalPilot-openbsd-x64
+          path: LocalPilot-openbsd-x64.tar.gz

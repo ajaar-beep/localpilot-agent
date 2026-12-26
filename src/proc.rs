@@ -46,6 +46,6 @@ fn run_group(mut cmd: Command, timeout: Duration, host: &mut dyn Host) -> Result
 }
 fn powershell_command(command: &str) -> Result<Command> {
     #[cfg(windows)] { let mut c = Command::new("powershell.exe"); c.args(["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", command]); Ok(c) }
-    #[cfg(not(windows))] { let _ = command; Err(anyhow!("PowerShell tool is available only on Windows")) }
+    #[cfg(not(windows))] { let mut c = Command::new("sh"); c.args(["-c", command]); Ok(c) }
 }
 

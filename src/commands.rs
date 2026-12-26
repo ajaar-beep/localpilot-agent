@@ -27,6 +27,7 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
         "/shutdown" => {
             if let Some(mut p) = server.take() { if confirm(app, terminal, "Stop the model server LocalPilot started?".into())? { p.kill()?; let _ = p.wait(); app.log("[model server stopped]"); } else { *server = Some(p); } }
             else {
+                if !cfg!(windows) { return Err(anyhow!("LocalPilot did not start this server; stop it from the shell")); }
                 // An external server: stop whatever listens on the local endpoint port (llama.cpp has no shutdown API used here).
                 let url = reqwest::Url::parse(&app.config.endpoint)?;
                 if !matches!(url.host_str(), Some("127.0.0.1") | Some("localhost")) { return Err(anyhow!("Endpoint is not local; not stopping anything")); }
