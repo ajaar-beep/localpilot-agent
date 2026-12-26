@@ -157,3 +157,16 @@ mod tests06 {
         let _ = fs::remove_dir_all(&d);
     }
 }
+
+#[cfg(test)]
+mod tests07 {
+    use super::*;
+    #[test] fn loops_splitting_guard() {
+        assert!(is_looping(&format!("intro {}", "I will draw the table. ".repeat(12))));
+        assert!(!is_looping("A normal answer with several different sentences. Nothing here repeats over and over, so it must pass the check without trouble at all, even though it is long enough to be examined by the detector."));
+        assert!(!is_looping(&"-".repeat(400)));
+        let text = "word ".repeat(300) + "\r\néé\n";
+        let p = split_input(&text, 400); assert!(p.len() > 3 && p.iter().all(|x| x.len() <= 400)); assert_eq!(p.concat(), text.replace('\r', ""));
+        let mut g = LoopGuard::default(); assert_eq!((g.count("a", "1"), g.count("a", "2"), g.count("a", "1")), (1, 1, 2));
+    }
+}
