@@ -4,8 +4,12 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
     let idle = Duration::from_secs(cfg.model_idle_timeout_secs.max(5));
     let url = format!("{}/chat/completions", cfg.endpoint.trim_end_matches('/'));
     let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":cfg.max_tokens});
+    if is_local(&cfg.endpoint) {
+        if let Some(v) = cfg.repeat_penalty { body["repeat_penalty"] = json!(v); }
+        if let Some(v) = cfg.dry_multiplier { body["dry_multiplier"] = json!(v); }
+    }
     if !tools.is_empty() { body["tools"] = json!(tools); body["tool_choice"] = json!("auto"); }
-    let mut reply = ModelReply { content: String::new(), calls: vec![], usage_prompt: None, finish: None, cancelled: false };
+    let mut reply = ModelReply { looped: false, usage_output: None, tps: None, content: String::new(), calls: vec![], usage_prompt: None, finish: None, cancelled: false };
     let mut req = client.post(url).json(&body);
     if let Some(key) = cfg.api_key_env.as_ref().and_then(|k| std::env::var(k).ok()) { req = req.bearer_auth(key); }
     let resp = match with_ui(req.send(), terminal, app, idle).await? { None => { reply.cancelled = true; return Ok(reply); } Some(r) => r.context("Could not reach local model server")? };
@@ -19,9 +23,10 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
         reply.content = m.get("content").and_then(|c| c.as_str()).unwrap_or("").to_string();
         reply.calls = m.get("tool_calls").and_then(|t| t.as_array()).cloned().unwrap_or_default();
         reply.usage_prompt = v["usage"]["prompt_tokens"].as_u64();
+        reply.usage_output = v["usage"]["completion_tokens"].as_u64();
         return Ok(reply);
     }
-    let mut stream = resp.bytes_stream(); let mut acc = StreamAcc::default(); let mut buf: Vec<u8> = Vec::new(); let mut done = false;
+    let mut stream = resp.bytes_stream(); let mut acc = StreamAcc::default(); let mut buf: Vec<u8> = Vec::new(); let mut done = false; let mut checked = 0usize;
     while !done {
         let item = match with_ui(stream.next(), terminal, app, idle).await? { None => { reply.cancelled = true; break; } Some(i) => i };
         let Some(chunk) = item else { break };
@@ -29,10 +34,13 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
         for line in split_lines(&mut buf) {
             match acc.feed(&line)? { Feed::Done => { done = true; } Feed::Text => { app.live = acc.content.clone(); app.status = format!("Model is writing… ({} chars)", acc.content.chars().count()); } Feed::Thought => { app.status = format!("Model reasoning… ({} chars)", acc.reasoning_chars); } Feed::Skip => {} }
         }
+        let size = acc.content.len() + acc.thought.len();
+        if size >= checked + 200 { checked = size; if is_looping(&acc.content) || is_looping(&acc.thought) { reply.looped = true; break; } }
         if !acc.calls.is_empty() && acc.content.is_empty() { app.status = "Model is composing a tool call…".into(); }
     }
     if !buf.is_empty() { let _ = acc.feed(String::from_utf8_lossy(&buf).trim()); }
-    reply.calls = acc.tool_calls(app.messages.len());
+    reply.calls = if reply.looped { Vec::new() } else { acc.tool_calls(app.messages.len()) };
+    reply.usage_output = acc.usage_output; reply.tps = acc.tps;
     reply.content = acc.content; reply.usage_prompt = acc.usage_prompt; reply.finish = acc.finish;
     Ok(reply)
 }
@@ -64,8 +72,11 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
     app.log(format!("You: {}", user_text)); app.store.auto_title(&user_text)?; app.push_message(ChatMessage::simple("user", user_text.clone()))?;
     for g in groups_for_text(&user_text) { app.enabled.insert(g.to_string()); }
     let rounds = app.config.max_tool_rounds.min(12);
+    let mut guard = LoopGuard::default();
     for round in 0..=rounds {
-        let tools = app.tools(); let env = app.environment(); let tools_chars = serde_json::to_string(&tools)?.len() + env.len();
+        let tools = app.tools(); let mut env = app.environment();
+        let pinned = app.store.setting(&format!("task.{}", app.store.session_id)).filter(|x| !x.is_empty()).or_else(|| (round > 0).then(|| head(&user_text, 300).to_string()));
+        if let Some(p) = pinned { env.push_str(&format!("\nCurrent task (stay on it; do not start unrelated work): {}", p)); } let tools_chars = serde_json::to_string(&tools)?.len() + env.len();
         let (mut ctx, info) = build_context(&app.messages, app.budget_chars(tools_chars));
         if let Some(first) = ctx.iter_mut().find(|m| m.role == "system") { first.content = Some(format!("{}{}", first.content.clone().unwrap_or_default(), env)); }
         app.ctx_tokens = est_tokens(info.chars + tools_chars, app.cpt);
@@ -74,13 +85,26 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
         if info.overflow { app.log("[warning: context still exceeds the budget; raise the server -c / context_tokens or lower max_tokens]"); }
         app.status = format!("Waiting for model (round {})", round + 1); app.busy_since = Instant::now(); app.live.clear(); draw(terminal, app)?;
         let sent_chars = info.chars + tools_chars;
+        let started = Instant::now();
         let reply = call_model_stream(client, terminal, app, &ctx, &tools).await;
         let reply = match reply { Ok(r) => r, Err(e) => { app.live.clear(); return Err(e); } };
         app.live.clear();
+        if !reply.cancelled {
+            let secs = started.elapsed().as_secs_f64();
+            let (input, approx_in) = reply.usage_prompt.map_or((est_tokens(sent_chars, app.cpt) as u64, "~"), |v| (v, ""));
+            let (output, approx_out) = reply.usage_output.map_or((est_tokens(reply.content.len(), app.cpt) as u64, "~"), |v| (v, ""));
+            app.stats.requests += 1; app.stats.prompt += input; app.stats.output += output; app.stats.seconds += secs;
+            let speed = reply.tps.map(|v| format!(" · {:.1} tok/s", v)).unwrap_or_default();
+            app.log(format!("[tokens: in {}{} · out {}{}{} · {:.1}s]", approx_in, input, approx_out, output, speed, secs));
+        }
         if let Some(p) = reply.usage_prompt { if p > 0 { app.cpt = (0.5 * app.cpt + 0.5 * (sent_chars as f32 / p as f32)).clamp(1.5, 6.0); app.ctx_tokens = p as usize; } }
         if reply.cancelled {
             if !reply.content.trim().is_empty() { app.log(format!("Assistant: {}", reply.content)); app.push_message(ChatMessage::simple("assistant", format!("{}\n[generation cancelled by user]", reply.content)))?; }
             app.log("[generation cancelled]"); app.status = "Cancelled".into(); return Ok(());
+        }
+        if reply.looped {
+            app.push_message(ChatMessage::simple("assistant", format!("{}\n[stopped: the output was repeating itself]", head(&reply.content, 1500))))?;
+            app.log(format!("Assistant: {}", head(&reply.content, 1500))); app.log("[warning: stopped a repeating loop in the model output]"); app.status = "Loop stopped".into(); return Ok(());
         }
         let calls = reply.calls; let content = reply.content;
         let mut assistant = ChatMessage::simple("assistant", content.clone()); if !calls.is_empty() { assistant.tool_calls = Some(Value::Array(calls.clone())); } app.push_message(assistant)?;
@@ -91,6 +115,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             for c in &calls { app.push_message(ChatMessage::tool(c["id"].as_str().unwrap_or("").to_string(), "Not executed: tool-call round limit reached.".into()))?; }
             app.log("[agent stopped: maximum tool-call rounds reached]"); app.status = "Tool-call limit reached".into(); return Ok(());
         }
+        let mut stuck = false;
         for call in calls {
             let id = call["id"].as_str().unwrap_or("").to_string(); let name = call["function"]["name"].as_str().unwrap_or("").to_string();
             let args: Value = serde_json::from_str(call["function"]["arguments"].as_str().unwrap_or("{}")).unwrap_or_else(|e| json!({"_parse_error": e.to_string()}));
@@ -98,6 +123,13 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             if !exposed {
                 let msg = format!("Tool '{}' is not enabled. Call enable_tools with groups [\"{}\"] first.", name, tool_group(&name).unwrap_or("read"));
                 app.log(format!("[tool blocked: {}]", msg)); app.store.begin_tool(&id, &name, None, None, "not_enabled")?; app.push_message(ChatMessage::tool(id, msg))?; continue;
+            }
+            let seen = guard.count(&name, &args.to_string());
+            if seen >= 3 {
+                stuck |= seen >= 4;
+                app.log(format!("[warning: {} repeated {} times with the same arguments; not run]", name, seen));
+                app.store.begin_tool(&id, &name, None, None, "loop_blocked")?;
+                app.push_message(ChatMessage::tool(id, "Not run: you already made this exact call twice. Use those results, try something different, or answer now.".into()))?; continue;
             }
             app.status = format!("Using tool: {}", name);
             if app.perm(&name) == "deny" {
@@ -160,6 +192,26 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             }
             app.status = "Tool result delivered; continuing".into(); draw(terminal, app)?;
         }
+        if stuck { app.log("[agent stopped: the model kept repeating the same tool call]"); app.status = "Loop stopped".into(); return Ok(()); }
+    }
+    Ok(())
+}
+
+async fn run_one(client: &reqwest::Client, terminal: &mut Term, app: &mut App, text: String) {
+    app.busy = true; app.busy_since = Instant::now(); app.scroll = 0;
+    if let Err(e) = run_turn(client, terminal, app, text).await { app.log(format!("[error] {:#}", e)); app.status = "Error — inspect server/configuration".into(); }
+    app.busy = false; app.live.clear();
+}
+/// Feeds oversized input to the model one part per turn.
+async fn run_parts(client: &reqwest::Client, terminal: &mut Term, app: &mut App, instruction: &str, body: &str) -> Result<()> {
+    let parts = split_input(body, app.chunk_chars());
+    let n = parts.len();
+    if n > MAX_INPUT_PARTS { return Err(anyhow!("Input needs {} parts (limit {}). Raise the context size or split the file.", n, MAX_INPUT_PARTS)); }
+    if n > 1 && !confirm(app, terminal, format!("Input is too big for one message. Send it as {} parts?", n))? { return Ok(()); }
+    for (i, part) in parts.into_iter().enumerate() {
+        let task = if !instruction.is_empty() { format!("Apply to this part only: {}", instruction) } else if i + 1 < n { "Reply with a two-line note on this part; more follows.".to_string() } else { "This is the last part. Now respond to the whole input.".to_string() };
+        run_one(client, terminal, app, format!("[part {}/{}] {}\n\n{}", i + 1, n, task, part)).await;
+        if app.status == "Cancelled" || app.status.starts_with("Error") { app.log(format!("[stopped after part {}/{}]", i + 1, n)); break; }
     }
     Ok(())
 }
