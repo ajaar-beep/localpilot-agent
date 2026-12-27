@@ -84,7 +84,9 @@ impl<'a> ScanLedger<'a> {
         let count:i64=tx.query_row("SELECT COUNT(*) FROM scan_chunks WHERE run_id=?1",params![id],|r|r.get(0))?;
         if count==0 {
             for (i,(start,end,chunk)) in scan_chunks(content,SCAN_CHUNK_BYTES)?.into_iter().enumerate(){
-                tx.execute("INSERT INTO scan_chunks(run_id,ordinal,start_byte,end_byte,content) VALUES(?1,?2,?3,?4,?5)",params![id,i as i64,start as i64,end as i64,chunk])?;
+                // Persist only a sanitized/redacted copy. The source file is never modified.
+                let safe_chunk=redact(&strip(&chunk));
+                tx.execute("INSERT INTO scan_chunks(run_id,ordinal,start_byte,end_byte,content) VALUES(?1,?2,?3,?4,?5)",params![id,i as i64,start as i64,end as i64,safe_chunk])?;
             }
         }
         tx.execute("UPDATE scan_runs SET status='running',updated_at=CURRENT_TIMESTAMP WHERE id=?1",params![id])?;
