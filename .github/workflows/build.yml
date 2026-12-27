@@ -1,5 +1,12 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      stable:
+        description: "Publish this version as the stable (Latest) release"
+        type: boolean
+        default: false
 jobs:
   windows:
     runs-on: windows-latest
@@ -57,10 +64,15 @@ jobs:
           path: art
       - env:
           GH_TOKEN: ${{ github.token }}
+          STABLE: ${{ inputs.stable }}
         run: |
           tag="v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
-          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already released"; exit 0; fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            if [ "$STABLE" = "true" ]; then gh release edit "$tag" --prerelease=false --latest; else echo "$tag already released"; fi
+            exit 0
+          fi
+          kind=--prerelease; notes="Built and unit-tested by CI. Not yet hand-tested."
+          if [ "$STABLE" = "true" ]; then kind=--latest; notes="Built and unit-tested by CI."; fi
           (cd art/LocalPilot-windows-x64 && zip -r ../../LocalPilot-windows-x64.zip .)
-          gh release create "$tag" --prerelease --target "$GITHUB_SHA" --title "LocalPilot $tag" \
-            --notes "Built and unit-tested by CI. Not yet hand-tested." \
+          gh release create "$tag" $kind --target "$GITHUB_SHA" --title "LocalPilot $tag" --notes "$notes" \
             LocalPilot-windows-x64.zip art/LocalPilot-linux-x64/*.tar.gz art/LocalPilot-openbsd-x64/*.tar.gz
