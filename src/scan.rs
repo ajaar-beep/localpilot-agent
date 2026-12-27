@@ -3,7 +3,7 @@
 use anyhow::{anyhow, Result};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::path::Path;
-use super::{frame_untrusted_tool_output, redact, strip};
+use crate::{frame_untrusted_tool_output, redact, strip};
 
 pub const SCAN_INPUT_TOKEN_BUDGET: usize = 1_000;
 pub const SCAN_OUTPUT_TOKEN_BUDGET: usize = 1_500;
