@@ -327,19 +327,19 @@ mod gatekeeper_integration_tests {
 
     #[test]
     fn tool_and_command_output_is_cleaned_or_omitted() {
-        assert_eq!(clean_tool_text("ok\\x1b[31mred\\x1b[0m\\n"), "okred\\n");
-        assert!(clean_tool_bytes(b"abc\\0def").contains("binary output omitted"));
-        assert_eq!(clean_tool_bytes(b"hello\\n"), "hello\\n");
+        assert_eq!(clean_tool_text("ok\x1b[31mred\x1b[0m\n"), "okred\n");
+        assert!(clean_tool_bytes(b"abc\0def").contains("binary output omitted"));
+        assert_eq!(clean_tool_bytes(b"hello\n"), "hello\n");
     }
 
     #[test]
     fn outgoing_redaction_is_online_only_and_does_not_mutate_history() {
-        let message = ChatMessage::simple("user", "api_key=sk-example-secret-value\\nnext line");
+        let message = ChatMessage::simple("user", "api_key=sk-example-secret-value\nnext line");
         let original = message.to_value();
         let local = outgoing_message(&message, false);
         let online = outgoing_message(&message, true);
         assert_eq!(local["content"], original["content"]);
-        assert!(online["content"].as_str().unwrap().contains("[redacted]\\nnext line"));
+        assert!(online["content"].as_str().unwrap().contains("[redacted]\nnext line"));
         assert_eq!(message.to_value(), original);
     }
 
