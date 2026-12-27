@@ -43,6 +43,7 @@ fn style_of(k: Kind) -> Style {
     }
 }
 struct App {
+    cal: Cal,
     bench: bool, compacted: bool,
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
@@ -55,7 +56,7 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let mut app = Self { cal: Cal::default(), anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · wheel, PgUp/PgDn, Ctrl-Up/Down scroll · F2 mouse · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
@@ -99,7 +100,7 @@ impl App {
         s
     }
     /// Largest single message: about half of the prompt budget.
-    fn chunk_chars(&self) -> usize { ((prompt_budget_tokens(self.n_ctx, self.config.max_tokens) as f32 * self.cpt) as usize / 2).clamp(1_000, 24_000) }
+    fn chunk_chars(&self) -> usize { if self.cal.input > 0 && is_local(&self.config.endpoint) { return ((self.cal.input as f32 * self.cpt) as usize).clamp(1_000, 24_000); } ((prompt_budget_tokens(self.n_ctx, self.config.max_tokens) as f32 * self.cpt) as usize / 2).clamp(1_000, 24_000) }
     fn default_skills(&self) -> Vec<String> { self.store.setting("default_skills").and_then(|v| serde_json::from_str(&v).ok()).unwrap_or_default() }
     /// Defaults + session + this-message skills, without duplicates.
     fn active_skills(&self) -> Vec<String> {

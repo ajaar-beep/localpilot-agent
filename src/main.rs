@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.9.1";
+const VERSION: &str = "0.10.0";
 const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
@@ -71,6 +71,9 @@ struct Config {
     database: String,
     command_timeout_secs: u64,
     server_command: Option<String>,
+    /// Model file in models/ for the bundled engine, and its idle sleep.
+    server_model: Option<String>,
+    server_sleep_idle_secs: Option<u64>,
     server_args: Option<Vec<String>>,
     server_working_dir: Option<String>,
     server_startup_wait_secs: u64,
@@ -102,6 +105,8 @@ impl Default for Config {
             database: "localpilot-data/localpilot.sqlite3".into(),
             command_timeout_secs: 120,
             server_command: None,
+            server_model: None,
+            server_sleep_idle_secs: None,
             server_args: None,
             server_working_dir: None,
             server_startup_wait_secs: 20,
@@ -162,6 +167,7 @@ include!("model.rs");
 include!("proc.rs");
 include!("guard.rs");
 include!("extras.rs");
+include!("engine.rs");
 include!("ui.rs");
 include!("turn.rs");
 include!("commands.rs");
@@ -174,9 +180,12 @@ async fn main() -> Result<()> {
     store.init_extras()?;
     let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
     let mut managed_server: Option<Child> = None;
-    if !server_ready(&client, &config).await && config.server_command.as_ref().map(|s| !s.trim().is_empty()).unwrap_or(false) {
-        managed_server = maybe_start_managed_server(&config)?;
-        if let Err(e) = wait_for_server(&client, &config, &mut managed_server).await { if let Some(mut p) = managed_server.take() { let _ = p.kill(); } return Err(e); }
+    let cpu = store.setting("cpu").filter(|m| !m.is_empty());
+    let launch = launch_config(&config, cpu.as_deref())?;
+    if !server_ready(&client, &config).await && launch.server_command.as_ref().map_or(false, |s| !s.trim().is_empty()) {
+        eprintln!("Starting the model server (up to {} s)…", launch.server_startup_wait_secs);
+        managed_server = maybe_start_managed_server(&launch)?;
+        if let Err(e) = wait_for_server(&client, &launch, &mut managed_server).await { if let Some(mut p) = managed_server.take() { let _ = p.kill(); } return Err(e.context(format!("see {}/server.log", DATA_DIR))); }
     }
     let mut notes: Vec<String> = Vec::new();
     if let Some(w) = cfg_warn { notes.push(format!("[config] {}", w)); }
@@ -186,6 +195,7 @@ async fn main() -> Result<()> {
     enable_raw_mode()?; let mut stdout = io::stdout(); execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
     let mut terminal = Terminal::new(CrosstermBackend::new(stdout))?;
     let mut app = App::new(config.clone(), store, n_ctx, notes)?;
+    app.load_cal(&client).await;
     let result = async {
         loop {
             draw(&mut terminal, &mut app)?;
@@ -222,6 +232,10 @@ async fn main() -> Result<()> {
                             match continue_prompt(&app.messages) { Some(p) => run_one(&client, &mut terminal, &mut app, p).await, None => app.log("[nothing to continue]") }
                             continue;
                         }
+                        let (word, rest) = text.split_once(' ').map_or((text.as_str(), ""), |(a, b)| (a, b.trim()));
+                        if word == "/cpu" { if let Err(e) = set_cpu(&client, &mut terminal, &mut app, &mut managed_server, rest).await { app.log(format!("[error] {:#}", e)); } app.load_cal(&client).await; continue; }
+                        if word == "/calibrate" { if let Err(e) = calibrate(&client, &mut terminal, &mut app, rest).await { app.log(format!("[error] {:#}", e)); } continue; }
+                        if word == "/model" && !rest.is_empty() { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } app.load_cal(&client).await; continue; }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
                         let limit = app.chunk_chars();
                         if text.len() > limit {
@@ -245,3 +259,4 @@ async fn main() -> Result<()> {
 include!("tests.rs");
 include!("tests08.rs");
 include!("tests09.rs");
+include!("tests10.rs");
