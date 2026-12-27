@@ -13,6 +13,30 @@ fn clean_tool_text(text: &str) -> String {
         strip(text)
     }
 }
+fn redact_json_value(value: &Value) -> Value {
+    match value {
+        Value::Object(object) => {
+            let mut clean = serde_json::Map::new();
+            for (key, item) in object {
+                let value = if let Some(text) = item.as_str() {
+                    let redacted = redact(&format!("{key}={text}"));
+                    redacted.split_once('=').map(|(_, value)| Value::String(value.to_string()))
+                        .unwrap_or_else(|| Value::String(redact(text)))
+                } else if item.is_number() || item.is_boolean() || item.is_null() {
+                    let redacted = redact(&format!("{key}={item}"));
+                    if redacted.ends_with("=[redacted]") { Value::String("[redacted]".into()) } else { item.clone() }
+                } else {
+                    redact_json_value(item)
+                };
+                clean.insert(key.clone(), value);
+            }
+            Value::Object(clean)
+        }
+        Value::Array(items) => Value::Array(items.iter().map(redact_json_value).collect()),
+        Value::String(text) => Value::String(redact(text)),
+        _ => value.clone(),
+    }
+}
 fn outgoing_message(message: &ChatMessage, redact_secrets: bool) -> Value {
     let mut value = message.to_value();
     if !redact_secrets { return value; }
@@ -22,7 +46,10 @@ fn outgoing_message(message: &ChatMessage, redact_secrets: bool) -> Value {
     if let Some(calls) = value.get_mut("tool_calls").and_then(Value::as_array_mut) {
         for call in calls {
             if let Some(arguments) = call.pointer("/function/arguments").and_then(Value::as_str).map(str::to_owned) {
-                call["function"]["arguments"] = json!(redact(&arguments));
+                let safe = serde_json::from_str::<Value>(&arguments)
+                    .map(|parsed| serde_json::to_string(&redact_json_value(&parsed)).unwrap_or_else(|_| "{}".into()))
+                    .unwrap_or_else(|_| "{}".into());
+                call["function"]["arguments"] = json!(safe);
             }
         }
     }
@@ -341,6 +368,13 @@ mod gatekeeper_integration_tests {
         assert_eq!(local["content"], original["content"]);
         assert!(online["content"].as_str().unwrap().contains("[redacted]\nnext line"));
         assert_eq!(message.to_value(), original);
+
+        let mut call_message = ChatMessage::simple("assistant", "");
+        call_message.tool_calls = Some(json!([{"id":"c1","type":"function","function":{"name":"example","arguments":"{\\"api_key\\":\\"secret-value\\",\\"safe\\":\\"ok\\"}"}}]));
+        let sent = outgoing_message(&call_message, true);
+        let args: Value = serde_json::from_str(sent["tool_calls"][0]["function"]["arguments"].as_str().unwrap()).unwrap();
+        assert_eq!(args["api_key"], "[redacted]");
+        assert_eq!(args["safe"], "ok");
     }
 
     #[test]
