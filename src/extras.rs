@@ -138,8 +138,17 @@ fn restore(path: &str, before: Option<&[u8]>, after: &[u8]) -> Result<bool> {
 }
 
 // ───────────────────────────── partial answers ─────────────────────────────
+/// Some templates put an empty <think></think> block in front of a continued reply (llama.cpp issue 21511).
+fn strip_empty_think(s: &str) -> &str {
+    let Some(rest) = s.trim_start().strip_prefix("<think>") else { return s };
+    let Some(end) = rest.find("</think>") else { return s };
+    if !rest[..end].trim().is_empty() { return s; }
+    let after = &rest[end + "</think>".len()..];
+    after.strip_prefix("\n\n").unwrap_or(after)
+}
 /// Appends a continuation to the text so far, dropping anything the model repeated at the seam.
 fn join_parts(prev: &str, next: &str) -> String {
+    let next = strip_empty_think(next);
     if !prev.is_empty() && next.starts_with(prev) { return next.to_string(); }
     let mut best = 0;
     for (i, _) in prev.char_indices().rev().take(300) {

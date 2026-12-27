@@ -143,7 +143,7 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
         }
         "/think" => {
             if !arg.is_empty() { if !["auto", "on", "off"].contains(&arg) { return Err(anyhow!("Usage: /think <auto|on|off>")); } app.store.set_setting("think", arg)?; }
-            app.log(format!("[thinking: {} — local servers only, and only if the model template supports it]", app.thinking()));
+            app.log(format!("[thinking: {} — local servers only; some models ignore it, then start llama-server with --reasoning off]", app.thinking()));
         }
         "/compact" => {
             match arg { "auto on" => app.store.set_setting("auto_compact", "on")?, "auto off" => app.store.set_setting("auto_compact", "off")?, "auto" => {}, _ => return Err(anyhow!("Usage: /compact [auto on|off]")) }
