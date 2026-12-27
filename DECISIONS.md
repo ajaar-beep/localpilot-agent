@@ -77,7 +77,7 @@ The task model is the user's configured main local LLM for substantive task reas
 14. **Deterministic retrieval baseline — Accepted.** Build and benchmark file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes before learned retrieval.
 15. **Baseline before challenger — Accepted.** Record recall@5/@10, end-to-end latency, peak resident RAM, per-language results, cross-file dependency retrieval accuracy and performance with task model loaded.
 16. **One ML challenger at a time — Accepted.** Each optional sidecar is behind a Cargo feature and single-slot resource lease. Benchmark one at a time. Retain only if it clearly beats Tier 0 without swap pressure; otherwise remove/disable it.
-17. **Target-host proof — Accepted.** AVX1 compatibility, inference provider, RAM, latency and coexistence with primary model must be measured on Z570. ONNX Runtime/ORT AVX2 assumptions are unverified; pure-Rust or llama.cpp-compatible implementations require feasibility checks.
+17. **Target-host proof — Accepted.** AVX1 compatibility, inference provider, RAM, latency and coexistence with task model must be measured on Z570. ONNX Runtime/ORT AVX2 assumptions are unverified; pure-Rust or llama.cpp-compatible implementations require feasibility checks.
 
 ## 5. Evidence and chunking
 
