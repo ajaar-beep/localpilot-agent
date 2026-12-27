@@ -102,7 +102,7 @@ pub fn check_call(args: &str, schema: &Value) -> Result<Value, String> {
     if args.len() > 65_536 { return Err("tool arguments exceed the 64 KiB Static Gatekeeper limit".into()); }
     let mut value: Value =
         serde_json::from_str(args).map_err(|e| format!("invalid JSON arguments: {e}"))?;
-    if json_depth(&value) > 32 { return Err("tool arguments exceed the maximum JSON nesting depth (32)".into());
+    if json_depth(&value) > 32 { return Err("tool arguments exceed the maximum JSON nesting depth (32)".into()); }
     let object = value
         .as_object_mut()
         .ok_or_else(|| "arguments must be a JSON object".to_string())?;
