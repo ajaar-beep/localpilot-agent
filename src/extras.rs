@@ -91,7 +91,7 @@ impl App {
     fn memory_block(&self) -> String {
         let mut s = String::new();
         for scope in SCOPES { let m = level_memory(self, scope); if !m.is_empty() { s.push_str(&format!("\nMemory ({}):\n- {}", scope, m.join("\n- "))); } }
-        if let Ok(a) = workspace_root(&self.config).and_then(|w| Ok(fs::read_to_string(w.join("AGENTS.md"))?)) { s.push_str(&format!("\nProject instructions (AGENTS.md):\n{}", head(&a, 2000))); }
+        if let Ok(a) = workspace_root(&self.config).and_then(|w| Ok(fs::read_to_string(w.join("AGENTS.md"))?)) { s.push_str(&format!("\nProject instructions (AGENTS.md):\n{}{}", head(&a, 2000), if a.len() > 2000 { "\n[truncated; read the file for the rest]" } else { "" })); }
         let notes = self.visible_notes();
         if !notes.is_empty() {
             s.push_str("\nNotes (call recall with the id to read the full text):");
@@ -211,4 +211,98 @@ async fn run_bench(client: &reqwest::Client, terminal: &mut Term, app: &mut App)
     app.log(format!("[passed {}/{} · appended to {}]", rows.iter().filter(|r| r.1).count(), rows.len(), csv.display()));
     fs::create_dir_all(DATA_DIR)?; fs::write(csv, text)?;
     Ok(())
+}
+
+// ───────────────────────────── model-written compaction ─────────────────────────────
+const SUMMARY_PROMPT: &str = "Summarise this conversation so that work can continue without it. Use exactly these headings, short bullet points, no preamble:\nGoal\nInstructions from the user\nDiscoveries\nDone\nFiles\nNext step\nKeep exact names, paths, numbers and commands.";
+/// Replaces the model context with a summary. The full history stays in the database (`recall` can search it).
+async fn compact(client: &reqwest::Client, terminal: &mut Term, app: &mut App) -> Result<()> {
+    if !app.messages.iter().any(|m| m.role == "assistant") { app.log("[nothing to compact yet]"); return Ok(()); }
+    let (mut msgs, _) = build_context(&app.messages, app.budget_chars(SUMMARY_PROMPT.len()));
+    msgs.push(ChatMessage::simple("user", SUMMARY_PROMPT));
+    app.log("[compacting: asking the model for a summary]"); app.busy = true; app.busy_since = Instant::now();
+    let reply = call_partial(client, terminal, app, &msgs, &[]).await;
+    app.busy = false; app.live.clear();
+    let reply = reply?;
+    let summary = reply.content.trim();
+    if reply.cancelled || reply.looped || summary.len() < 40 { app.log("[compaction abandoned; context unchanged]"); app.status = "Ready".into(); return Ok(()); }
+    app.store.add_note(&scope_key(app, "session"), &format!("Summary made {}", Utc::now().format("%Y-%m-%d %H:%M UTC")), summary)?;
+    app.store.clear_context()?; app.reload()?;
+    app.push_message(ChatMessage::simple("user", format!("[Summary of the earlier conversation; use recall for details]\n{}", summary)))?;
+    app.push_message(ChatMessage::simple("assistant", "Understood."))?;
+    app.compacted = true; app.status = "Ready".into();
+    app.log(format!("Assistant: {}", summary)); app.log("[context replaced by this summary; full history kept]");
+    Ok(())
+}
+impl App {
+    fn auto_compact(&self) -> bool { self.store.setting("auto_compact").as_deref() == Some("on") }
+    /// True when older turns would soon be dropped from what the model sees.
+    fn needs_compact(&self, next: usize) -> bool { total_chars(&self.messages) + next > self.budget_chars(3000) }
+}
+/// Prompt that resumes an answer which stopped early.
+fn continue_prompt(messages: &[ChatMessage]) -> Option<String> {
+    let last = messages.iter().rev().find(|m| m.role == "assistant").and_then(|m| m.content.as_deref())?;
+    let last = last.trim_end().trim_end_matches("[generation cancelled by user]").trim_end();
+    (!last.is_empty()).then(|| format!("Your last answer stopped early. Continue from exactly after these last characters, without repeating or commenting:\n«{}»", last_chars(last, 200)))
+}
+
+// ───────────────────────────── Tab completion ─────────────────────────────
+const COMMANDS: &[&str] = &["/help", "/exit", "/quit", "/shutdown", "/new", "/clear", "/sessions", "/resume", "/title", "/delete", "/undo", "/export", "/backup", "/workdir", "/allow", "/disallow", "/tools", "/perm", "/memory", "/note", "/notes", "/rollback", "/partial", "/think", "/bench", "/compact", "/continue", "/skills", "/skill", "/use", "/model", "/paste", "/stats", "/task"];
+/// Completes the last word from `options`: returns the new input and the remaining candidates.
+fn complete(input: &str, options: &[String]) -> (String, Vec<String>) {
+    let start = input.rfind(|c| c == ' ' || c == ',').map_or(0, |i| i + 1);
+    let word = &input[start..];
+    let mut hits: Vec<String> = options.iter().filter(|o| o.starts_with(word)).cloned().collect();
+    hits.sort(); hits.dedup();
+    let Some(first) = hits.first() else { return (input.to_string(), hits) };
+    let mut common = first.clone();
+    for h in &hits { let mut n = common.bytes().zip(h.bytes()).take_while(|(a, b)| a == b).count(); while !common.is_char_boundary(n) { n -= 1; } common.truncate(n); }
+    let end = if hits.len() == 1 && !common.ends_with(|c| c == '/' || c == '\\') { " " } else { "" };
+    (format!("{}{}{}", &input[..start], common, end), hits)
+}
+fn path_options(app: &App, word: &str) -> Vec<String> {
+    let cut = word.rfind(|c| c == '/' || c == '\\').map_or(0, |i| i + 1);
+    let (dir, _) = word.split_at(cut);
+    let Ok(root) = workspace_root(&app.config) else { return Vec::new() };
+    fs::read_dir(root.join(dir)).into_iter().flatten().flatten().map(|e| format!("{}{}{}", dir, e.file_name().to_string_lossy(), if e.path().is_dir() { "/" } else { "" })).collect()
+}
+/// What may follow, given the words already typed.
+fn options_for(app: &App, input: &str) -> Vec<String> {
+    let words: Vec<&str> = input.split(' ').collect();
+    let list = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    if words.len() == 1 { return list(COMMANDS); }
+    let names = || skills(&app.config).into_iter().map(|s| s.name).collect::<Vec<_>>();
+    match (words[0], words.len()) {
+        ("/perm", 2) => GROUPS.iter().flat_map(|(g, ns)| std::iter::once(*g).chain(ns.iter().copied())).map(String::from).collect(),
+        ("/perm", 3) => list(&["allow", "ask", "deny"]),
+        ("/memory", 2) => list(&["global", "project", "session", "add", "del"]),
+        ("/memory", 3) => list(&["add", "del"]),
+        ("/note", 2) => list(&["add", "show", "del"]),
+        ("/note", 3) if words[1] == "add" => list(&SCOPES),
+        ("/think", 2) => list(&["auto", "on", "off"]),
+        ("/partial", 2) => list(&["off"]),
+        ("/compact", 2) => list(&["auto"]),
+        ("/compact", 3) => list(&["on", "off"]),
+        ("/bench", 2) => list(&["make", "check"]),
+        ("/export", 2) => list(&["md", "json"]),
+        ("/skill", 2) => list(&["load", "unload", "default"]),
+        ("/skill", 3) | ("/use", 2) => names(),
+        ("/skills", 2) => skills(&app.config).into_iter().map(|s| s.category).collect(),
+        ("/model", 2) => app.home.0.profiles.keys().cloned().chain(std::iter::once("local".to_string())).collect(),
+        ("/paste", 2) | ("/workdir", 2) | ("/allow", 2) | ("/disallow", 2) | ("/bench", 3) => path_options(app, words[1..].last().unwrap_or(&"")),
+        _ => Vec::new(),
+    }
+}
+fn tab(app: &mut App) {
+    if !app.input.starts_with('/') || app.input.contains('\n') { return; }
+    let options = options_for(app, &app.input);
+    let (text, hits) = complete(&app.input, &options);
+    if hits.len() > 1 && text == app.input { app.log(format!("[{}]", hits.iter().take(30).cloned().collect::<Vec<_>>().join("  "))); }
+    app.input = text; app.cursor = app.input.chars().count();
+}
+/// Command names matching what is being typed, shown above the input box.
+fn hint(input: &str) -> Option<String> {
+    if !input.starts_with('/') || input.contains(' ') || input.contains('\n') { return None; }
+    let hits: Vec<&str> = COMMANDS.iter().copied().filter(|c| c.starts_with(input)).collect();
+    (!hits.is_empty()).then(|| format!(" Tab: {} ", hits.iter().take(10).copied().collect::<Vec<_>>().join(" ")))
 }
