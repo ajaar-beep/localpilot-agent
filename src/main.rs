@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.9.0";
+const VERSION: &str = "0.9.1";
 const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
