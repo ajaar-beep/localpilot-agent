@@ -68,15 +68,16 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 
 ## P1 — DG and ML roles
 
-### GK-012 — Implement concrete DG adapter
+### GK-012 — Implement DG orchestration and tiny-model integration
 - **Status:** Not done.
-- Optional feature exposes advisory enum/trait and no-op implementation. No production adapter or caller wiring found.
-- **Done when:** adapter returns structured advice only; outputs remain untrusted; SG decisions invariant under every DG result/failure.
+- Optional feature exposes an advisory enum/trait and no-op implementation. No production adapter, tiny-model integration or live caller/tool-dispatch wiring was found.
+- **Required architecture:** DG contains the tiny model and owns dynamic routing/tool selection, structured tool-call preparation, retrieval coordination and the tool loop. DG may dispatch a tool only after SG validation/authorization. SG remains first after the user and authoritative.
+- **Done when:** DG orchestration is wired; tiny-model requests/results are bounded and treated as untrusted; every tool operation passes SG; tests prove DG/model output cannot bypass SG, mutate approved arguments or execute after denial.
 
 ### GK-013 — Establish Tier 0 retrieval benchmark
 - **Status:** Not done.
 - No benchmark dataset, query set, recall results or target-machine measurements found.
-- **Done when:** freeze real 200 MB+ corpus and relevance-labelled queries; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency accuracy and performance with primary model loaded; record swap and CPU conditions.
+- **Done when:** freeze real 200 MB+ corpus and relevance-labelled queries; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency accuracy and performance with task model loaded; record swap and CPU conditions.
 
 ### GK-014 — Evaluate ML sidecars one at a time
 - **Status:** Not started; intentionally deferred.
