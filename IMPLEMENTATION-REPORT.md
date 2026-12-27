@@ -8,7 +8,7 @@
 
 ## Executive status
 
-**Gatekeeper is partially implemented, not complete, and not release-ready.** The branch contains useful deterministic validation/sanitization and a resumable scan core, but the build currently fails. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, a concrete DG adapter and Windows 10 smoke tests remain outstanding.
+**Gatekeeper is partially implemented, not complete, and not release-ready.** The branch contains useful deterministic validation/sanitization and a resumable scan core, but the build currently fails. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, DG orchestration/tool integration and Windows 10 smoke tests remain outstanding.
 
 ## 1. What exists in code
 
