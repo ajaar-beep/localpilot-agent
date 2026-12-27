@@ -19,6 +19,10 @@ command_timeout_secs = 120
 server_startup_wait_secs = 60
 keep_server_alive_after_exit = true
 
+# Bundled engine: llama-server in engine/, models in models/ (used when server_command is unset).
+# server_model = "your-model.gguf"
+# server_sleep_idle_secs = 600
+
 # 0.4.0
 # Context window in tokens. Unset = read from llama-server /props, else 4096.
 # context_tokens = 4096
