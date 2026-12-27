@@ -2,7 +2,15 @@
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
 
+## Project engineering records
+
+- [Architecture decisions and Gatekeeper/ML boundaries](DECISIONS.md)
+- [Open issues, status and acceptance criteria](OPEN-ISSUES.md)
+- [Current implementation and CI report](IMPLEMENTATION-REPORT.md)
+- [Roadmap](ROADMAP.md)
+
 ## What's new in 0.11.0
+
 - Added a resumable SQLite-backed scan core with UTF-8-safe chunks, content/config/model invalidation, per-chunk retry, redacted untrusted-input framing, and strict request budgets. The core API is currently not exposed as a TUI command.
 - Fixed-rule gatekeeper strips terminal controls from tool results, omits binary output, validates tool arguments before approval, and redacts common secrets in messages sent to online profiles. Redaction applies only to outgoing requests; stored history and files are unchanged.
 
