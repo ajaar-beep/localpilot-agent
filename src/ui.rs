@@ -47,7 +47,7 @@ struct App {
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
     config: Config, store: Store, approval: Option<String>,
-    live: String, scroll: usize, enabled: HashSet<String>, skills: Vec<String>, once: Vec<String>, stats: Stats, profile: String, home: (Config, usize), n_ctx: usize, cpt: f32, ctx_tokens: usize,
+    live: String, scroll: usize, anchor: Option<(usize, usize)>, seen: usize, no_mouse: bool, enabled: HashSet<String>, skills: Vec<String>, once: Vec<String>, stats: Stats, profile: String, home: (Config, usize), n_ctx: usize, cpt: f32, ctx_tokens: usize,
 }
 impl App {
     fn new(mut config: Config, store: Store, n_ctx: usize, notes: Vec<String>) -> Result<Self> {
@@ -55,8 +55,8 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
-        app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · PgUp/PgDn scroll · Ctrl-C cancel/quit]", VERSION));
+        let mut app = Self { anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · wheel, PgUp/PgDn, Ctrl-Up/Down scroll · F2 mouse · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
         app.reload()?;
@@ -65,8 +65,8 @@ impl App {
     fn log(&mut self, s: impl Into<String>) {
         let s: String = s.into();
         let k = kind_of(&s, Kind::Plain);
-        for l in clean(&s).split('\n') { self.lines.push((k, l.to_string())); if self.scroll > 0 { self.scroll += 1; } }
-        if self.lines.len() > MAX_LIVE_LINES { let excess = self.lines.len() - MAX_LIVE_LINES; self.lines.drain(0..excess); }
+        for l in clean(&s).split('\n') { self.lines.push((k, l.to_string())); }
+        if self.lines.len() > MAX_LIVE_LINES { let excess = self.lines.len() - MAX_LIVE_LINES; self.lines.drain(0..excess); if let Some(a) = self.anchor.as_mut() { a.0 = a.0.saturating_sub(excess); } }
     }
     fn reload(&mut self) -> Result<()> {
         self.messages = self.store.load_messages()?;
@@ -150,18 +150,64 @@ fn skill_body(cfg: &Config, name: &str) -> Result<String> {
     skills(cfg).into_iter().find(|s| s.name == name).map(|s| s.body).ok_or_else(|| anyhow!("No skill '{}' (see /skills)", name))
 }
 fn byte_at(s: &str, chars: usize) -> usize { s.char_indices().nth(chars).map_or(s.len(), |(i, _)| i) }
-fn draw(terminal: &mut Term, app: &App) -> Result<()> {
+/// Moves a (line, wrapped row) position by `delta` rows (positive = up). Returns the position and rows moved.
+fn shift(rows_of: &dyn Fn(usize) -> usize, n: usize, mut pos: (usize, usize), delta: isize) -> ((usize, usize), isize) {
+    let mut moved = 0;
+    while moved < delta { if pos.1 > 0 { pos.1 -= 1; } else if pos.0 > 0 { pos.0 -= 1; pos.1 = rows_of(pos.0) - 1; } else { break; } moved += 1; }
+    while moved > delta { if pos.1 + 1 < rows_of(pos.0) { pos.1 += 1; } else if pos.0 + 1 < n { pos = (pos.0 + 1, 0); } else { break; } moved -= 1; }
+    (pos, moved)
+}
+/// Signed number of rows from `from` up to `to` (negative when `to` is below).
+fn shift_len(rows_of: &dyn Fn(usize) -> usize, from: (usize, usize), to: (usize, usize)) -> isize {
+    let index = |p: (usize, usize)| (0..p.0).map(|i| rows_of(i)).sum::<usize>() + p.1;
+    index(from) as isize - index(to) as isize
+}
+fn mouse_scroll(app: &mut App, m: &MouseEvent) {
+    match m.kind { MouseEventKind::ScrollUp => app.scroll = app.scroll.saturating_add(3), MouseEventKind::ScrollDown => app.scroll = app.scroll.saturating_sub(3), _ => {} }
+}
+/// F2: wheel scrolling (on) or normal text selection (off).
+fn toggle_mouse(app: &mut App) {
+    app.no_mouse = !app.no_mouse;
+    let done = if app.no_mouse { execute!(io::stdout(), DisableMouseCapture) } else { execute!(io::stdout(), EnableMouseCapture) };
+    if done.is_ok() { app.log(if app.no_mouse { "[mouse off: select and copy text normally; F2 turns wheel scrolling back on]" } else { "[mouse on: wheel scrolls; F2 (or Shift-drag) to select text]" }); }
+}
+fn draw(terminal: &mut Term, app: &mut App) -> Result<()> {
     terminal.draw(|f| {
         let input_rows = app.input.split('\n').count().min(6) as u16;
         let chunks = Layout::default().direction(Direction::Vertical).constraints([Constraint::Min(4), Constraint::Length(input_rows + 2), Constraint::Length(1)]).split(f.area());
         let w = (chunks[0].width.saturating_sub(2) as usize).max(1); let h = chunks[0].height.saturating_sub(2) as usize;
-        let mut src: Vec<(Kind, String)> = app.lines.iter().rev().take(app.scroll + h + 1).rev().cloned().collect();
-        if !app.live.is_empty() { let live = clean(&format!("Assistant: {}", app.live)); src.extend(live.split('\n').map(|l| (Kind::Agent, l.to_string()))); }
+        let live: Vec<(Kind, String)> = if app.live.is_empty() { Vec::new() } else { clean(&format!("Assistant: {}", app.live)).split('\n').map(|l| (Kind::Agent, l.to_string())).collect() };
+        let kept = app.lines.len(); let n = kept + live.len();
+        let at = |i: usize| if i < kept { &app.lines[i] } else { &live[i - kept] };
+        let rows_of = |i: usize| wrap_rows(std::slice::from_ref(&at(i).1), w).len();
+        // While scrolled, the view is pinned to a line, so new output never moves it.
+        let mut end = None;
+        if app.scroll > 0 && n > 0 {
+            let last = (n - 1, rows_of(n - 1) - 1);
+            let from = app.anchor.map_or(last, |(i, r)| { let i = i.min(n - 1); (i, r.min(rows_of(i) - 1)) });
+            let (mut pos, moved) = shift(&rows_of, n, from, app.scroll as isize - app.seen as isize);
+            // Never scroll above the first full screen.
+            let (mut first, mut left) = (0, h.max(1));
+            while first + 1 < n && rows_of(first) < left { left -= rows_of(first); first += 1; }
+            let floor = (first, (left - 1).min(rows_of(first) - 1));
+            let mut used = app.seen as isize + moved;
+            if pos < floor { pos = floor; used = app.seen as isize + shift_len(&rows_of, from, floor); }
+            if used > 0 && pos != last { app.scroll = used as usize; app.anchor = Some(pos); end = Some(pos); } else { app.scroll = 0; }
+        }
+        if app.scroll == 0 { app.anchor = None; }
+        app.seen = app.scroll;
+        let (mut i, mut r) = match end { Some((i, r)) => (i + 1, Some(r)), None => (n, None) };
         let mut rows: Vec<(Kind, String)> = Vec::new();
-        for (k, l) in &src { for r in wrap_rows(std::slice::from_ref(l), w) { rows.push((*k, r)); } }
-        let sc = app.scroll.min(rows.len().saturating_sub(h)); let end = rows.len() - sc; let start = end.saturating_sub(h);
-        let title = if sc > 0 { format!(" LocalPilot — ↑{} rows (Ctrl-End = latest) ", sc) } else { " LocalPilot ".to_string() };
-        let text: Vec<Line> = rows[start..end].iter().map(|(k, l)| Line::from(Span::styled(l.clone(), style_of(*k)))).collect();
+        while i > 0 && rows.len() < h {
+            i -= 1;
+            let (kind, line) = at(i);
+            let mut part = wrap_rows(std::slice::from_ref(line), w);
+            if let Some(r) = r.take() { part.truncate(r + 1); }
+            for row in part.into_iter().rev() { if rows.len() < h { rows.push((*kind, row)); } }
+        }
+        rows.reverse();
+        let title = if app.scroll > 0 { " LocalPilot — scrolled back (PgDn, wheel; Ctrl-End = latest) ".to_string() } else { " LocalPilot ".to_string() };
+        let text: Vec<Line> = rows.iter().map(|(k, l)| Line::from(Span::styled(l.clone(), style_of(*k)))).collect();
         f.render_widget(Paragraph::new(text).block(Block::default().title(title).borders(Borders::ALL)), chunks[0]);
         let secs = app.busy_since.elapsed().as_secs();
         let spin = ['|', '/', '-', '\\'][(app.busy_since.elapsed().as_millis() / 150 % 4) as usize];
@@ -198,6 +244,9 @@ fn edit_key(app: &mut App, k: &KeyEvent) -> bool {
         KeyCode::Right => app.cursor = (app.cursor + 1).min(len),
         KeyCode::Home => app.cursor = 0,
         KeyCode::End if ctrl => app.scroll = 0,
+        KeyCode::Up if ctrl => app.scroll = app.scroll.saturating_add(1),
+        KeyCode::Down if ctrl => app.scroll = app.scroll.saturating_sub(1),
+        KeyCode::F(2) => toggle_mouse(app),
         KeyCode::End => app.cursor = len,
         KeyCode::Tab => tab(app),
         KeyCode::Esc => { app.input.clear(); app.cursor = 0; app.hist_pos = None; }
@@ -227,7 +276,11 @@ fn is_ctrl_c(k: &KeyEvent) -> bool { k.kind == KeyEventKind::Press && k.code == 
 fn pump_ui(terminal: &mut Term, app: &mut App) -> Result<bool> {
     let mut cancel = false;
     while event::poll(Duration::ZERO)? {
-        if let Event::Key(k) = event::read()? { if k.kind != KeyEventKind::Press { continue; } if is_ctrl_c(&k) { cancel = true; } else { edit_key(app, &k); } }
+        match event::read()? {
+            Event::Key(k) if k.kind == KeyEventKind::Press => { if is_ctrl_c(&k) { cancel = true; } else { edit_key(app, &k); } }
+            Event::Mouse(m) => mouse_scroll(app, &m),
+            _ => {}
+        }
     }
     draw(terminal, app)?; Ok(cancel)
 }

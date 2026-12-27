@@ -6,7 +6,7 @@ use anyhow::{anyhow, Context, Result};
 use chrono::Utc;
 use command_group::{CommandGroup, GroupChild};
 use crossterm::{
-    event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
+    event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseEvent, MouseEventKind},
     execute,
     terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
 };
@@ -183,14 +183,16 @@ async fn main() -> Result<()> {
     notes.extend(store.notes.iter().cloned());
     let n_ctx = match config.context_tokens { Some(n) => n, None => match detect_n_ctx(&client, &config).await { Some(n) => { notes.push(format!("[context window {} tokens, read from server /props]", n)); n } None => { notes.push("[context window unknown (server /props unavailable); assuming 4096 — set context_tokens in localpilot.toml]".into()); 4096 } } };
     if prompt_budget_tokens(n_ctx, config.max_tokens) < 1024 { notes.push(format!("[warning: only ~{} tokens of the {}-token window remain for the prompt; lower max_tokens or raise the server context]", prompt_budget_tokens(n_ctx, config.max_tokens), n_ctx)); }
-    enable_raw_mode()?; let mut stdout = io::stdout(); execute!(stdout, EnterAlternateScreen)?;
+    enable_raw_mode()?; let mut stdout = io::stdout(); execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
     let mut terminal = Terminal::new(CrosstermBackend::new(stdout))?;
     let mut app = App::new(config.clone(), store, n_ctx, notes)?;
     let result = async {
         loop {
-            draw(&mut terminal, &app)?;
+            draw(&mut terminal, &mut app)?;
             if event::poll(Duration::from_millis(100))? {
-                if let Event::Key(key) = event::read()? {
+                let event = event::read()?;
+                if let Event::Mouse(m) = &event { mouse_scroll(&mut app, m); }
+                if let Event::Key(key) = event {
                     if key.kind != KeyEventKind::Press { continue; }
                     if is_ctrl_c(&key) { app.quit = true; }
                     else if key.code == KeyCode::Enter && !key.modifiers.contains(KeyModifiers::ALT) {
@@ -235,7 +237,7 @@ async fn main() -> Result<()> {
         }
         Ok::<(), anyhow::Error>(())
     }.await;
-    disable_raw_mode().ok(); execute!(terminal.backend_mut(), LeaveAlternateScreen).ok(); terminal.show_cursor().ok();
+    disable_raw_mode().ok(); execute!(terminal.backend_mut(), DisableMouseCapture, LeaveAlternateScreen).ok(); terminal.show_cursor().ok();
     if let Some(mut proc) = managed_server.take() { if !config.keep_server_alive_after_exit { let _ = proc.kill(); let _ = proc.wait(); } }
     result
 }
