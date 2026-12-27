@@ -174,7 +174,7 @@ fn draw(terminal: &mut Term, app: &App) -> Result<()> {
         let row = before.matches('\n').count(); let col = before.rsplit('\n').next().unwrap_or("").chars().count();
         let top = row.saturating_sub(input_rows as usize - 1); let off = col.saturating_sub(iw.saturating_sub(1));
         let shown: Vec<Line> = app.input.split('\n').enumerate().skip(top).take(input_rows as usize).map(|(i, l)| Line::from(l.chars().skip(if i == row { off } else { 0 }).take(iw).collect::<String>())).collect();
-        f.render_widget(Paragraph::new(shown).block(Block::default().title(title).borders(Borders::ALL).border_style(Style::default().fg(color))), chunks[1]);
+        f.render_widget(Paragraph::new(shown).block(Block::default().title(hint(&app.input).filter(|_| app.approval.is_none()).unwrap_or_else(|| title.to_string())).borders(Borders::ALL).border_style(Style::default().fg(color))), chunks[1]);
         f.set_cursor_position((chunks[1].x + 1 + (col - off) as u16, chunks[1].y + 1 + (row - top) as u16));
         let tools: Vec<&str> = GROUPS.iter().filter(|(g, _)| app.config.tool_exposure == "all" || app.enabled.contains(*g)).map(|(g, _)| *g).collect();
         f.render_widget(Paragraph::new(Line::from(vec![Span::styled(format!(" {} ", badge), Style::default().fg(Color::Black).bg(color).add_modifier(Modifier::BOLD)), Span::styled(if online { format!(" ONLINE: {} ", app.profile) } else { String::new() }, Style::default().fg(Color::White).bg(Color::Red).add_modifier(Modifier::BOLD)), Span::raw(format!(" {} | ctx ~{}/{} | tools: {} ", app.status, app.ctx_tokens, app.n_ctx, if tools.is_empty() { "-".to_string() } else { tools.join("+") }))])), chunks[2]);
@@ -199,6 +199,7 @@ fn edit_key(app: &mut App, k: &KeyEvent) -> bool {
         KeyCode::Home => app.cursor = 0,
         KeyCode::End if ctrl => app.scroll = 0,
         KeyCode::End => app.cursor = len,
+        KeyCode::Tab => tab(app),
         KeyCode::Esc => { app.input.clear(); app.cursor = 0; app.hist_pos = None; }
         KeyCode::Up => {
             if app.history.is_empty() { return true; }

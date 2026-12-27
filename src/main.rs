@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.8.0";
+const VERSION: &str = "0.9.0";
 const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
@@ -215,11 +215,18 @@ async fn main() -> Result<()> {
                             app.once.clear(); continue;
                         }
                         if text == "/bench" { if let Err(e) = run_bench(&client, &mut terminal, &mut app).await { app.log(format!("[error] {:#}", e)); } continue; }
+                        if text == "/compact" { if let Err(e) = compact(&client, &mut terminal, &mut app).await { app.log(format!("[error] {:#}", e)); } continue; }
+                        if text == "/continue" {
+                            match continue_prompt(&app.messages) { Some(p) => run_one(&client, &mut terminal, &mut app, p).await, None => app.log("[nothing to continue]") }
+                            continue;
+                        }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
                         let limit = app.chunk_chars();
                         if text.len() > limit {
                             if let Err(e) = run_parts(&client, &mut terminal, &mut app, "", &text).await { app.log(format!("[error] {:#}", e)); }
-                        } else { run_one(&client, &mut terminal, &mut app, text).await; }
+                        } else {
+                            if app.auto_compact() && app.needs_compact(text.len()) { if let Err(e) = compact(&client, &mut terminal, &mut app).await { app.log(format!("[error] {:#}", e)); } }
+                            run_one(&client, &mut terminal, &mut app, text).await; }
                         app.once.clear();
                     } else { edit_key(&mut app, &key); }
                 }
@@ -235,3 +242,4 @@ async fn main() -> Result<()> {
 
 include!("tests.rs");
 include!("tests08.rs");
+include!("tests09.rs");

@@ -18,6 +18,8 @@ const HELP: &[&str] = &[
     "  /rollback [n]         restore the last n files the agent wrote",
     "  /partial [tokens|off] · /think [auto|on|off]",
     "  /bench · /bench make <dir> · /bench check <dir>",
+    "  /compact · /compact auto on|off   model-written summary replaces old context",
+    "  /continue             resume an answer that stopped early · Tab completes commands",
     "  /skills [category]    categories, or the skills in one",
     "  /skill <load|unload|default> <name>   this session · every session (repeat to remove)",
     "  /use <name,name> <message>   skills for one message",
@@ -142,6 +144,10 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
         "/think" => {
             if !arg.is_empty() { if !["auto", "on", "off"].contains(&arg) { return Err(anyhow!("Usage: /think <auto|on|off>")); } app.store.set_setting("think", arg)?; }
             app.log(format!("[thinking: {} — local servers only, and only if the model template supports it]", app.thinking()));
+        }
+        "/compact" => {
+            match arg { "auto on" => app.store.set_setting("auto_compact", "on")?, "auto off" => app.store.set_setting("auto_compact", "off")?, "auto" => {}, _ => return Err(anyhow!("Usage: /compact [auto on|off]")) }
+            app.log(format!("[automatic compaction: {}]", if app.auto_compact() { "on" } else { "off" }));
         }
         "/bench" => {
             let (action, dir) = arg.split_once(' ').map(|(a, d)| (a, d.trim().trim_matches('"'))).ok_or_else(|| anyhow!("Usage: /bench | /bench make <dir> | /bench check <dir>"))?;
