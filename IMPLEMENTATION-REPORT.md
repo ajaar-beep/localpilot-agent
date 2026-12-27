@@ -60,13 +60,18 @@ GitHub Actions run #58 for commit 623ec81927f742412d8a642ffafd0d2e463c7f54 compl
 
 This report must not be interpreted as a passing build or successful target-machine test.
 
-## 4. Gatekeeper's intended place in LocalPilot
+## 4. Corrected Gatekeeper placement and workflow
 
-SG is the deterministic control plane between model proposals and tools/filesystem/processes. It validates, bounds, sanitizes, applies permissions and mediates approvals. It owns evidence integrity metadata, path checks, pacing and audit records.
+The intended order is **User → SG → DG**, not User → model → SG.
 
-DG is an optional advisory plane alongside retrieval and triage. It can rank/retrieve candidate evidence, identify related entities/symbols and flag suspicious content for review. Its output is untrusted and can only influence relevance ordering or warnings.
+- **User:** ultimate authority and final veto.
+- **SG:** first LocalPilot control component after the user; deterministic authority for policy, schema/argument validation, path checks, permissions, approval, output bounds/sanitation and audit.
+- **DG:** dynamic orchestration layer containing the tiny model. It is planned to route tasks, select and coordinate tools, prepare structured calls, manage the tool loop and coordinate retrieval/evidence.
+- **Task model:** the user's configured main local LLM for substantive reasoning and answer synthesis. This is distinct from DG's tiny model. The earlier label "primary LLM" was ambiguous and is retired.
 
-The primary LLM remains the planner/reasoner/synthesizer. It proposes tool calls and interprets evidence; SG validates every tool call. Neither the primary LLM nor DG can grant permission or overrule SG.
+Tool workflow: DG proposes/prepares an operation → SG validates and authorizes it → DG's dispatcher invokes it → result returns through SG sanitation/bounds → DG coordinates the next step. SG denial is final. Neither DG nor either model can grant permissions or overrule SG.
+
+The tiny model belongs inside DG. Tool orchestration belongs to DG; deterministic enforcement remains SG's responsibility. This is the intended architecture, not a claim that all these components are implemented in the inspected code.
 
 ## 5. ML placement and candidates
 
@@ -81,7 +86,7 @@ Previously discussed candidates (none selected/integrated/benchmarked):
 
 Proposed roles: embedding for semantic candidate retrieval; reranker for second-stage ordering; injection classifier for warnings/triage; NER for entity/symbol linking. All remain DG advisory. Exact model URLs, checkpoints, quantization, license, runtime compatibility, memory and latency are unverified and must be checked before adoption.
 
-Evaluation gate: one challenger at a time, optional Cargo feature, single-slot resource lease; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency retrieval and performance while the main model is loaded. Benchmark on Lenovo Z570 i7-2670QM AVX1-only. Any sidecar causing swap fails; retain only if clearly better than ripgrep + FTS5 + structural chunking.
+Evaluation gate: one challenger at a time, optional Cargo feature, single-slot resource lease; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency retrieval and performance while the task model is loaded. Benchmark on Lenovo Z570 i7-2670QM AVX1-only. Any sidecar causing swap fails; retain only if clearly better than ripgrep + FTS5 + structural chunking.
 
 ## 6. Release criteria
 
