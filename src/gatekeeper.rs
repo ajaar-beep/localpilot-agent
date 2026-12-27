@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 /// Remove ANSI CSI/OSC escape sequences and terminal control characters.
 /// CRLF and lone CR are normalized to LF. LF and TAB are retained.
 pub fn strip(s: &str) -> String {
@@ -296,7 +294,7 @@ pub fn envelope(source: &str, ok: bool, part: usize, parts: usize, body: &str) -
 }
 
 #[cfg(test)]
-mod tests {
+mod gatekeeper_tests {
     use super::*;
     use serde_json::json;
 
