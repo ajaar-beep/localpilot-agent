@@ -1,16 +1,96 @@
-# Implementation report — Gatekeeper and resumable analysis
+# Implementation report — Gatekeeper, scan and retrieval
 
-## Existing architecture retained
-The repository already contained a deterministic tool-call validator and terminal sanitization in src/gatekeeper.rs, outbound secret redaction in src/turn.rs, SQLite persistence in src/store.rs, context budgeting, and process-tree cleanup. These were retained; no tool routing or approval flow was replaced.
+**Inspected branch:** gatekeeper  
+**Inspected commit:** 623ec81927f742412d8a642ffafd0d2e463c7f54  
+**Package version:** 0.11.0  
+**Inspection date:** 2026-12-27  
+**Verification:** GitHub source inspection and CI log inspection. No local cargo fmt/test/clippy was run.
 
-## Added
-- src/scan.rs: deterministic UTF-8-safe chunking, content/config/model fingerprinting, SQLite run/chunk ledger, persisted results and failures, retry/resume, bounded per-invocation work.
-- Input budget is conservatively estimated at one token per Unicode scalar plus prompt overhead, capped at 1,000. The analysis callback receives a 1,500-token output ceiling.
-- Scan chunks are redacted and stripped before SQLite persistence; the model-bound copy is additionally framed as untrusted input. Raw source files are never rewritten. The ledger stores the sanitized chunk text and findings locally.
-- Dynamic Gatekeeper advisory contract is optional behind the dynamic-gatekeeper Cargo feature. Its result cannot authorize a Static Gatekeeper denial; the default implementation is no-op.
-- Tests cover UTF-8 chunking, resume/invalidation, retry, redaction/framing, and SG precedence.
+## Executive status
 
-## Deliberate limitation
-The scan engine is a reusable core API, not yet wired to a TUI /scan command. The TUI command path is monolithic; adding an untested command without a local Rust toolchain would risk existing behavior. A later UI integration can call process_scan_chunks and render ScanProgress.
+**Gatekeeper is partially implemented, not complete, and not release-ready.** The branch contains useful deterministic validation/sanitization and a resumable scan core, but the build currently fails. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, a concrete DG adapter and Windows 10 smoke tests remain outstanding.
 
-Fingerprints are non-cryptographic and used only for cache invalidation, not trust or identity. No local cargo fmt/test/clippy execution was available through this GitHub-only editing path; CI must validate the commits.
+## 1. What exists in code
+
+### Static Gatekeeper (SG)
+- Tool-call argument parsing and a strict supported JSON-schema subset: required properties, known properties, supported types, integer coercion and nested array-item checks.
+- Limits tool argument JSON to 64 KiB and nesting depth 32.
+- Terminal output sanitation removes ANSI/OSC and control/hidden-format characters, normalizes line endings, and supports binary-output detection.
+- Untrusted tool output can be framed and bounded before returning to the model.
+- Common-secret redaction is applied to messages sent to non-local/online profiles. This is not a complete scanner and does not rewrite stored history/files.
+- Existing path resolver canonicalizes paths, rejects parent traversal and restricts paths to workspace/allowed directories; recursive search skips symlinks.
+- Existing permissions are allow/ask/deny. Shell command text is shown for approval; some workspace writes display a resolved target.
+
+### Resumable scan core (src/scan.rs)
+- Deterministic UTF-8-safe chunking with a nominal 600-byte chunk size and newline preference.
+- SQLite run/chunk ledger; input/config/model fingerprint invalidation; persisted per-chunk results/errors; retry/resume.
+- Work bounded to at most 32 chunks per invocation.
+- Input estimate is Unicode scalar count plus 160 prompt-overhead units, capped at 1,000; callback receives output ceiling 1,500.
+- Chunk content is stripped/redacted before SQLite persistence; model-bound content is framed as untrusted.
+- Fingerprint is non-cryptographic and suitable only for cache invalidation, not identity or integrity.
+- Tests exist for UTF-8 chunking, resume/invalidation, retries, redaction/framing and SG precedence.
+
+### Dynamic Gatekeeper (DG)
+- Optional Cargo feature dynamic-gatekeeper exposes advisory DgAdvice and a trait plus no-op implementation.
+- Static decision helper returns the SG decision regardless of DG advice.
+- No concrete adapter or live caller integration was found.
+
+## 2. What is not complete
+
+- No TUI /scan command, progress/cancel UI, pause/resume UX, source selection or final synthesis flow.
+- Scan chunking is byte-oriented, not language/syntax-aware; no import/call-graph/cross-file dependency preservation.
+- No shared versioned evidence envelope with explicit truncation and omitted byte/line metadata.
+- No ripgrep integration or SQLite FTS5 retrieval index was found. Existing workspace_search is a simple bounded recursive line scan.
+- Main model prompt budgeting remains estimate-based; scan's Unicode-scalar estimate is also not a true tokenizer guarantee.
+- No atomic pending-chunk claim/lease was observed for concurrent scan workers.
+- Approval is not yet bound to a canonical structured operation, full args, working directory and expiry/nonce. Persistent allow mode bypasses per-call confirmation by design.
+- Path validation is not a hardened filesystem sandbox; TOCTOU race resistance is not established.
+- Source files remain composed with include! rather than proper Rust modules.
+- Session import, model-written compaction summaries and atomic file replacement remain on roadmap.
+- Windows 10 PowerShell/Job Object behavior and /shutdown are not smoke-tested.
+
+## 3. CI status — release blocker
+
+GitHub Actions run #58 for commit 623ec81927f742412d8a642ffafd0d2e463c7f54 completed with **failure**:
+- Windows: cargo test --release failed.
+- Linux musl: cargo test --release failed.
+- Both logs show E0753 for inner doc comments at the start of src/scan.rs and E0252 duplicate imports (anyhow, params, Connection, Path, Result) because scan.rs is included into main.rs shared namespace.
+- OpenBSD job failed too; its independent root cause was not confirmed in this inspection.
+- Release job was skipped because required jobs failed.
+
+This report must not be interpreted as a passing build or successful target-machine test.
+
+## 4. Gatekeeper's intended place in LocalPilot
+
+SG is the deterministic control plane between model proposals and tools/filesystem/processes. It validates, bounds, sanitizes, applies permissions and mediates approvals. It owns evidence integrity metadata, path checks, pacing and audit records.
+
+DG is an optional advisory plane alongside retrieval and triage. It can rank/retrieve candidate evidence, identify related entities/symbols and flag suspicious content for review. Its output is untrusted and can only influence relevance ordering or warnings.
+
+The primary LLM remains the planner/reasoner/synthesizer. It proposes tool calls and interprets evidence; SG validates every tool call. Neither the primary LLM nor DG can grant permission or overrule SG.
+
+## 5. ML placement and candidates
+
+The accepted strategy is deterministic Tier 0 first: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes. Benchmark it on the real 200 MB+ multilingual corpus before evaluating learned sidecars.
+
+Previously discussed candidates (none selected/integrated/benchmarked):
+- Embeddings: all-MiniLM-L6-v2 (22.7M, 384-d; English), bge-small-en-v1.5 (English), EmbeddingGemma-300M (reported multilingual/100+ languages).
+- Reranking: ms-marco-MiniLM-L6-v2 (22.7M cross-encoder; English-oriented).
+- Injection advisory: Llama Prompt Guard 2 22M and 86M (22M noted as weaker multilingual).
+- Entity extraction: GLiNER-small-v2.1 (166M; English) and GLiNER-multi-v2.1 (209M).
+- DeBERTa-v3-xsmall was mentioned, but exact checkpoint/task was not established in retrieved record.
+
+Proposed roles: embedding for semantic candidate retrieval; reranker for second-stage ordering; injection classifier for warnings/triage; NER for entity/symbol linking. All remain DG advisory. Exact model URLs, checkpoints, quantization, license, runtime compatibility, memory and latency are unverified and must be checked before adoption.
+
+Evaluation gate: one challenger at a time, optional Cargo feature, single-slot resource lease; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency retrieval and performance while the main model is loaded. Benchmark on Lenovo Z570 i7-2670QM AVX1-only. Any sidecar causing swap fails; retain only if clearly better than ripgrep + FTS5 + structural chunking.
+
+## 6. Release criteria
+
+1. Resolve compile errors and all P0 issues in OPEN-ISSUES.md.
+2. Complete declared Gatekeeper/evidence/Tier 0 release scope.
+3. Pass Windows, Linux and OpenBSD CI.
+4. Run actual Windows 10 smoke tests.
+5. Benchmark target-host RAM/latency and verify no swap for selected configuration.
+6. Align README, roadmap, version and release notes with verified behavior.
+7. Obtain explicit user approval before merging to main or publishing stable.
+
+See DECISIONS.md for durable architecture decisions and OPEN-ISSUES.md for issue-level acceptance criteria.
