@@ -11,7 +11,7 @@ LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model 
 
 ## What's new in 0.11.0
 
-- Added a resumable SQLite-backed scan core with UTF-8-safe chunks, content/config/model invalidation, per-chunk retry, redacted untrusted-input framing, and strict request budgets. The core API is currently not exposed as a TUI command.
+- Added a resumable SQLite-backed scan core with UTF-8-safe chunks, content/config/model invalidation, per-chunk retry, redacted untrusted-input framing, and a conservative per-chunk input-budget estimate. The core API is currently not exposed as a TUI command.
 - Fixed-rule gatekeeper strips terminal controls from tool results, omits binary output, validates tool arguments before approval, and redacts common secrets in messages sent to online profiles. Redaction applies only to outgoing requests; stored history and files are unchanged.
 
 ## What's new in 0.10.0
