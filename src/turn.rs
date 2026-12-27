@@ -1,10 +1,11 @@
 // ───────────────────────────── model call (streaming) ─────────────────────────────
-async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &mut App, msgs: &[ChatMessage], tools: &[Value]) -> Result<ModelReply> {
+async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &mut App, msgs: &[ChatMessage], tools: &[Value], limit: u32, prefix: &str) -> Result<ModelReply> {
     let cfg = app.config.clone();
     let idle = Duration::from_secs(cfg.model_idle_timeout_secs.max(5));
     let url = format!("{}/chat/completions", cfg.endpoint.trim_end_matches('/'));
-    let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":cfg.max_tokens});
+    let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":limit});
     if is_local(&cfg.endpoint) {
+        match app.thinking().as_str() { "off" => body["chat_template_kwargs"] = json!({"enable_thinking": false}), "on" => body["chat_template_kwargs"] = json!({"enable_thinking": true}), _ => {} }
         if let Some(v) = cfg.repeat_penalty { body["repeat_penalty"] = json!(v); }
         if let Some(v) = cfg.dry_multiplier { body["dry_multiplier"] = json!(v); }
     }
@@ -32,7 +33,7 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
         let Some(chunk) = item else { break };
         buf.extend_from_slice(&chunk.context("Model stream interrupted")?);
         for line in split_lines(&mut buf) {
-            match acc.feed(&line)? { Feed::Done => { done = true; } Feed::Text => { app.live = acc.content.clone(); app.status = format!("Model is writing… ({} chars)", acc.content.chars().count()); } Feed::Thought => { app.status = format!("Model reasoning… ({} chars)", acc.reasoning_chars); } Feed::Skip => {} }
+            match acc.feed(&line)? { Feed::Done => { done = true; } Feed::Text => { app.live = format!("{}{}", prefix, acc.content); app.status = format!("Model is writing… ({} chars)", acc.content.chars().count()); } Feed::Thought => { app.status = format!("Model reasoning… ({} chars)", acc.reasoning_chars); } Feed::Skip => {} }
         }
         let size = acc.content.len() + acc.thought.len();
         if size >= checked + 200 { checked = size; if is_looping(&acc.content) || is_looping(&acc.thought) { reply.looped = true; break; } }
@@ -42,6 +43,37 @@ async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &
     reply.calls = if reply.looped { Vec::new() } else { acc.tool_calls(app.messages.len()) };
     reply.usage_output = acc.usage_output; reply.tps = acc.tps;
     reply.content = acc.content; reply.usage_prompt = acc.usage_prompt; reply.finish = acc.finish;
+    Ok(reply)
+}
+
+/// One answer, fetched in parts of `/partial` tokens so long output is checkpointed and loops are caught early.
+async fn call_partial(client: &reqwest::Client, terminal: &mut Term, app: &mut App, msgs: &[ChatMessage], tools: &[Value]) -> Result<ModelReply> {
+    let part = app.partial();
+    let limit = if part == 0 { app.config.max_tokens } else { part.min(app.config.max_tokens) };
+    let mut reply = call_model_stream(client, terminal, app, msgs, tools, limit, "").await?;
+    if part == 0 { return Ok(reply); }
+    let local = is_local(&app.config.endpoint);
+    let mut prefill = local;
+    for n in 2..=app.config.partial_parts {
+        if reply.cancelled || reply.looped || !reply.calls.is_empty() || reply.finish.as_deref() != Some("length") || reply.content.trim().is_empty() { break; }
+        if est_tokens(total_chars(msgs) + reply.content.len(), app.cpt) + limit as usize >= app.n_ctx { break; }
+        app.log(format!("[checkpoint: part {} reached {} tokens; continuing]", n - 1, limit));
+        let so_far = reply.content.clone();
+        let ask = |prefill: bool| {
+            let mut m = msgs.to_vec(); m.push(ChatMessage::simple("assistant", so_far.clone()));
+            if !prefill { m.push(ChatMessage::simple("user", format!("Your answer was cut off. Continue from exactly after these last characters, without repeating or commenting:\n«{}»", last_chars(&so_far, 200)))); }
+            m
+        };
+        let mut next = call_model_stream(client, terminal, app, &ask(prefill), tools, limit, if prefill { &so_far } else { "" }).await;
+        if next.is_err() && prefill { prefill = false; next = call_model_stream(client, terminal, app, &ask(false), tools, limit, "").await; }
+        let next = match next { Ok(r) => r, Err(e) => { app.log(format!("[could not continue: {:#}]", e)); break; } };
+        let add = |a: Option<u64>, b: Option<u64>| a.zip(b).map(|(a, b)| a + b);
+        reply.content = join_parts(&so_far, &next.content);
+        reply.usage_output = add(reply.usage_output, next.usage_output);
+        reply.cancelled = next.cancelled; reply.finish = next.finish; reply.calls = next.calls; reply.tps = next.tps;
+        reply.looped = next.looped || is_looping(&reply.content);
+        if next.content.is_empty() { break; }
+    }
     Ok(reply)
 }
 
@@ -75,18 +107,19 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
     let mut guard = LoopGuard::default();
     for round in 0..=rounds {
         let tools = app.tools(); let mut env = app.environment();
-        let pinned = app.store.setting(&format!("task.{}", app.store.session_id)).filter(|x| !x.is_empty()).or_else(|| (round > 0).then(|| head(&user_text, 300).to_string()));
+        let pinned = if app.bench { None } else { app.store.setting(&format!("task.{}", app.store.session_id)).filter(|x| !x.is_empty()).or_else(|| (round > 0).then(|| head(&user_text, 300).to_string())) };
         if let Some(p) = pinned { env.push_str(&format!("\nCurrent task (stay on it; do not start unrelated work): {}", p)); } let tools_chars = serde_json::to_string(&tools)?.len() + env.len();
         let (mut ctx, info) = build_context(&app.messages, app.budget_chars(tools_chars));
         if let Some(first) = ctx.iter_mut().find(|m| m.role == "system") { first.content = Some(format!("{}{}", first.content.clone().unwrap_or_default(), env)); }
         app.ctx_tokens = est_tokens(info.chars + tools_chars, app.cpt);
+        app.compacted |= info.dropped_groups > 0 || info.elided;
         if info.dropped_groups > 0 { app.log(format!("[context compacted: {} older turn(s) summarized away to fit {} tokens]", info.dropped_groups, app.n_ctx)); }
         else if info.elided { app.log("[context compacted: old tool output shortened]"); }
         if info.overflow { app.log("[warning: context still exceeds the budget; raise the server -c / context_tokens or lower max_tokens]"); }
         app.status = format!("Waiting for model (round {})", round + 1); app.busy_since = Instant::now(); app.live.clear(); draw(terminal, app)?;
         let sent_chars = info.chars + tools_chars;
         let started = Instant::now();
-        let reply = call_model_stream(client, terminal, app, &ctx, &tools).await;
+        let reply = call_partial(client, terminal, app, &ctx, &tools).await;
         let reply = match reply { Ok(r) => r, Err(e) => { app.live.clear(); return Err(e); } };
         app.live.clear();
         if !reply.cancelled {
@@ -119,7 +152,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
         for call in calls {
             let id = call["id"].as_str().unwrap_or("").to_string(); let name = call["function"]["name"].as_str().unwrap_or("").to_string();
             let args: Value = serde_json::from_str(call["function"]["arguments"].as_str().unwrap_or("{}")).unwrap_or_else(|e| json!({"_parse_error": e.to_string()}));
-            let exposed = name == "enable_tools" || name == "skill_load" || app.config.tool_exposure == "all" || tool_group(&name).map_or(true, |g| app.enabled.contains(g));
+            let exposed = name == "enable_tools" || name == "skill_load" || name == "recall" || app.config.tool_exposure == "all" || tool_group(&name).map_or(true, |g| app.enabled.contains(g));
             if !exposed {
                 let msg = format!("Tool '{}' is not enabled. Call enable_tools with groups [\"{}\"] first.", name, tool_group(&name).unwrap_or("read"));
                 app.log(format!("[tool blocked: {}]", msg)); app.store.begin_tool(&id, &name, None, None, "not_enabled")?; app.push_message(ChatMessage::tool(id, msg))?; continue;
@@ -134,6 +167,10 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             app.status = format!("Using tool: {}", name);
             if app.perm(&name) == "deny" {
                 app.log(format!("[tool blocked: {} is denied by /perm]", name)); app.store.begin_tool(&id, &name, None, Some(false), "denied")?; app.push_message(ChatMessage::tool(id, "Tool is disabled by the user.".into()))?; continue;
+            }
+            if name == "recall" {
+                let out = recall(app, &args); app.log(format!("[tool request] recall {}", head(&args.to_string(), 200)));
+                app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, truncate(out)))?; continue;
             }
             if name == "skill_load" {
                 let n = args["name"].as_str().unwrap_or("");
@@ -184,10 +221,16 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                 }
                 let start = Instant::now();
                 let rid = app.store.begin_tool(&id, &name, None, None, "running")?;
+                let undo = (name == "workspace_write").then(|| snapshot(&app.config, args["path"].as_str().unwrap_or("")));
                 let output = match execute_non_shell(&app.config, &name, &args) {
                     Ok(s) => { app.log(format!("[tool result: {}]\n{}", name, s)); app.store.finish_tool(rid, &s, "", Some(0), start.elapsed().as_millis(), "completed")?; s }
                     Err(e) => { let msg = e.to_string(); app.log(format!("[tool error: {}] {}", name, msg)); app.store.finish_tool(rid, "", &msg, None, start.elapsed().as_millis(), "failed")?; format!("Tool error: {}", msg) }
                 };
+                match undo {
+                    Some(Ok((path, before))) if !output.starts_with("Tool error") => app.store.add_backup(&plain(&path), before.as_deref(), args["content"].as_str().unwrap_or("").as_bytes())?,
+                    Some(Err(e)) if !output.starts_with("Tool error") => app.log(format!("[warning: no rollback copy kept: {}]", e)),
+                    _ => {}
+                }
                 app.push_message(ChatMessage::tool(id, truncate(output)))?;
             }
             app.status = "Tool result delivered; continuing".into(); draw(terminal, app)?;

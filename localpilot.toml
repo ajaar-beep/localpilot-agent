@@ -19,6 +19,7 @@ command_timeout_secs = 120
 server_startup_wait_secs = 60
 keep_server_alive_after_exit = true
 
+# 0.4.0
 # Context window in tokens. Unset = read from llama-server /props, else 4096.
 # context_tokens = 4096
 # "dynamic" exposes tools by relevance (smaller prompt); "all" exposes every tool.
@@ -28,6 +29,15 @@ export_dir = "localpilot-data/exports"
 model_idle_timeout_secs = 300
 # Extra directories the file tools may use (also settable with /allow).
 # extra_dirs = ["C:\\projects"]
+
+# Repetition control (llama-server, local endpoint only). Try 1.1 / 0.8 if a model loops.
+# repeat_penalty = 1.1
+# dry_multiplier = 0.8
+
+# Long answers arrive in parts with a checkpoint (0 = off). Change live with /partial.
+partial_tokens = 1500
+partial_parts = 4
+# Thinking: "auto", "on" or "off" (/think). To limit it at server level add "--reasoning-budget", "0" to server_args.
 
 # Folder of skills: <skills_dir>/<category>/<name>/SKILL.md
 skills_dir = "skills"
