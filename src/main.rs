@@ -160,6 +160,7 @@ impl ChatMessage {
     }
 }
 
+include!("gatekeeper.rs");
 include!("store.rs");
 include!("context.rs");
 include!("tools.rs");
