@@ -8,7 +8,7 @@ mod tests08 {
         assert_eq!(last_chars("héllo", 3), "llo");
         let r = redact("password = hunter2 and token:abc123 Bearer zzz.yyy sk-abcdefghijklmnop ok");
         assert!(!r.contains("hunter2") && !r.contains("abc123") && !r.contains("zzz") && !r.contains("sk-abc") && r.ends_with("ok"), "{}", r);
-        assert_eq!(redact("\\ttoken=abc\\n\\ta\\tb"), "\\ttoken=[redacted]\\n\\ta\\tb");
+        assert_eq!(redact("\ttoken=abc\n\ta\tb"), "\ttoken=[redacted]\n\ta\tb");
         let s = Store::init(Connection::open_in_memory().unwrap()).unwrap();
         s.init_extras().unwrap(); s.add_note("global", "one", "full text").unwrap();
         assert_eq!(s.notes_in(&["global".into()]).len(), 1); assert!(s.notes_in(&["session:x".into()]).is_empty());
@@ -24,6 +24,6 @@ mod tests08 {
         let _ = fs::remove_dir_all(&d);
     }
     #[test] fn redaction_preserves_tabs_and_line_boundaries() {
-        assert_eq!(redact("\\ttoken=abc\\n\\ta\\tb"), "\\ttoken=[redacted]\\n\\ta\\tb");
+        assert_eq!(redact("\ttoken=abc\n\ta\tb"), "\ttoken=[redacted]\n\ta\tb");
     }
 }
