@@ -18,6 +18,8 @@ const HELP: &[&str] = &[
     "  /rollback [n]         restore the last n files the agent wrote",
     "  /partial [tokens|off] · /think [auto|on|off]",
     "  /bench · /bench make <dir> · /bench check <dir>",
+    "  /cpu [quiet|balanced|full|default]   CPU use of the server LocalPilot starts",
+    "  /calibrate [full]     measure what this model handles; sets partial and chunk sizes",
     "  /compact · /compact auto on|off   model-written summary replaces old context",
     "  /continue             resume an answer that stopped early · Tab completes commands",
     "  /skills [category]    categories, or the skills in one",

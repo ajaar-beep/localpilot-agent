@@ -160,7 +160,10 @@ fn join_parts(prev: &str, next: &str) -> String {
 fn last_chars(s: &str, n: usize) -> &str { let i = s.char_indices().rev().nth(n.saturating_sub(1)).map_or(0, |x| x.0); &s[i..] }
 impl App {
     /// Tokens per part; 0 = off.
-    fn partial(&self) -> u32 { self.store.setting("partial").and_then(|v| v.parse().ok()).unwrap_or(self.config.partial_tokens) }
+    fn partial(&self) -> u32 {
+        let measured = (self.cal.output > 0 && is_local(&self.config.endpoint)).then(|| (self.cal.output as u32 * 8 / 10).clamp(300, 4000));
+        self.store.setting("partial").and_then(|v| v.parse().ok()).or(measured.filter(|_| self.config.partial_tokens > 0)).unwrap_or(self.config.partial_tokens)
+    }
     fn thinking(&self) -> String { self.store.setting("think").unwrap_or_else(|| self.config.thinking.clone()) }
 }
 
@@ -256,7 +259,7 @@ fn continue_prompt(messages: &[ChatMessage]) -> Option<String> {
 }
 
 // ───────────────────────────── Tab completion ─────────────────────────────
-const COMMANDS: &[&str] = &["/help", "/exit", "/quit", "/shutdown", "/new", "/clear", "/sessions", "/resume", "/title", "/delete", "/undo", "/export", "/backup", "/workdir", "/allow", "/disallow", "/tools", "/perm", "/memory", "/note", "/notes", "/rollback", "/partial", "/think", "/bench", "/compact", "/continue", "/skills", "/skill", "/use", "/model", "/paste", "/stats", "/task"];
+const COMMANDS: &[&str] = &["/help", "/exit", "/quit", "/shutdown", "/new", "/clear", "/sessions", "/resume", "/title", "/delete", "/undo", "/export", "/backup", "/workdir", "/allow", "/disallow", "/tools", "/perm", "/memory", "/note", "/notes", "/rollback", "/partial", "/think", "/bench", "/compact", "/continue", "/cpu", "/calibrate", "/skills", "/skill", "/use", "/model", "/paste", "/stats", "/task"];
 /// Completes the last word from `options`: returns the new input and the remaining candidates.
 fn complete(input: &str, options: &[String]) -> (String, Vec<String>) {
     let start = input.rfind(|c| c == ' ' || c == ',').map_or(0, |i| i + 1);
@@ -288,6 +291,8 @@ fn options_for(app: &App, input: &str) -> Vec<String> {
         ("/memory", 3) => list(&["add", "del"]),
         ("/note", 2) => list(&["add", "show", "del"]),
         ("/note", 3) if words[1] == "add" => list(&SCOPES),
+        ("/cpu", 2) => list(&["quiet", "balanced", "full", "default"]),
+        ("/calibrate", 2) => list(&["full"]),
         ("/think", 2) => list(&["auto", "on", "off"]),
         ("/partial", 2) => list(&["off"]),
         ("/compact", 2) => list(&["auto"]),

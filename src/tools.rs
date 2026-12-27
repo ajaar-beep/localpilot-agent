@@ -35,8 +35,7 @@ fn exposed_tools(enabled: &HashSet<String>, all: bool) -> Vec<Value> {
 fn tool_group(name: &str) -> Option<&'static str> { GROUPS.iter().find(|(_, ns)| ns.contains(&name)).map(|(g, _)| *g) }
 
 fn truncate(s: String) -> String {
-    if s.len() <= MAX_TOOL_OUTPUT { return s; }
-    format!("{}\n...[truncated at {} bytes]", head(&s, MAX_TOOL_OUTPUT), MAX_TOOL_OUTPUT)
+    trim_ends(&s, TOOL_LIMIT.load(std::sync::atomic::Ordering::Relaxed))
 }
 /// Drops the Windows verbatim prefix that canonicalize() adds (PowerShell and users dislike it).
 fn plain(p: &Path) -> String { let s = p.display().to_string(); s.strip_prefix(r"\\?\").map(str::to_string).unwrap_or(s) }
