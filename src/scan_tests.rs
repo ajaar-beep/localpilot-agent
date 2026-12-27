@@ -12,6 +12,13 @@ mod scan_tests {
         assert_eq!(l.progress(id).unwrap().completed,1);assert_eq!(l.next_pending(id).unwrap().unwrap().ordinal,1);
         let changed=l.begin(Path::new("x.txt"),&(s+"changed"),"m","r1").unwrap();assert_ne!(id,changed);assert_eq!(l.progress(changed).unwrap().completed,0);
     }
+    #[test] fn ledger_persists_only_redacted_chunk_content(){
+        let c=Connection::open_in_memory().unwrap();let l=ScanLedger::open(&c).unwrap();
+        let id=l.begin(Path::new("secret.txt"),"token=secret123","m","c").unwrap();
+        let chunk=l.next_pending(id).unwrap().unwrap();
+        assert!(!chunk.text.contains("secret123"));
+        assert!(chunk.text.contains("[redacted]"));
+    }
     #[test] fn failed_chunks_retry_without_erasing_completed(){
         let c=Connection::open_in_memory().unwrap();let l=ScanLedger::open(&c).unwrap();let id=l.begin(Path::new("x"),&"z".repeat(9000),"m","c").unwrap();
         let first=l.next_pending(id).unwrap().unwrap();l.fail(&first,"temporary").unwrap();
