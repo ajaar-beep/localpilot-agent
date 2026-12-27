@@ -473,7 +473,11 @@ fn is_hidden_format(ch: char) -> bool {
 fn head_tail(text: &str, max_bytes: usize) -> String {
     if text.len() <= max_bytes { return text.to_owned(); }
     let marker = "\n[… middle omitted by Static Gatekeeper …]\n";
-    if max_bytes <= marker.len() + 8 { return marker.chars().take(max_bytes).collect(); }
+    if max_bytes <= marker.len() + 8 {
+        let mut out=String::new();
+        for ch in marker.chars() { if out.len()+ch.len_utf8()>max_bytes { break; } out.push(ch); }
+        return out;
+    }
     let remaining = max_bytes - marker.len();
     let mut head_end = remaining / 2;
     while !text.is_char_boundary(head_end) { head_end -= 1; }
