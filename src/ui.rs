@@ -43,6 +43,7 @@ fn style_of(k: Kind) -> Style {
     }
 }
 struct App {
+    bench: bool, compacted: bool,
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
     config: Config, store: Store, approval: Option<String>,
@@ -54,7 +55,7 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let mut app = Self { bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · PgUp/PgDn scroll · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
@@ -70,19 +71,21 @@ impl App {
     fn reload(&mut self) -> Result<()> {
         self.messages = self.store.load_messages()?;
         if self.messages.is_empty() { let sys = ChatMessage::simple("system", self.config.system_prompt.clone()); self.store.save_message(&sys)?; self.messages.push(sys); }
-        self.enabled.clear(); self.scroll = 0;
+        self.enabled.clear(); self.scroll = 0; self.compacted = false;
         Ok(())
     }
     fn push_message(&mut self, msg: ChatMessage) -> Result<()> { self.store.save_message(&msg)?; self.messages.push(msg); Ok(()) }
     /// "allow" | "ask" | "deny". Shell can never be silently defaulted to allow.
     fn perm(&self, tool: &str) -> String {
+        if self.bench { return if tool == "powershell" { "deny".into() } else { "allow".into() }; }
         self.store.setting(&format!("perm.{}", tool)).unwrap_or_else(|| if tool == "powershell" || tool == "workspace_write" { "ask".into() } else { "allow".into() })
     }
     fn tools(&self) -> Vec<Value> {
         let mut v = exposed_tools(&self.enabled, self.config.tool_exposure == "all");
         v.retain(|t| self.perm(t["function"]["name"].as_str().unwrap_or("")) != "deny");
         let names: Vec<String> = skills(&self.config).into_iter().map(|s| s.name).collect();
-        if !names.is_empty() { v.push(json!({"type":"function","function":{"name":"skill_load","description":format!("Load instructions for a skill. Available: {}", names.join(", ")),"parameters":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}}})); }
+        if !self.bench && (self.compacted || !self.visible_notes().is_empty()) { v.push(recall_def()); }
+        if !names.is_empty() && !self.bench { v.push(json!({"type":"function","function":{"name":"skill_load","description":format!("Load instructions for a skill. Available: {}", names.join(", ")),"parameters":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}}})); }
         v
     }
     /// Added to the system message on every request (never stored in history).
@@ -90,7 +93,8 @@ impl App {
         let wd = workspace_root(&self.config).map(|p| plain(&p)).unwrap_or_default();
         let mut s = format!("\n\nEnvironment: OS={}. Working directory: {}\nRelative paths in file tools and PowerShell resolve from it; prefer relative paths.", std::env::consts::OS, wd);
         if !self.config.extra_dirs.is_empty() { s.push_str(&format!("\nAlso allowed: {}", self.config.extra_dirs.join(", "))); }
-        let mem = memory_lines(); if !mem.is_empty() { s.push_str(&format!("\nMemory:\n- {}", mem.join("\n- "))); }
+        if self.bench { return s; }
+        s.push_str(&self.memory_block());
         for n in self.active_skills() { if let Ok(body) = skill_body(&self.config, &n) { s.push_str(&format!("\nSkill {}:\n{}", n, body)); } }
         s
     }

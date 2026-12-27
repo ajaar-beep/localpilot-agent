@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.7.0";
+const VERSION: &str = "0.8.0";
 const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
@@ -50,6 +50,11 @@ const CTX_SAFETY_TOKENS: usize = 128;
 #[serde(default)]
 struct Config {
     /// llama-server repetition controls; sent to local endpoints only, when set.
+    /// Tokens per answer part before pausing and continuing (0 = off), and how many parts at most.
+    partial_tokens: u32,
+    partial_parts: u32,
+    /// "auto" | "on" | "off" (local servers; only templates with enable_thinking obey).
+    thinking: String,
     repeat_penalty: Option<f32>,
     dry_multiplier: Option<f32>,
     skills_dir: String,
@@ -106,6 +111,9 @@ impl Default for Config {
             export_dir: "localpilot-data/exports".into(),
             model_idle_timeout_secs: 300,
             extra_dirs: Vec::new(),
+            partial_tokens: 1500,
+            partial_parts: 4,
+            thinking: "auto".into(),
             repeat_penalty: None,
             dry_multiplier: None,
             skills_dir: "skills".into(),
@@ -153,6 +161,7 @@ include!("tools.rs");
 include!("model.rs");
 include!("proc.rs");
 include!("guard.rs");
+include!("extras.rs");
 include!("ui.rs");
 include!("turn.rs");
 include!("commands.rs");
@@ -162,6 +171,7 @@ include!("server.rs");
 async fn main() -> Result<()> {
     let (config, cfg_warn) = load_config("localpilot.toml");
     let store = Store::open(&config.database)?;
+    store.init_extras()?;
     let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
     let mut managed_server: Option<Child> = None;
     if !server_ready(&client, &config).await && config.server_command.as_ref().map(|s| !s.trim().is_empty()).unwrap_or(false) {
@@ -204,6 +214,7 @@ async fn main() -> Result<()> {
                             if let Err(e) = done { app.log(format!("[error] {:#}", e)); }
                             app.once.clear(); continue;
                         }
+                        if text == "/bench" { if let Err(e) = run_bench(&client, &mut terminal, &mut app).await { app.log(format!("[error] {:#}", e)); } continue; }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
                         let limit = app.chunk_chars();
                         if text.len() > limit {

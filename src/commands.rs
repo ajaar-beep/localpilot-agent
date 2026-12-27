@@ -13,7 +13,11 @@ const HELP: &[&str] = &[
     "  /allow <dir> · /disallow <dir>   extra directories for file tools",
     "  /tools                list tools and permissions",
     "  /perm <tool|read|write|shell> <allow|ask|deny>",
-    "  /memory [add <text> | del <n>]",
+    "  /memory [global|project|session] [add <text> | del <n>]",
+    "  /note add [global|project|session] <summary>  keep the last reply · /notes · /note show|del <id>",
+    "  /rollback [n]         restore the last n files the agent wrote",
+    "  /partial [tokens|off] · /think [auto|on|off]",
+    "  /bench · /bench make <dir> · /bench check <dir>",
     "  /skills [category]    categories, or the skills in one",
     "  /skill <load|unload|default> <name>   this session · every session (repeat to remove)",
     "  /use <name,name> <message>   skills for one message",
@@ -53,7 +57,7 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
         "/delete" => {
             if arg.is_empty() { return Err(anyhow!("Usage: /delete <n|id> (see /sessions)")); }
             let id = app.store.resolve_session(arg)?; let title = app.store.session_meta(&id)?.0;
-            if confirm(app, terminal, format!("Permanently delete session {} — {}?", id, title))? { app.store.delete_session(&id)?; app.reload()?; app.history = app.store.history(); app.log("[session deleted]"); }
+            if confirm(app, terminal, format!("Permanently delete session {} — {}?", id, title))? { app.store.delete_session(&id)?; app.store.purge_extras(&id)?; app.reload()?; app.history = app.store.history(); app.log("[session deleted]"); }
         }
         "/undo" => {
             let n: usize = if arg.is_empty() { 1 } else { arg.parse().context("Usage: /undo [n]")? };
@@ -90,12 +94,63 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
             app.log(format!("[{}: {}]", names.join(", "), v[1]));
         }
         "/memory" => {
-            let mut m = memory_lines();
-            if let Some(t) = arg.strip_prefix("add ") { m.push(t.trim().to_string()); save_memory(&m)?; }
-            else if let Some(n) = arg.strip_prefix("del ") { let n: usize = n.trim().parse()?; if n == 0 || n > m.len() { return Err(anyhow!("No memory #{}", n)); } m.remove(n - 1); save_memory(&m)?; }
-            else if !arg.is_empty() { return Err(anyhow!("Usage: /memory [add <text> | del <n>]")); }
-            app.log(format!("[memory: {} item(s), file {}]", m.len(), memory_path().display()));
-            for (i, l) in m.iter().enumerate() { app.log(format!("  {}. {}", i + 1, l)); }
+            let (scope, rest) = match arg.split_once(' ').unwrap_or((arg, "")) { (s, r) if SCOPES.contains(&s) => (s, r.trim()), _ => ("global", arg) };
+            let mut m = level_memory(app, scope);
+            if let Some(t) = rest.strip_prefix("add ") { m.push(t.trim().to_string()); save_level_memory(app, scope, &m)?; }
+            else if let Some(n) = rest.strip_prefix("del ") { let n: usize = n.trim().parse()?; if n == 0 || n > m.len() { return Err(anyhow!("No memory #{}", n)); } m.remove(n - 1); save_level_memory(app, scope, &m)?; }
+            else if !rest.is_empty() { return Err(anyhow!("Usage: /memory [global|project|session] [add <text> | del <n>]")); }
+            let shown: Vec<&str> = if arg.is_empty() { SCOPES.to_vec() } else { vec![scope] };
+            for sc in shown { let m = level_memory(app, sc); app.log(format!("[{} memory: {} item(s)]", sc, m.len())); for (i, l) in m.iter().enumerate() { app.log(format!("  {}. {}", i + 1, l)); } }
+        }
+        "/notes" => {
+            let notes = app.visible_notes();
+            app.log(format!("[{} note(s)]", notes.len()));
+            for n in notes { app.log(format!("  #{} ({}) {}", n.id, n.scope.split(':').next().unwrap_or(""), n.summary)); }
+        }
+        "/note" => {
+            let (action, rest) = arg.split_once(' ').map(|(a, r)| (a, r.trim())).ok_or_else(|| anyhow!("Usage: /note add [scope] <summary> | show <id> | del <id>"))?;
+            match action {
+                "add" => {
+                    let (scope, summary) = match rest.split_once(' ') { Some((s, r)) if SCOPES.contains(&s) => (s, r.trim()), _ => ("project", rest) };
+                    let body = app.messages.iter().rev().find(|m| m.role == "assistant" && m.content.as_deref().map_or(false, |c| !c.trim().is_empty())).and_then(|m| m.content.clone()).ok_or_else(|| anyhow!("No reply to keep yet"))?;
+                    let id = app.store.add_note(&scope_key(app, scope), summary, &body)?; app.log(format!("[note #{} saved ({})]", id, scope));
+                }
+                "show" => { let out = recall(app, &json!({"id": rest})); app.log(format!("[note]\n{}", out)); }
+                "del" => { let id: i64 = rest.trim_start_matches('#').parse()?; if !app.visible_notes().iter().any(|n| n.id == id) { return Err(anyhow!("No note #{}", id)); } app.store.delete_note(id)?; app.log("[note deleted]"); }
+                _ => return Err(anyhow!("Usage: /note <add|show|del> …")),
+            }
+        }
+        "/rollback" => {
+            let n: usize = if arg.is_empty() { 1 } else { arg.parse().context("Usage: /rollback [n]")? };
+            let list = app.store.backups(n)?;
+            if list.is_empty() { app.log("[nothing to roll back in this session]"); return Ok(()); }
+            let names: Vec<&str> = list.iter().map(|b| b.1.as_str()).collect();
+            if !confirm(app, terminal, format!("Restore, newest first: {}? (PowerShell changes are not covered)", names.join(", ")))? { return Ok(()); }
+            for (id, path, before, after) in &list {
+                if restore(path, before.as_deref(), after)? { app.store.drop_backup(*id)?; app.log(format!("[{} {}]", if before.is_some() { "restored" } else { "removed" }, path)); }
+                else { app.log(format!("[warning: {} changed since the agent wrote it; left alone]", path)); break; }
+            }
+        }
+        "/partial" => {
+            if !arg.is_empty() {
+                let v: u32 = if arg == "off" { 0 } else { arg.parse().context("Usage: /partial <tokens|off>")? };
+                if v != 0 && v < 100 { return Err(anyhow!("Use at least 100 tokens")); }
+                app.store.set_setting("partial", &v.to_string())?;
+            }
+            let v = app.partial(); app.log(if v == 0 { "[partial answers off]".into() } else { format!("[partial answers: {} tokens per part, up to {} parts, never above max_tokens {} per part]", v, app.config.partial_parts, app.config.max_tokens) });
+        }
+        "/think" => {
+            if !arg.is_empty() { if !["auto", "on", "off"].contains(&arg) { return Err(anyhow!("Usage: /think <auto|on|off>")); } app.store.set_setting("think", arg)?; }
+            app.log(format!("[thinking: {} — local servers only, and only if the model template supports it]", app.thinking()));
+        }
+        "/bench" => {
+            let (action, dir) = arg.split_once(' ').map(|(a, d)| (a, d.trim().trim_matches('"'))).ok_or_else(|| anyhow!("Usage: /bench | /bench make <dir> | /bench check <dir>"))?;
+            let root = workspace_root(&app.config)?.join(dir);
+            match action {
+                "make" => { bench_make(&root)?; app.log(format!("[tasks written to {}; run each prompt with that task's folder as working directory, then /bench check]", plain(&root))); }
+                "check" => for t in bench_tasks() { app.log(format!("  {:<9} {}", t.name, if bench_passed(&root.join(t.name), &t) { "PASS" } else { "FAIL" })); },
+                _ => return Err(anyhow!("Usage: /bench | /bench make <dir> | /bench check <dir>")),
+            }
         }
         "/skills" => {
             let all = skills(&app.config);
