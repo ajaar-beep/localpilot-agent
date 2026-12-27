@@ -234,3 +234,4 @@ async fn main() -> Result<()> {
 }
 
 include!("tests.rs");
+include!("tests08.rs");

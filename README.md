@@ -2,6 +2,14 @@
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
 
+## What's new in 0.8.0
+- **Memory levels:** `/memory global|project|session add <text>`; `AGENTS.md` in the working directory is read too.
+- **Notes:** `/note add <summary>` keeps the last reply; only the summary is sent, the model expands it with the `recall` tool. `recall` can also search earlier messages that were compacted away. Common secret shapes are masked (not a full scanner).
+- **Partial answers:** replies arrive in parts of 1500 tokens with a checkpoint and continue from the cut (`/partial`). This does not by itself reduce hallucination.
+- **Rollback:** `/rollback [n]` restores files written by the agent's write tool (not by PowerShell).
+- **Thinking:** `/think auto|on|off` (local servers, only if the model template supports it).
+- **Benchmark:** `/bench` runs five fixed tasks and appends to `localpilot-data/bench.csv`; `/bench make <dir>` and `/bench check <dir>` grade other harnesses on the same tasks.
+
 ## What's new in 0.7.0
 
 - Full scrollback; multi-line input (Alt+Enter, or paste); `/paste <file> [instruction]` and oversized messages are sent in parts.
