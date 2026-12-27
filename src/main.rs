@@ -161,6 +161,7 @@ impl ChatMessage {
 }
 
 include!("gatekeeper.rs");
+include!("scan.rs");
 include!("store.rs");
 include!("context.rs");
 include!("tools.rs");
@@ -261,3 +262,4 @@ include!("tests.rs");
 include!("tests08.rs");
 include!("tests09.rs");
 include!("tests10.rs");
+include!("scan_tests.rs");
