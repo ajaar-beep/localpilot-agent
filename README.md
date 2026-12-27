@@ -1,6 +1,9 @@
-# LocalPilot 0.5.0
+# LocalPilot 0.11.0
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
+
+## What's new in 0.11.0
+- Fixed-rule gatekeeper strips terminal controls from tool results, omits binary output, validates tool arguments before approval, and redacts common secrets in messages sent to online profiles. Redaction applies only to outgoing requests; stored history and files are unchanged.
 
 ## What's new in 0.10.0
 - **Managed engine:** put `llama-server` (with its DLLs) in `engine/` and one `.gguf` in `models/` next to LocalPilot; it starts the server itself. With several models set `server_model`. Server output goes to `localpilot-data/server.log`.
