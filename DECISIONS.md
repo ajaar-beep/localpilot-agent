@@ -16,9 +16,10 @@ Evidence labels: **Accepted** = explicit project decision; **Implemented** = vis
 
 ## 2. Gatekeeper authority model
 
-8. **SG is the security authority — Accepted.** SG owns deterministic validation/enforcement: tool schema and argument validation, path and operation checks, output sanitation/bounds, permission policy and approval gating. Model output is untrusted input.
-9. **DG is advisory only — Accepted.** DG may advise retrieval, ranking, triage or escalation. It must never grant permission, validate a path/command, bypass approval or reverse an SG denial.
-10. **Main model owns synthesis — Accepted.** The primary model interprets context, reasons over evidence, plans and synthesizes the user-facing answer. It is not the security authority.
+8. **User → SG → DG ordering — Accepted.** SG is the first LocalPilot control component after the user. The user is the ultimate authority; SG is the system's deterministic policy/enforcement authority beneath the user.
+9. **SG is authoritative — Accepted.** SG owns deterministic validation/enforcement: tool schema and argument validation, path and operation checks, output sanitation/bounds, permission policy and approval gating. Model output and DG output are untrusted.
+10. **DG is the dynamic orchestration layer — Accepted.** DG contains the tiny model and is planned to handle tool orchestration: interpret/route tool intents, select tools, prepare calls, coordinate retrieval and manage the tool loop. DG does not independently authorize actions. Every proposed operation must pass through SG before execution; DG cannot bypass or reverse an SG denial.
+11. **Task model terminology — Clarified.** The earlier phrase "primary LLM" was ambiguous and is retired. "Task model" means the user's configured main local model for substantive task reasoning and answer synthesis; it is distinct from DG's tiny model. DG coordinates the task/tool workflow. The task model is not an authority and cannot bypass SG.
 11. **Approval binds to operation — Accepted requirement; implementation incomplete.** Approval should cover exact operation, canonical arguments, working directory/context and bounded validity period/nonce. Material changes require fresh approval. Persistent allow permissions are explicit user configuration, not model discretion.
 12. **No security by model confidence — Accepted.** DG scores, classifier labels, embedding similarity, reranker scores or LLM judgement cannot authorize execution or weaken deterministic denial.
 13. **No sandbox claim — Accepted.** Approval is consent, not process isolation, least privilege, filesystem isolation or rollback of arbitrary shell side effects.
@@ -40,27 +41,41 @@ SG is the trusted control plane around an untrusted model and untrusted workspac
 
 ### Dynamic Gatekeeper (DG)
 
-DG is an optional, replaceable advisory layer. Permitted jobs:
+DG is the dynamic orchestration layer and contains the tiny model. Its planned responsibilities include:
 
-- Rank candidate files/chunks and suggest relevant evidence.
-- Expand retrieval with semantic neighbours, related symbols, entities or cross-file references.
-- Triage likely prompt-injection content for warnings or review priority.
-- Suggest when a scan needs broader context, a second pass or human review.
-- Attach advisory confidence/relevance metadata with model/version provenance.
+- Interpret and route incoming task/tool intents; select the appropriate tool or workflow.
+- Prepare structured tool-call proposals and coordinate the tool loop.
+- Coordinate retrieval, ranking, chunk selection and evidence gathering.
+- Use the tiny model for bounded routing/classification/planning tasks where deterministic rules are insufficient.
+- Optionally use embedding, reranking, injection-triage and entity-extraction components as DG sub-capabilities.
+- Coordinate the user's configured task model for substantive reasoning and answer synthesis.
+- Track tool-call state and return sanitized, provenance-bearing results into the task workflow.
 
-Forbidden jobs:
+**Enforcement boundary:** DG may prepare and dispatch an operation only after SG has validated and authorized it. SG is the first control component after the user and remains authoritative. DG cannot grant permission, relax policy, alter an SG decision or convert model confidence into authorization. Tool results pass through SG sanitation/bounds before being trusted as application data.
 
-- Authorize, deny or silently execute operations.
-- Relax SG path, schema, command, permission or approval decisions.
-- Convert classifier output into trusted instructions.
-- Treat similarity/confidence as proof of correctness or provenance.
+DG failure, timeout, missing tiny model, malformed output or feature disablement must fail safely: no unapproved side effect may execute. Deterministic SG enforcement remains active. Retrieval may fall back to the Tier 0 baseline.
 
-DG failure, timeout, missing model, malformed output or feature disablement must fall back to deterministic Tier 0 retrieval and SG enforcement.
+The user's configured task model is distinct from DG's tiny model. The old term "primary LLM" is retired because it obscured that distinction.
+
+### Task model
+
+The task model is the user's configured main local LLM for substantive task reasoning and answer synthesis. It is not part of SG and is not the tiny DG model. DG coordinates its interaction with tools and evidence. Its tool proposals remain untrusted until SG validation/authorization.
+
+### Tool execution sequence
+
+1. User submits a task; SG receives it first and applies deterministic input/policy checks.
+2. DG receives the permitted task context; its tiny model and deterministic orchestration select workflows/tools.
+3. DG prepares a structured operation proposal.
+4. SG validates arguments, canonical paths, policy and approval; denial is final.
+5. After authorization, DG's tool dispatcher invokes the approved operation.
+6. Tool output returns through SG for sanitation, bounds and provenance handling.
+7. DG coordinates further tool/model steps; the task model synthesizes the answer.
+8. SG applies final output/data-boundary checks before the response reaches the user.
 
 ## 4. Tier 0 before ML
 
 14. **Deterministic retrieval baseline — Accepted.** Build and benchmark file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes before learned retrieval.
-15. **Baseline before challenger — Accepted.** Record recall@5/@10, end-to-end latency, peak resident RAM, per-language results, cross-file dependency retrieval accuracy and performance with primary model loaded.
+15. **Baseline before challenger — Accepted.** Record recall@5/@10, end-to-end latency, peak resident RAM, per-language results, cross-file dependency retrieval accuracy and performance with task model loaded.
 16. **One ML challenger at a time — Accepted.** Each optional sidecar is behind a Cargo feature and single-slot resource lease. Benchmark one at a time. Retain only if it clearly beats Tier 0 without swap pressure; otherwise remove/disable it.
 17. **Target-host proof — Accepted.** AVX1 compatibility, inference provider, RAM, latency and coexistence with primary model must be measured on Z570. ONNX Runtime/ORT AVX2 assumptions are unverified; pure-Rust or llama.cpp-compatible implementations require feasibility checks.
 
@@ -95,8 +110,8 @@ These are previously discussed candidates, not approved dependencies or benchmar
 - **Reranker:** optional DG second-stage ordering of retrieved candidates. Cannot remove provenance or hide retrieval gaps.
 - **Injection classifier:** optional DG warning/triage signal on untrusted content. Cannot declare content safe or trusted.
 - **NER/entity model:** optional DG extraction of entities/symbols for cross-document links. Extracted entities remain hypotheses with source spans.
-- **Primary LLM:** task planning, tool-call proposals, code/research reasoning and synthesis. Every tool proposal passes SG.
-- **Resource lease:** one optional sidecar active at a time; release it before primary-model work if memory pressure requires. Sidecars must not trigger swap on benchmark host.
+- **Task model:** substantive task reasoning and answer synthesis; DG coordinates its workflow. Tool proposals pass SG.
+- **Resource lease:** one optional sidecar active at a time; release it before task-model work if memory pressure requires. Sidecars must not trigger swap on benchmark host.
 
 ## 8. Release and verification policy
 
