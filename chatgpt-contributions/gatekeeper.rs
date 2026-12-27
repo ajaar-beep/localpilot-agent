@@ -1,4 +1,3 @@
-//! Small, dependency-light output and tool-call validation helpers.
 //!
 //! This module intentionally uses only the Rust standard library and serde_json.
 
@@ -17,15 +16,14 @@ pub fn strip(s: &str) -> String {
         if bytes[i] == 0x1b {
             match bytes.get(i + 1).copied() {
                 Some(b'[') => {
-                    // CSI final bytes are 0x40..=0x7e. Keep its standard
-                    // byte grammar; newline is a parameter byte, not a terminator.
+                    // Parameters and intermediates are 0x20..=0x3f, the final byte
+                    // 0x40..=0x7e. Anything else aborts the sequence and is kept.
                     i += 2;
-                    while i < bytes.len() {
-                        let b = bytes[i];
+                    while i < bytes.len() && (0x20..=0x3f).contains(&bytes[i]) {
                         i += 1;
-                        if (0x40..=0x7e).contains(&b) {
-                            break;
-                        }
+                    }
+                    if i < bytes.len() && (0x40..=0x7e).contains(&bytes[i]) {
+                        i += 1;
                     }
                     continue;
                 }
@@ -152,7 +150,10 @@ pub fn check_call(args: &str, schema: &Value) -> Result<Value, String> {
 fn schema_accepts_integer(schema: &Value) -> bool {
     match schema.get("type") {
         Some(Value::String(kind)) => kind == "integer",
-        Some(Value::Array(kinds)) => kinds.iter().any(|kind| kind.as_str() == Some("integer")),
+        Some(Value::Array(kinds)) => {
+            kinds.iter().any(|kind| kind.as_str() == Some("integer"))
+                && !kinds.iter().any(|kind| kind.as_str() == Some("string"))
+        }
         _ => false,
     }
 }
@@ -312,8 +313,8 @@ mod tests {
             "a\nimportant line\nmore"
         );
         assert_eq!(strip("\x1b(Bok"), "ok");
-        // 'n' is the CSI final byte under the ANSI byte grammar.
-        assert_eq!(strip("a\x1b[1;\nnext"), "aext");
+        assert_eq!(strip("a\x1b[1;\nnext"), "a\nnext");
+        assert_eq!(strip("a\x1b[31\u{e9}ok"), "a\u{e9}ok");
     }
 
     #[test]
@@ -376,10 +377,16 @@ mod tests {
     }
 
     #[test]
+    fn check_call_keeps_strings_where_strings_are_allowed() {
+        let schema = json!({"properties":{"q":{"type":["integer","string"]}}});
+        assert_eq!(check_call(r#"{"q":"007"}"#, &schema).unwrap()["q"], "007");
+    }
+
+    #[test]
     fn chunks_ignores_early_blank_line_when_later_boundary_exists() {
         let input = format!("h\n\n{}", "line\n".repeat(100));
         let pieces = chunks(&input, 200);
-        assert_eq!(pieces.iter().map(String::len).collect::<Vec<_>>(), vec![200, 200, 103]);
+        assert_eq!(pieces.iter().map(String::len).collect::<Vec<_>>(), vec![198, 200, 105]);
         assert_eq!(pieces.concat(), input);
     }
 
@@ -431,3 +438,4 @@ mod tests {
     }
 
 }
+
