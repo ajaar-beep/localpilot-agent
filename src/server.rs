@@ -3,7 +3,9 @@ fn maybe_start_managed_server(cfg: &Config) -> Result<Option<Child>> {
     let command = match &cfg.server_command { Some(c) if !c.trim().is_empty() => c, _ => return Ok(None) };
     let mut cmd = Command::new(command); if let Some(args) = &cfg.server_args { cmd.args(args); }
     if let Some(dir) = &cfg.server_working_dir { cmd.current_dir(dir); }
-    cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    fs::create_dir_all(DATA_DIR)?;
+    let log = fs::File::create(Path::new(DATA_DIR).join("server.log"))?;
+    cmd.stdin(Stdio::null()).stdout(log.try_clone()?).stderr(log);
     Ok(Some(cmd.spawn().with_context(|| format!("Starting configured model server: {}", command))?))
 }
 async fn server_ready(client: &reqwest::Client, cfg: &Config) -> bool {
