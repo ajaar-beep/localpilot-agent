@@ -20,14 +20,14 @@ Status snapshot: gatekeeper branch, 2026-12-27. Detailed architecture decisions:
 - [ ] Implement versioned, loss-aware evidence envelopes.
 - [ ] Build Tier 0: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation and resumable ledger.
 - [ ] Add ledger atomic claims/leases, crash/concurrency tests and bounded retries.
-- [ ] Implement a concrete optional DG adapter, advisory only; prove it cannot override SG.
+- [ ] Implement DG orchestration: tiny model inside DG, tool routing/dispatch and retrieval coordination; enforce SG authorization before every tool execution.
 - [ ] Complete Windows 10 smoke tests for PowerShell, permissions, process-tree cancellation and /shutdown.
 - [ ] Replace include! source composition with real Rust modules.
 - [ ] Add session import, model-written compaction summaries and atomic file replacement.
 
 ## P2 — Measure before adding ML
 - [ ] Benchmark Tier 0 against the real 200 MB+ multilingual corpus: recall@5/@10, end-to-end latency, peak RSS, language-stratified results, cross-file dependency accuracy, and primary-model-loaded condition.
-- [ ] Evaluate one optional ML sidecar at a time behind a Cargo feature and single-slot resource lease.
+- [ ] Evaluate one optional DG ML capability at a time behind a Cargo feature and single-slot resource lease.
 - [ ] Verify AVX1/runtime compatibility and no-swap performance on the Lenovo Z570. Keep a sidecar only if it clearly beats Tier 0.
 
 Candidate ML roles and previously discussed model families are recorded in DECISIONS.md. None is selected or benchmarked yet.
