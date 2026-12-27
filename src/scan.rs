@@ -3,6 +3,7 @@
 use anyhow::{anyhow, Result};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::path::Path;
+use super::{frame_untrusted_tool_output, redact, strip};
 
 pub const SCAN_INPUT_TOKEN_BUDGET: usize = 1_000;
 pub const SCAN_OUTPUT_TOKEN_BUDGET: usize = 1_500;
@@ -137,7 +138,8 @@ where F:FnMut(&str,u32)->Result<String>{
         processed+=1;
     }
     let progress=ledger.progress(id)?;
-    Ok(ScanReport{progress,processed_this_call:processed,paused_by_budget:paused||progress.pending>0})
+    let has_pending = progress.pending > 0;
+    Ok(ScanReport{progress,processed_this_call:processed,paused_by_budget:paused||has_pending})
 }
 
 /// Optional DG output is advisory only. It cannot grant an operation or override SG.
