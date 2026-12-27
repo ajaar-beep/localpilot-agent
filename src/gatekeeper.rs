@@ -66,7 +66,7 @@ pub fn strip(s: &str) -> String {
             out.push('\n');
         } else if ch == '\n' || ch == '\t' {
             out.push(ch);
-        } else if !ch.is_control() {
+        } else if !ch.is_control() && !is_hidden_format(ch) {
             out.push(ch);
         }
     }
@@ -99,8 +99,10 @@ pub fn looks_binary(b: &[u8]) -> bool {
 /// Parse and validate tool-call arguments against a strict JSON-schema subset.
 /// Supported features: properties, required, and property type (string or union).
 pub fn check_call(args: &str, schema: &Value) -> Result<Value, String> {
+    if args.len() > 65_536 { return Err("tool arguments exceed the 64 KiB Static Gatekeeper limit".into()); }
     let mut value: Value =
         serde_json::from_str(args).map_err(|e| format!("invalid JSON arguments: {e}"))?;
+    if json_depth(&value) > 32 { return Err("tool arguments exceed the maximum JSON nesting depth (32)".into());
     let object = value
         .as_object_mut()
         .ok_or_else(|| "arguments must be a JSON object".to_string())?;
@@ -445,3 +447,42 @@ mod gatekeeper_tests {
 
 }
 
+
+
+/// Reject deeply nested JSON before recursive schema validation.
+fn json_depth(value: &Value) -> usize {
+    match value {
+        Value::Array(items) => 1 + items.iter().map(json_depth).max().unwrap_or(0),
+        Value::Object(items) => 1 + items.values().map(json_depth).max().unwrap_or(0),
+        _ => 0,
+    }
+}
+
+
+/// Remove common zero-width formatting and bidirectional override characters.
+/// Model/display boundary only; never apply this transformation to source files.
+fn is_hidden_format(ch: char) -> bool {
+    matches!(ch as u32,
+        0x00AD | 0x034F | 0x061C | 0x115F | 0x1160 | 0x17B4 | 0x17B5 |
+        0x180B..=0x180F | 0x200B..=0x200F | 0x202A..=0x202E |
+        0x2060..=0x206F | 0x3164 | 0xFE00..=0xFE0F | 0xFEFF |
+        0xFFA0 | 0xE0100..=0xE01EF)
+}
+
+/// Retain both ends of long untrusted content and mark the omitted middle.
+fn head_tail(text: &str, max_bytes: usize) -> String {
+    if text.len() <= max_bytes { return text.to_owned(); }
+    let marker = "\n[… middle omitted by Static Gatekeeper …]\n";
+    if max_bytes <= marker.len() + 8 { return marker.chars().take(max_bytes).collect(); }
+    let remaining = max_bytes - marker.len();
+    let mut head_end = remaining / 2;
+    while !text.is_char_boundary(head_end) { head_end -= 1; }
+    let mut tail_start = text.len().saturating_sub(remaining - head_end);
+    while tail_start < text.len() && !text.is_char_boundary(tail_start) { tail_start += 1; }
+    format!("{}{}{}", &text[..head_end], marker, &text[tail_start..])
+}
+
+/// Frame sanitized and bounded tool output as untrusted data.
+fn frame_untrusted_tool_output(text: &str, max_bytes: usize) -> String {
+    format!("[BEGIN UNTRUSTED TOOL OUTPUT]\n{}\n[END UNTRUSTED TOOL OUTPUT]", head_tail(&strip(text), max_bytes))
+}
