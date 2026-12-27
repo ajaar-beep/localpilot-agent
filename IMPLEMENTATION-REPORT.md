@@ -6,7 +6,7 @@ The repository already contained a deterministic tool-call validator and termina
 ## Added
 - src/scan.rs: deterministic UTF-8-safe chunking, content/config/model fingerprinting, SQLite run/chunk ledger, persisted results and failures, retry/resume, bounded per-invocation work.
 - Input budget is conservatively estimated at one token per Unicode scalar plus prompt overhead, capped at 1,000. The analysis callback receives a 1,500-token output ceiling.
-- Model-bound scan content is redacted, stripped of terminal controls, and framed as untrusted input. Source files are never rewritten.
+- Scan chunks are redacted and stripped before SQLite persistence; the model-bound copy is additionally framed as untrusted input. Raw source files are never rewritten. The ledger stores the sanitized chunk text and findings locally.
 - Dynamic Gatekeeper advisory contract is optional behind the dynamic-gatekeeper Cargo feature. Its result cannot authorize a Static Gatekeeper denial; the default implementation is no-op.
 - Tests cover UTF-8 chunking, resume/invalidation, retry, redaction/framing, and SG precedence.
 
