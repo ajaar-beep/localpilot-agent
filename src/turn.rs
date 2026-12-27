@@ -370,7 +370,7 @@ mod gatekeeper_integration_tests {
         assert_eq!(message.to_value(), original);
 
         let mut call_message = ChatMessage::simple("assistant", "");
-        call_message.tool_calls = Some(json!([{"id":"c1","type":"function","function":{"name":"example","arguments":"{\\"api_key\\":\\"secret-value\\",\\"safe\\":\\"ok\\"}"}}]));
+        call_message.tool_calls = Some(json!([{"id":"c1","type":"function","function":{"name":"example","arguments":"{\"api_key\":\"secret-value\",\"safe\":\"ok\"}"}}]));
         let sent = outgoing_message(&call_message, true);
         let args: Value = serde_json::from_str(sent["tool_calls"][0]["function"]["arguments"].as_str().unwrap()).unwrap();
         assert_eq!(args["api_key"], "[redacted]");
