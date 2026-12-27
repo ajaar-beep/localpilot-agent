@@ -274,7 +274,7 @@ pub fn envelope(source: &str, ok: bool, part: usize, parts: usize, body: &str) -
 
     // Escape marker-shaped body lines so they remain readable but cannot be
     // interpreted as a second result or as this envelope's closing marker.
-    let safe_body = body.lines().map(|line| {
+    let safe_body = body.split('\n').map(|line| {
         let trimmed = line.trim_start();
         if trimmed.starts_with("[result ") || trimmed.trim_end() == "[end result]" {
             format!("\\{line}")
