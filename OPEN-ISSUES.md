@@ -32,7 +32,7 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 
 ### GK-005 — Integrate scan into TUI
 - **Status:** Not done.
-- scan.rs has UTF-8-safe byte chunking, SQLite run/chunk ledger, content/config/model invalidation, retry/resume, bounded work (max 32 chunks/call), redacted persisted chunk text and untrusted framing. Core API only.
+- scan.rs has UTF-8-safe tokenizer-counted chunking, SQLite run/chunk ledger, content/config/model invalidation, bounded retry/resume, bounded work (max 32 chunks/call), original persisted source text and profile-specific prompt redaction/framing. Core API only; no TUI integration.
 - **Missing:** user command (e.g. /scan), file selection, progress display, cancellation, pause/resume controls, error inspection, report synthesis and end-to-end tests.
 - **Done when:** scan is reachable from TUI; progress/cancel reliable; interrupted scans resume; users can inspect source ranges and findings.
 
@@ -75,9 +75,9 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 - **Done when:** DG orchestration is wired; tiny-model requests/results are bounded and treated as untrusted; every tool operation passes SG; tests prove DG/model output cannot bypass SG, mutate approved arguments or execute after denial.
 
 ### GK-013 — Establish Tier 0 retrieval benchmark
-- **Status:** Not done.
+- **Status:** Not done; proposed corpus size not approved.
 - No benchmark dataset, query set, recall results or target-machine measurements found.
-- **Done when:** freeze real 200 MB+ corpus and relevance-labelled queries; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency accuracy and performance with task model loaded; record swap and CPU conditions.
+- **Done when:** obtain explicit acceptance of a representative corpus and relevance-labelled queries; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency accuracy and performance with task model loaded; record swap and CPU conditions.
 
 ### GK-014 — Evaluate ML sidecars one at a time
 - **Status:** Not started; intentionally deferred.
@@ -114,6 +114,12 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 - **Status:** Partial.
 - Multiple source files are included into main.rs; roadmap acknowledges real modules are pending.
 - **Done when:** separate UI, orchestration, policy, storage and retrieval APIs with tests/contracts.
+
+### GK-021 — Extend /calibrate with task-size reliability measurement
+- **Status:** Not done; scope-blocked in TASK-005.
+- Existing /calibrate still measures recall and counting. It does not yet benchmark a range of real task classes, combine measured reliable task limits with publisher-reported context figures, or persist separate evidence/provenance for those values.
+- The implementation lives in `src/engine.rs`, which TASK-005 explicitly excludes from its allowed edit list. Do not modify that file without revised authorization.
+- **Done when:** user authorizes the engine file; /calibrate reports model fingerprint, publisher-reported context, measured task-class reliability, repeat count and tokenizer-derived input counts separately; tests cover persistence and model invalidation.
 
 ## P3 — Deferred features (not Gatekeeper release blockers)
 - The proposed 200 MB corpus is not accepted as a project requirement; no corpus, relevance-labelled query set or benchmark results have been supplied.
