@@ -1,0 +1,3 @@
+{"id":"smoke-1","task":"question_answering","prompt":"What is 2 + 2? Reply with only the number.","reference":"4"}
+{"id":"smoke-2","task":"question_answering","prompt":"What is the capital city of France? Reply with only the city name.","reference":"Paris"}
+{"id":"smoke-3","task":"question_answering","prompt":"How many sides does a triangle have? Reply with only the number.","reference":"3"}
