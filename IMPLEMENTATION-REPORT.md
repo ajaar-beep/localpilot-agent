@@ -75,7 +75,7 @@ The tiny model belongs inside DG. Tool orchestration belongs to DG; deterministi
 
 ## 5. ML placement and candidates
 
-The accepted strategy is deterministic Tier 0 first: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes. Benchmark it on the real 200 MB+ multilingual corpus before evaluating learned sidecars.
+The accepted strategy is deterministic Tier 0 first: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes. Benchmark it on a representative corpus of at least 200 MB before evaluating learned sidecars.
 
 Previously discussed candidates (none selected/integrated/benchmarked):
 - Embeddings: all-MiniLM-L6-v2 (22.7M, 384-d; English), bge-small-en-v1.5 (English), EmbeddingGemma-300M (reported multilingual/100+ languages).
@@ -86,7 +86,7 @@ Previously discussed candidates (none selected/integrated/benchmarked):
 
 Proposed roles: embedding for semantic candidate retrieval; reranker for second-stage ordering; injection classifier for warnings/triage; NER for entity/symbol linking. All remain DG advisory. Exact model URLs, checkpoints, quantization, license, runtime compatibility, memory and latency are unverified and must be checked before adoption.
 
-Evaluation gate: one challenger at a time, optional Cargo feature, single-slot resource lease; measure recall@5/@10, end-to-end latency, peak RSS, per-language scores, cross-file dependency retrieval and performance while the task model is loaded. Benchmark on Lenovo Z570 i7-2670QM AVX1-only. Any sidecar causing swap fails; retain only if clearly better than ripgrep + FTS5 + structural chunking.
+Evaluation gate: one challenger at a time, optional Cargo feature, single-slot resource lease; measure recall@5/@10, end-to-end latency, peak RSS, stratified retrieval scores, cross-file dependency retrieval and performance while the task model is loaded. Record the tested host's CPU features and memory conditions. Any sidecar causing swap fails; retain only if clearly better than ripgrep + FTS5 + structural chunking.
 
 ## 6. Release criteria
 

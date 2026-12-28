@@ -11,8 +11,8 @@ Evidence labels: **Accepted** = explicit project decision; **Implemented** = vis
 3. **User observability — Accepted.** Show exact command, live stdout/stderr, exit status, duration and model-returned result. Never claim success without an actual result.
 4. **User authority — Accepted.** Side effects follow configured user approval policy. Approval is not a sandbox; approved commands inherit OS-account privileges.
 5. **Persistence — Accepted/Implemented.** SQLite stores sessions and tool records. Treat it as sensitive: prompts, source snippets, commands and output may be present.
-6. **Resource profile — Accepted.** Primary benchmark host: Lenovo IdeaPad Z570, Core i7-2670QM (Sandy Bridge, 4C/8T, AVX1 only; no AVX2/FMA), 12 GB RAM, integrated GPU and dual-channel DDR3. Do not assume AVX2 support or infer performance from model size.
-7. **Corpus — Accepted.** Evaluate the real corpus of at least 200 MB. Wider document workload includes Russian, English, Arabic, Kurdish and Farsi. Explicit retrieval benchmark language set: Russian, Farsi, Arabic, German and English. Report per-language results; do not conflate the sets.
+6. **Resource profile — Accepted.** Benchmark on a documented reference host; record CPU features, memory, accelerator availability, runtime configuration and memory pressure. Do not assume instruction-set support or infer performance from model size.
+7. **Corpus — Accepted.** Evaluate a representative corpus of at least 200 MB. Record the corpus composition and report stratified retrieval results without hard-coding personal language preferences or assuming language coverage.
 
 ## 2. Gatekeeper authority model
 
@@ -77,7 +77,7 @@ The task model is the user's configured main local LLM for substantive task reas
 14. **Deterministic retrieval baseline — Accepted.** Build and benchmark file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes before learned retrieval.
 15. **Baseline before challenger — Accepted.** Record recall@5/@10, end-to-end latency, peak resident RAM, per-language results, cross-file dependency retrieval accuracy and performance with task model loaded.
 16. **One ML challenger at a time — Accepted.** Each optional sidecar is behind a Cargo feature and single-slot resource lease. Benchmark one at a time. Retain only if it clearly beats Tier 0 without swap pressure; otherwise remove/disable it.
-17. **Target-host proof — Accepted.** AVX1 compatibility, inference provider, RAM, latency and coexistence with task model must be measured on Z570. ONNX Runtime/ORT AVX2 assumptions are unverified; pure-Rust or llama.cpp-compatible implementations require feasibility checks.
+17. **Target-host proof — Accepted.** Instruction-set compatibility, inference provider, memory use, latency and coexistence with the task model must be measured on the documented target host. Runtime and accelerator assumptions remain unverified until tested.
 
 ## 5. Evidence and chunking
 

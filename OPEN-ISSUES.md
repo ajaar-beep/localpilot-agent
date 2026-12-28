@@ -81,12 +81,12 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 
 ### GK-014 — Evaluate ML sidecars one at a time
 - **Status:** Not started; intentionally deferred.
-- Candidate list and roles are in DECISIONS.md. No model selected, integrated or benchmarked on Z570.
-- **Done when:** exact checkpoint/runtime/license/hash recorded; AVX1 compatibility established; feature-flagged single-slot lease works; candidate clearly beats FTS5 baseline without swap; otherwise remove it.
+- Candidate list and roles are in DECISIONS.md. No model selected, integrated or benchmarked on the documented target host.
+- **Done when:** exact checkpoint/runtime/license/hash recorded; target instruction-set compatibility established; feature-flagged single-slot lease works; candidate clearly beats FTS5 baseline without swap; otherwise remove it.
 
 ### GK-015 — Verify AVX1/runtime feasibility
 - **Status:** Unverified.
-- ONNX Runtime/ORT provider compatibility on i7-2670QM is not established. Do not assume AVX2 binaries work.
+- Runtime/provider compatibility on the target host is not established. Do not assume binaries support the host's instruction set.
 - **Done when:** inspect actual binaries/build flags and run minimal inference smoke test on target hardware; record RSS, latency and instruction requirements.
 
 ## P2 — Architecture and maintainability
@@ -130,6 +130,6 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 2. P1 Gatekeeper/evidence/Tier 0 core complete for declared release scope.
 3. Unit, integration, adversarial and crash-recovery tests pass on Windows, Linux and OpenBSD CI.
 4. Real Windows 10 smoke test passes.
-5. Z570 benchmark demonstrates no swap and acceptable latency/RSS for selected configuration.
+5. Reference-host benchmark demonstrates no swap and acceptable latency/RSS for the selected configuration.
 6. Documentation, version and changelog match shipped behavior.
 7. Explicit user approval before merge to main or stable release.

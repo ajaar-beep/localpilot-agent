@@ -28,7 +28,7 @@ Status snapshot: gatekeeper branch, 2026-12-27. Detailed architecture decisions:
 ## P2 — Measure before adding ML
 - [ ] Benchmark Tier 0 against the real 200 MB+ multilingual corpus: recall@5/@10, end-to-end latency, peak RSS, language-stratified results, cross-file dependency accuracy, and task-model-loaded condition.
 - [ ] Evaluate one optional DG ML capability at a time behind a Cargo feature and single-slot resource lease.
-- [ ] Verify AVX1/runtime compatibility and no-swap performance on the Lenovo Z570. Keep a sidecar only if it clearly beats Tier 0.
+- [ ] Verify target instruction-set/runtime compatibility and no-swap performance on the documented reference host. Keep a sidecar only if it clearly beats Tier 0.
 
 Candidate ML roles and previously discussed model families are recorded in DECISIONS.md. None is selected or benchmarked yet.
 
