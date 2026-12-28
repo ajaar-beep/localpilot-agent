@@ -110,12 +110,12 @@ These are previously discussed candidates, not approved dependencies or benchmar
 
 ### Planner and tool-calling candidates (proposed)
 
-| Candidate | Size | Proposed role | Licence | Source |
+| Candidate | Size | Publisher context figure | Proposed role | Licence | Source |
 |---|---:|---|---|---|
-| FunctionGemma | 270M | Tool-call proposal / routing; intended for task-specific fine-tuning, not assumed reliable zero-shot | Gemma Terms of Use (not an OSI licence) | https://ai.google.dev/gemma/docs/functiongemma |
-| LFM2.5-230M | 230M | Low-cost planner/routing candidate | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-230M |
-| LFM2.5-1.2B-Instruct | 1.17B | Planner candidate; publisher positions it for agentic tasks and extraction, not programming | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct |
-| EmbeddingGemma 2 (text/code configuration) | 270M; 740M multimodal configuration | Embedding-based candidate ranking/retrieval, not generative planning | Apache-2.0 | https://gemma.ai/models/embeddinggemma/ |
+| FunctionGemma | 270M | Not stated in cited overview | Tool-call proposal / routing; intended for task-specific fine-tuning, not assumed reliable zero-shot | Gemma Terms of Use (not an OSI licence) | https://ai.google.dev/gemma/docs/functiongemma |
+| LFM2.5-230M | 230M | 32,768 tokens (publisher model card) | Low-cost planner/routing candidate | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-230M |
+| LFM2.5-1.2B-Instruct | 1.17B | 32,768 tokens (publisher model card) | Planner candidate; publisher positions it for agentic tasks and extraction, not programming | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct |
+| EmbeddingGemma 2 (text/code configuration) | 270M; 740M multimodal configuration | Not stated in cited overview | Embedding-based candidate ranking/retrieval, not generative planning | Apache-2.0 | https://gemma.ai/models/embeddinggemma/ |
 
 These are candidates, not selected components. Parameter counts and licence labels are publisher/model-card claims. FunctionGemma requires task-specific tuning for dependable function calling. LFM2.5 is not a substitute for the task model's programming or knowledge work. EmbeddingGemma 2 ranking quality, supported runtime and target-host cost are unbenchmarked.
 
