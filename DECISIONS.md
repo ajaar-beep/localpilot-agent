@@ -4,6 +4,12 @@
 
 Evidence labels: **Accepted** = explicit project decision; **Implemented** = visible in inspected branch; **Proposed** = candidate not selected; **Unverified** = not demonstrated by code, CI or target-machine tests.
 
+## Core interaction model — accepted direction
+
+The configured main task model is the brain, not the control plane. Gatekeeper calibrates the reliable task size for each model and splits oversized user prompts into bounded chunks. Whole-prompt rules and instructions accompany every chunk; chunk boundaries and progress remain explicit so context is not silently lost. The user approves chunks individually or approves the complete sequence. Tool proposals, execution, sanitization and results also pass through Gatekeeper. No model can override deterministic SG policy.
+
+This is the intended design. Chunk approval UX, rule propagation, orchestration and complete end-to-end behavior are not yet implemented; do not describe them as shipped.
+
 ## 1. Product and operating constraints
 
 1. **Offline-first local agent — Accepted.** Rust TUI for OpenAI-compatible local model servers such as llama-server. No cloud fallback or telemetry. Online profiles are explicit opt-in, never automatic fallback.
@@ -101,6 +107,17 @@ These are previously discussed candidates, not approved dependencies or benchmar
 | GLiNER-small-v2.1 (166M) | Entity extraction | English-oriented; not a security gate. |
 | GLiNER-multi-v2.1 (209M) | Multilingual entity extraction | Candidate only; language coverage and target-host cost unverified. |
 | DeBERTa-v3-xsmall | Small classifier/reranker family mentioned | Exact checkpoint and intended task were not established in retrieved record; unverified candidate. |
+
+### Planner and tool-calling candidates (proposed)
+
+| Candidate | Size | Proposed role | Licence | Source |
+|---|---:|---|---|---|
+| FunctionGemma | 270M | Tool-call proposal / routing; intended for task-specific fine-tuning, not assumed reliable zero-shot | Gemma Terms of Use (not an OSI licence) | https://ai.google.dev/gemma/docs/functiongemma |
+| LFM2.5-230M | 230M | Low-cost planner/routing candidate | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-230M |
+| LFM2.5-1.2B-Instruct | 1.17B | Planner candidate; publisher positions it for agentic tasks and extraction, not programming | LFM-1.0 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct |
+| EmbeddingGemma 2 (text/code configuration) | 270M; 740M multimodal configuration | Embedding-based candidate ranking/retrieval, not generative planning | Apache-2.0 | https://gemma.ai/models/embeddinggemma/ |
+
+These are candidates, not selected components. Parameter counts and licence labels are publisher/model-card claims. FunctionGemma requires task-specific tuning for dependable function calling. LFM2.5 is not a substitute for the task model's programming or knowledge work. EmbeddingGemma 2 ranking quality, supported runtime and target-host cost are unbenchmarked.
 
 **No candidate above is integrated or accepted as a dependency.** Do not invent model URLs, quantizations, benchmark scores or target-machine speed. Record exact repository/model-card URLs and hashes only after fresh verification.
 
