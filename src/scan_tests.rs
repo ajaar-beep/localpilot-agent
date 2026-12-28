@@ -64,10 +64,12 @@ mod scan_tests {
         let mut calls=0;
         let report=process_scan_chunks(&l,id,32,false,1000,chars,|_,_|{
             calls+=1;
-            if calls==1 {Err(anyhow!("temporary"))} else {Ok("done".into())}
+            if calls<=3 {Err(anyhow!("temporary"))} else {Ok("done".into())}
         }).unwrap();
+        assert!(calls>3);
+        assert!(report.progress.failed>=1);
         assert!(report.progress.completed>=1);
-        assert!(report.progress.pending>=1);
+        assert_eq!(report.progress.pending,0);
     }
     #[test] fn dg_cannot_override_static_denial(){
         assert!(!final_gatekeeper_decision(false,&DgAdvice::Escalate{reason:"model says safe".into()}));
