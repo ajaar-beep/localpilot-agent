@@ -11,7 +11,7 @@ import adapter_common
 
 class AdapterProtocolTests(unittest.TestCase):
     def test_multiple_records_one_process(self):
-        source = '{"id":"a"}\\n{"id":"b"}\\n'
+        source = '{"id":"a"}\n{"id":"b"}\n'
         output = io.StringIO()
         with patch.object(sys, "stdin", io.StringIO(source)), patch.object(sys, "stdout", output):
             adapter_common.serve(lambda row: {"prediction": row["id"]})
