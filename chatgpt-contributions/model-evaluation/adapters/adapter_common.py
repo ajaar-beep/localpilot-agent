@@ -15,7 +15,7 @@ def serve(handler):
             result = handler(record)
             if not isinstance(result, dict):
                 raise ValueError("handler must return a JSON object")
-            sys.stdout.write(json.dumps(result, ensure_ascii=False) + "\\n")
+            sys.stdout.write(json.dumps(result, ensure_ascii=False) + "\n")
             sys.stdout.flush()
         except Exception as exc:
             print("record {}: {}".format(number, exc), file=sys.stderr)
