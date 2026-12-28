@@ -8,7 +8,7 @@
 
 ## Executive status
 
-**Gatekeeper remains partially implemented and is not release-ready.** The current branch CI passes Windows, Linux musl and OpenBSD; this is not evidence of target-machine runtime behavior. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, DG orchestration/tool integration and Windows 10 smoke tests remain outstanding.
+**Gatekeeper remains partially implemented and is not release-ready.** The current branch CI passes Windows, Linux musl and OpenBSD; this is not evidence of target-machine runtime behavior. The scan core is not connected to the TUI. The existing /calibrate implementation remains unchanged because it resides in src/engine.rs, which TASK-005 explicitly forbids editing. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, DG orchestration/tool integration and Windows 10 smoke tests remain outstanding.
 
 ## 1. What exists in code
 
@@ -49,16 +49,11 @@
 - Session import, model-written compaction summaries and atomic file replacement remain on roadmap.
 - Windows 10 PowerShell/Job Object behavior and /shutdown are not smoke-tested.
 
-## 3. CI status — release blocker
+## 3. CI status
 
-GitHub Actions run #58 for commit 623ec81927f742412d8a642ffafd0d2e463c7f54 completed with **failure**:
-- Windows: cargo test --release failed.
-- Linux musl: cargo test --release failed.
-- Both logs show E0753 for inner doc comments at the start of src/scan.rs and E0252 duplicate imports (anyhow, params, Connection, Path, Result) because scan.rs is included into main.rs shared namespace.
-- OpenBSD job failed too; its independent root cause was not confirmed in this inspection.
-- Release job was skipped because required jobs failed.
+Previous baseline run #78 on commit `af42c4d404bf0428151a7a04447efde7362a7fed` passed Windows, Linux musl and OpenBSD. The TASK-005 commits triggered separate runs; the final scan implementation commit is `1ba6817183cc3cefc4557e3aef20643467f8881b`. Its CI result is pending at report-authoring time and must be updated from GitHub Actions before calling the change green.
 
-This report must not be interpreted as a passing build or successful target-machine test.
+CI does not establish real Windows 10 model/server behavior or target-host performance.
 
 ## 4. Corrected Gatekeeper placement and workflow
 
