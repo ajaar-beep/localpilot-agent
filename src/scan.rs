@@ -179,7 +179,7 @@ where F:FnMut(&str,u32)->Result<String>, C:FnMut(&str)->Result<usize>{
         };
         match analyze(&prompt,SCAN_OUTPUT_TOKEN_BUDGET as u32){
             Ok(result)=>ledger.complete(&chunk,&strip(&result))?,
-            Err(e)=>{ledger.fail(&chunk,&format!("{e:#}"))?;paused=true;processed+=1;}
+            Err(e)=>{ledger.fail(&chunk,&format!("{e:#}"))?;paused=true;}
         }
         processed+=1;
     }
