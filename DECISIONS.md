@@ -18,7 +18,7 @@ This is the intended design. Chunk approval UX, rule propagation, orchestration 
 4. **User authority — Accepted.** Side effects follow configured user approval policy. Approval is not a sandbox; approved commands inherit OS-account privileges.
 5. **Persistence — Accepted/Implemented.** SQLite stores sessions and tool records. Treat it as sensitive: prompts, source snippets, commands and output may be present.
 6. **Resource profile — Accepted.** Benchmark on a documented reference host; record CPU features, memory, accelerator availability, runtime configuration and memory pressure. Do not assume instruction-set support or infer performance from model size.
-7. **Corpus — Accepted.** Evaluate a representative corpus of at least 200 MB. Record the corpus composition and report stratified retrieval results without hard-coding personal language preferences or assuming language coverage.
+7. **Corpus — Proposed.** A representative corpus of at least 200 MB has been proposed for evaluation, but corpus size and acceptance are not approved. Once approved, record composition and stratified retrieval results without hard-coding personal language preferences or assuming language coverage.
 
 ## 2. Gatekeeper authority model
 
