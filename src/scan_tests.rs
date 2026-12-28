@@ -80,4 +80,20 @@ mod scan_tests {
         assert!(!final_gatekeeper_decision(false,&DgAdvice::Escalate{reason:"model says safe".into()}));
         assert!(!final_gatekeeper_decision(false,&DgAdvice::NoOpinion));
     }
+
+    #[test] fn a_full_chunk_fits_the_same_budget_with_its_wrapper(){
+        let c=Connection::open_in_memory().unwrap();let l=ScanLedger::open(&c).unwrap();let s="line of text\n".repeat(500);
+        let id=l.begin(Path::new("y"),&s,"m","k",scan_chunk_budget(1000,chars).unwrap(),chars).unwrap();
+        let r=process_scan_chunks(&l,id,32,false,1000,chars,|_,_|Ok("ok".into())).unwrap();
+        assert_eq!((r.progress.failed,r.progress.completed),(0,r.progress.total));
+    }
+    #[test] fn large_chunk_is_not_truncated(){
+        let body="a".repeat(10_000);
+        assert!(scan_prompt_chunk(&body,false,100_000,chars).unwrap().contains(&body));
+    }
+    #[test] fn tokenizer_traffic_stays_bounded(){
+        let text="word ".repeat(40_000); let mut sent=0usize;
+        scan_chunks_by_tokens(&text,1000,|x|{sent+=x.len();chars(x)}).unwrap();
+        assert!(sent<text.len()*20,"sent {sent}");
+    }
 }
