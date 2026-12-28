@@ -20,7 +20,7 @@ def main():
                     messages = row.get("messages")
                     if not messages:
                         raise ValueError("record requires 'prompt', 'text', or 'messages'")
-                    prompt = "\\n".join("{}: {}".format(m.get("role", "user"), m.get("content", ""))
+                    prompt = "\n".join("{}: {}".format(m.get("role", "user"), m.get("content", ""))
                                          for m in messages)
                 messages = [litert_lm.Message.system(args.system)] if args.system else []
                 with engine.create_conversation(messages=messages) as conversation:
