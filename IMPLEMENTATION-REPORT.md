@@ -1,14 +1,14 @@
 # Implementation report — Gatekeeper, scan and retrieval
 
 **Inspected branch:** gatekeeper  
-**Inspected commit:** 623ec81927f742412d8a642ffafd0d2e463c7f54  
+**Inspected commit:** af42c4d404bf0428151a7a04447efde7362a7fed  
 **Package version:** 0.11.0  
-**Inspection date:** 2026-12-27  
-**Verification:** GitHub source inspection and CI log inspection. No local cargo fmt/test/clippy was run.
+**Inspection date:** 2026-12-28  
+**Verification:** GitHub source inspection and Actions run #78 inspection. No local cargo fmt/test/clippy or real target-machine smoke test was run.
 
 ## Executive status
 
-**Gatekeeper is partially implemented, not complete, and not release-ready.** The branch contains useful deterministic validation/sanitization and a resumable scan core, but the build currently fails. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, DG orchestration/tool integration and Windows 10 smoke tests remain outstanding.
+**Gatekeeper remains partially implemented and is not release-ready.** The current branch CI passes Windows, Linux musl and OpenBSD; this is not evidence of target-machine runtime behavior. The scan core is not connected to the TUI. Tier 0 retrieval, structural/cross-file evidence, hard tokenizer budgets, exact-operation approval binding, DG orchestration/tool integration and Windows 10 smoke tests remain outstanding.
 
 ## 1. What exists in code
 
@@ -22,13 +22,13 @@
 - Existing permissions are allow/ask/deny. Shell command text is shown for approval; some workspace writes display a resolved target.
 
 ### Resumable scan core (src/scan.rs)
-- Deterministic UTF-8-safe chunking with a nominal 600-byte chunk size and newline preference.
-- SQLite run/chunk ledger; input/config/model fingerprint invalidation; persisted per-chunk results/errors; retry/resume.
-- Work bounded to at most 32 chunks per invocation.
-- Input estimate is Unicode scalar count plus 160 prompt-overhead units, capped at 1,000; callback receives output ceiling 1,500.
-- Chunk content is stripped/redacted before SQLite persistence; model-bound content is framed as untrusted.
-- Fingerprint is non-cryptographic and suitable only for cache invalidation, not identity or integrity.
-- Tests exist for UTF-8 chunking, resume/invalidation, retries, redaction/framing and SG precedence.
+- UTF-8-safe chunking is now driven by a per-model calibrated task-token ceiling and an injected tokenizer counter; fixed 600-byte chunk sizing and Unicode-scalar-as-token assumptions are removed.
+- A llama-server `/tokenize` counter helper uses the server's token array length. It must be called by the scan integration; the current TUI has no scan command or live caller.
+- SQLite retains original source text for local analysis. Only online-profile prompts are redacted; local prompts preserve source text. Model-bound content remains framed as untrusted.
+- Failed chunks are retried at most three attempts and remain first in the queue while retryable; exhausted failures no longer block later pending chunks.
+- Work remains bounded to at most 32 chunks per invocation.
+- Fingerprint remains non-cryptographic and suitable only for cache invalidation, not identity or integrity.
+- Tests cover token-count-driven chunking, retry exhaustion/ordering, local-vs-online redaction and prompt budget enforcement.
 
 ### Dynamic Gatekeeper (DG)
 - Optional Cargo feature dynamic-gatekeeper exposes advisory DgAdvice and a trait plus no-op implementation.
@@ -75,7 +75,15 @@ The tiny model belongs inside DG. Tool orchestration belongs to DG; deterministi
 
 ## 5. ML placement and candidates
 
-The accepted strategy is deterministic Tier 0 first: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes. Benchmark it on a representative corpus of at least 200 MB before evaluating learned sidecars.
+Planner/tool-calling candidates added from publisher sources:
+- FunctionGemma (270M; Gemma Terms of Use; https://ai.google.dev/gemma/docs/functiongemma). Publisher describes it as a fine-tuning base for task-specific function calling; zero-shot production reliability is unverified.
+- LFM2.5-230M (230M; LFM-1.0; https://huggingface.co/LiquidAI/LFM2.5-230M).
+- LFM2.5-1.2B-Instruct (1.17B; LFM-1.0; https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct). Publisher recommends agentic/extraction use but not programming.
+- EmbeddingGemma 2 (270M text/code; 740M multimodal; Apache-2.0; https://gemma.ai/models/embeddinggemma/). Candidate for embedding-based ranking/retrieval, not a cross-encoder reranker.
+
+All are proposed only; no integration or benchmark winner is claimed.
+
+The accepted strategy is deterministic Tier 0 first: file/binary checks, ripgrep, SQLite FTS5, structural chunking, redaction, path validation, resumable ledger and versioned evidence envelopes. Benchmark it on a representative corpus before evaluating learned sidecars. A 200 MB corpus is proposed, not accepted; no corpus or relevance labels are currently committed.
 
 Previously discussed candidates (none selected/integrated/benchmarked):
 - Embeddings: all-MiniLM-L6-v2 (22.7M, 384-d; English), bge-small-en-v1.5 (English), EmbeddingGemma-300M (reported multilingual/100+ languages).
