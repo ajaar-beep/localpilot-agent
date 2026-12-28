@@ -8,6 +8,11 @@ mod scan_tests {
         assert!(p.iter().all(|x|x.2.chars().count()<=257));
         assert_eq!(p.iter().map(|x|x.2.as_str()).collect::<String>(),s);
     }
+    #[test] fn server_token_count_uses_returned_token_array_not_scalar_count(){
+        let response=serde_json::json!({"tokens":[101,202]});
+        assert_eq!(token_count_from_response(&response).unwrap(),2);
+        assert!(token_count_from_response(&serde_json::json!({"tokens":null})).is_err());
+    }
     #[test] fn calibrated_limit_changes_chunk_boundaries(){
         let s="abcdefghij";
         let small=scan_chunks_by_tokens(s,3,chars).unwrap();
