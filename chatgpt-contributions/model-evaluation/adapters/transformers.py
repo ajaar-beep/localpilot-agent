@@ -18,7 +18,12 @@ def main():
         from transformers import pipeline
     except ImportError as exc:
         raise SystemExit("Install optional dependency: pip install transformers") from exc
-    device = int(args.device) if args.device.lstrip("-").isdigit() else args.device
+    if args.device == "cpu":
+        device = -1
+    elif args.device.startswith("cuda:"):
+        device = int(args.device.split(":", 1)[1])
+    else:
+        device = int(args.device) if args.device.lstrip("-").isdigit() else args.device
     pipe = pipeline(args.task, model=args.model, device=device)
 
     def infer(row):
