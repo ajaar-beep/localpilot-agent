@@ -1,0 +1,1 @@
+{"profile_schema_version":1,"model":"example-embedding-model","architecture":"encoder-only","family":"sentence-embedding","format":"TFLite","runtime":"LiteRT","capabilities":["retrieval","semantic_similarity"],"provenance":"Illustrative only; replace with verified metadata."}
