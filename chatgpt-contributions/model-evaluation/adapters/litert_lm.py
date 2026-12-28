@@ -21,7 +21,7 @@ def main():
                 messages = row.get("messages")
                 if not messages:
                     raise ValueError("record requires 'prompt', 'text', or 'messages'")
-                prompt = "\\n".join(
+                prompt = "\n".join(
                     "{}: {}".format(m.get("role", "user"), m.get("content", ""))
                     for m in messages
                 )
