@@ -31,11 +31,13 @@ where F: FnMut(&str) -> Result<usize> {
         }
         if best == 0 { return Err(anyhow!("one character exceeds calibrated token limit")); }
         let mut end = start + boundaries[best];
+        let full_end = end;
         let floor = start + boundaries[best] / 2;
         if let Some(rel) = text[start..end].rfind('\n') {
             let candidate = start + rel + 1;
             if candidate >= floor { end = candidate; }
         }
+        if count_tokens(&text[start..end])? > max_tokens { end = full_end; }
         if end <= start { return Err(anyhow!("tokenizer produced an empty chunk")); }
         out.push((start, end, text[start..end].to_owned()));
         start = end;
@@ -171,7 +173,7 @@ impl<'a> ScanLedger<'a> {
 /// active model server; pass server_token_count through an async caller adapter.
 pub fn process_scan_chunks<F,C>(ledger:&ScanLedger<'_>,id:i64,max_chunks:usize,online_profile:bool,max_input_tokens:usize,mut count_tokens:C,mut analyze:F)->Result<ScanReport>
 where F:FnMut(&str,u32)->Result<String>, C:FnMut(&str)->Result<usize>{
-    let limit=max_chunks.min(MAX_CHUNKS_PER_CALL); let mut processed=0usize; let mut paused=false;
+    let limit=max_chunks.min(MAX_CHUNKS_PER_CALL); let mut processed=0usize;
     while processed<limit {
         let Some(chunk)=ledger.next_pending(id)? else{break};
         let prompt=match scan_prompt_chunk(&chunk.text,online_profile,max_input_tokens,|s|count_tokens(s)){
@@ -179,12 +181,12 @@ where F:FnMut(&str,u32)->Result<String>, C:FnMut(&str)->Result<usize>{
         };
         match analyze(&prompt,SCAN_OUTPUT_TOKEN_BUDGET as u32){
             Ok(result)=>ledger.complete(&chunk,&strip(&result))?,
-            Err(e)=>{ledger.fail(&chunk,&format!("{e:#}"))?;paused=true;}
+            Err(e)=>{ledger.fail(&chunk,&format!("{e:#}"))?;}
         }
         processed+=1;
     }
     let progress=ledger.progress(id)?;
-    Ok(ScanReport{progress,processed_this_call:processed,paused_by_budget:paused||progress.pending>0})
+    Ok(ScanReport{progress,processed_this_call:processed,paused_by_budget:processed>=limit && progress.pending>0})
 }
 
 /// Optional DG output is advisory only. It cannot grant an operation or override SG.
