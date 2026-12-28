@@ -183,6 +183,10 @@ def main():
     if not isinstance(caps, list) or not all(isinstance(x, str) for x in caps):
         ap.error("profile must contain a string array named capabilities")
     rows = read_jsonl(args.dataset if args.adapter else args.predictions)
+    if args.limit:
+        rows = rows[:args.limit]
+    if len(rows) > SIZE_LIMITS[args.size]:
+        ap.error(f"{args.size} profile limit is {SIZE_LIMITS[args.size]} records; use --limit")
     if args.adapter:
         # One adapter process per run: model loading happens once, not once per row.
         payload = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
@@ -203,10 +207,6 @@ def main():
                 raise ValueError(f"adapter output line {number} must be a JSON object")
             enriched.append({**rows[number - 1], **output})
         rows = enriched
-    if args.limit:
-        rows = rows[:args.limit]
-    if len(rows) > SIZE_LIMITS[args.size]:
-        ap.error(f"{args.size} profile limit is {SIZE_LIMITS[args.size]} records; use --limit")
     grouped = {}
     for row in rows:
         task = row.get("task")
