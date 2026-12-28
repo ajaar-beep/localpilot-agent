@@ -45,6 +45,10 @@ where F: FnMut(&str) -> Result<usize> {
     Ok(out)
 }
 
+fn token_count_from_response(body: &serde_json::Value) -> Result<usize> {
+    token_count_from_response(&body)
+}
+
 /// llama-server tokenizer. `endpoint` is the OpenAI-compatible base URL ending
 /// in /v1; llama.cpp exposes /tokenize at the server root, not under /v1.
 pub async fn server_token_count(client: &reqwest::Client, endpoint: &str, text: &str) -> Result<usize> {
