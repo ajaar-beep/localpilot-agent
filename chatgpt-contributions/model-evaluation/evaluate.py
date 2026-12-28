@@ -184,19 +184,24 @@ def main():
         ap.error("profile must contain a string array named capabilities")
     rows = read_jsonl(args.dataset if args.adapter else args.predictions)
     if args.adapter:
+        # One adapter process per run: model loading happens once, not once per row.
+        payload = "".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in rows)
+        proc = subprocess.run(args.adapter, input=payload, text=True,
+                              capture_output=True, timeout=args.timeout)
+        if proc.returncode:
+            raise RuntimeError(f"adapter failed ({proc.returncode}): {proc.stderr.strip()}")
+        lines = [x for x in proc.stdout.splitlines() if x.strip()]
+        if len(lines) != len(rows):
+            raise ValueError(f"adapter emitted {len(lines)} records for {len(rows)} inputs")
         enriched = []
-        for row in rows:
-            proc = subprocess.run(args.adapter, input=json.dumps(row)+"\n", text=True,
-                                  capture_output=True, timeout=args.timeout)
-            if proc.returncode:
-                raise RuntimeError(f"adapter failed ({proc.returncode}): {proc.stderr.strip()}")
-            lines = [x for x in proc.stdout.splitlines() if x.strip()]
-            if len(lines) != 1:
-                raise ValueError("adapter must emit exactly one JSON object line on stdout")
-            output = json.loads(lines[0])
+        for number, line in enumerate(lines, 1):
+            try:
+                output = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"adapter output line {number} is invalid JSON: {exc}") from exc
             if not isinstance(output, dict):
-                raise ValueError("adapter output must be a JSON object")
-            enriched.append({**row, **output})
+                raise ValueError(f"adapter output line {number} must be a JSON object")
+            enriched.append({**rows[number - 1], **output})
         rows = enriched
     if args.limit:
         rows = rows[:args.limit]
