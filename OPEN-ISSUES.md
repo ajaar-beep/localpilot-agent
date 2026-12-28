@@ -84,7 +84,7 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 - Candidate list and roles are in DECISIONS.md. No model selected, integrated or benchmarked on the documented target host.
 - **Done when:** exact checkpoint/runtime/license/hash recorded; target instruction-set compatibility established; feature-flagged single-slot lease works; candidate clearly beats FTS5 baseline without swap; otherwise remove it.
 
-### GK-015 — Verify AVX1/runtime feasibility
+### GK-015 — Verify target-host runtime feasibility
 - **Status:** Unverified.
 - Runtime/provider compatibility on the target host is not established. Do not assume binaries support the host's instruction set.
 - **Done when:** inspect actual binaries/build flags and run minimal inference smoke test on target hardware; record RSS, latency and instruction requirements.
