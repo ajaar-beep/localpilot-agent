@@ -1,7 +1,7 @@
 # Open issues and completion register
 
-**Snapshot:** gatekeeper at 623ec81927f742412d8a642ffafd0d2e463c7f54 (2026-12-27).  
-**Important:** Repository/code inspection only. CI run #58 failed, not passed.
+**Snapshot:** gatekeeper at af42c4d404bf0428151a7a04447efde7362a7fed (2026-12-28).  
+**Important:** CI run #78 passes Windows, Linux musl and OpenBSD. This does not establish target-machine runtime behavior.
 
 Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 
@@ -36,9 +36,9 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 - **Missing:** user command (e.g. /scan), file selection, progress display, cancellation, pause/resume controls, error inspection, report synthesis and end-to-end tests.
 - **Done when:** scan is reachable from TUI; progress/cancel reliable; interrupted scans resume; users can inspect source ranges and findings.
 
-### GK-006 — Replace byte-only chunking with structural/context-aware retrieval
+### GK-006 — Replace byte-only chunking with calibrated/token-aware chunking and structural retrieval
 - **Status:** Partial.
-- Current scan chunks are 600-byte UTF-8-safe segments, newline-aware where possible. Not syntax-aware; does not preserve imports, symbols, call graph, shared invariants or cross-file dependencies.
+- Scan chunks must use the per-model calibrated task limit and server tokenizer counts, not a fixed 600-byte size or Unicode-scalar token estimate. This is still not syntax-aware and does not preserve imports, symbols, call graph, shared invariants or cross-file dependencies.
 - **Done when:** structural metadata, parent-file provenance, symbol/import references and configurable neighbour slices exist; direct unchunked/wider-budget route exists.
 
 ### GK-007 — Implement versioned evidence envelopes
@@ -53,7 +53,7 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 
 ### GK-009 — Make scan ledger safe under concurrency and crashes
 - **Status:** Partial / unverified.
-- SQLite persistence and retry/resume exist. No exclusive claim/lease around selecting/processing a pending chunk was observed; two concurrent workers may process same pending row. Run status and failed/pending semantics need explicit tests.
+- SQLite persistence and retry/resume exist. No exclusive claim/lease around selecting/processing a pending chunk was observed; two concurrent workers may process same pending row. Retry count is bounded and exhausted failures are skipped, but crash/concurrency safety remains unverified.
 - **Done when:** atomic claim/lease, retry limits/backoff, stale-lease recovery, transaction invariants, crash injection and concurrent-worker tests exist.
 
 ### GK-010 — Review redaction and untrusted-content handling
@@ -116,6 +116,7 @@ Statuses: **Done (code visible)**, **Partial**, **Not done**, **Unverified**.
 - **Done when:** separate UI, orchestration, policy, storage and retrieval APIs with tests/contracts.
 
 ## P3 — Deferred features (not Gatekeeper release blockers)
+- The proposed 200 MB corpus is not accepted as a project requirement; no corpus, relevance-labelled query set or benchmark results have been supplied.
 
 - ConPTY / interactive terminal support.
 - Git-aware tools.
