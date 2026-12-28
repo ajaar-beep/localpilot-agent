@@ -7,10 +7,8 @@ from adapter_common import serve
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--task", required=True, choices=[
-        "text-classification", "zero-shot-classification", "question-answering",
-        "summarization", "translation", "automatic-speech-recognition",
-        "text-generation", "text2text-generation", "feature-extraction"])
+    ap.add_argument("--task", required=True,
+                    help="Transformers pipeline task, e.g. text-classification or translation_en_to_fr")
     ap.add_argument("--device", default="cpu", help="cpu, cuda:0, or an integer device index")
     ap.add_argument("--max-new-tokens", type=int, default=128)
     args = ap.parse_args()
@@ -49,7 +47,7 @@ def main():
             return {"prediction": output["labels"][0], "scores": output["scores"]}
         if args.task == "question-answering":
             return {"prediction": output["answer"], "confidence": float(output["score"])}
-        if args.task in ("summarization", "translation", "text2text-generation"):
+        if args.task in ("summarization", "text2text-generation") or args.task.startswith("translation"):
             return {"prediction": output["summary_text"] if "summary_text" in output else output["translation_text"] if "translation_text" in output else output["generated_text"]}
         if args.task == "automatic-speech-recognition":
             return {"prediction": output["text"]}
