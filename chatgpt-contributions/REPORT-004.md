@@ -1,26 +1,36 @@
-# REPORT-004 — Repository hygiene and isolated merge
+# REPORT-004 — Repository hygiene and isolated merge review
 
 Date: 2026-12-28
 Branch for documentation changes: `gatekeeper`
 
-## Scope completed
-- Removed personal hardware identifiers and specifications from the project documents.
-- Removed the personal language lists from the project documents; retained generic requirements for representative corpora and stratified evaluation.
+## Documentation cleanup
+- Removed personal hardware identifiers and specifications from project documents.
+- Removed the personal language lists; retained generic corpus and stratified-evaluation requirements.
 - Replaced machine-specific references with host-neutral benchmark requirements.
-- No source-code files, configuration files or workflow files were changed by this documentation task.
+- Updated: `DECISIONS.md`, `IMPLEMENTATION-REPORT.md`, `OPEN-ISSUES.md`, and `ROADMAP.md`.
+- No source code, configuration or workflow files were changed for this cleanup.
 
-## Documents updated
-- `DECISIONS.md`
-- `IMPLEMENTATION-REPORT.md`
-- `OPEN-ISSUES.md`
-- `ROADMAP.md`
-
-## Isolated main-branch change
+## Commit 3dc929b review
 Source commit: `3dc929b7fe68d9542d56135295b13fe33e4951e3` — redaction regression test escape sequences.
 
-The source commit's Windows, Linux and OpenBSD checks completed successfully. Its patch changes only `src/tests08.rs`. The gatekeeper branch contains later commits, so it was not merged directly. An isolated branch based on `main` was created with exactly one commit and one changed file, carrying only the two test assertions from the source patch.
+The source commit's Windows, Linux and OpenBSD checks were green. Directly merging the gatekeeper branch would also bring later commits, so the source patch was isolated onto a branch based directly on `main`. The isolated branch contained exactly one commit and one changed file: `src/tests08.rs`, with the two assertions from the source patch.
 
-The isolated commit's own CI checks were started separately; merge is conditional on all three platforms completing successfully. No release was requested or triggered by this report.
+## Main-branch compatibility result
+The isolated patch was **not merged**. Its CI exposed an incompatibility with the current `main` implementation:
+- Linux: failed, 24 passed / 1 failed.
+- Windows: failed, 20 passed / 1 failed.
+- Both failures are the same assertion: the test expects tabs to remain tabs, while `main`'s existing `redact` implementation converts tabs to spaces.
+- OpenBSD status was still running when this report was updated.
+
+The isolated pull request was closed unmerged: https://github.com/ajaar-beep/localpilot-agent/pull/1
+
+This is a real compatibility failure, not a reason to weaken the assertion. The source commit's green results apply to its original branch context and do not prove the patch passes against `main`.
+
+## Branch safety
+- `main` was not modified.
+- No later `gatekeeper` commits were merged.
+- No release was triggered.
+- The documentation cleanup and this report are committed only on `gatekeeper`.
 
 ## Standing repository rules
 - Modify only files named by the active task.
@@ -29,4 +39,4 @@ The isolated commit's own CI checks were started separately; merge is conditiona
 - Keep later gatekeeper commits off `main` unless separately authorized.
 
 ## Verification limits
-This report records GitHub source and CI state. No local Rust build or test was run in this environment.
+GitHub source and Actions results were inspected. No local Rust build or test was run in this environment.
