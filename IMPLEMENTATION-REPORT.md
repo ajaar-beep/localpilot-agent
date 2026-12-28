@@ -51,7 +51,7 @@
 
 ## 3. CI status
 
-Previous baseline run #78 on commit `af42c4d404bf0428151a7a04447efde7362a7fed` passed Windows, Linux musl and OpenBSD. The TASK-005 commits triggered separate runs; the final scan implementation commit is `1ba6817183cc3cefc4557e3aef20643467f8881b`. Its CI result is pending at report-authoring time and must be updated from GitHub Actions before calling the change green.
+Previous baseline run #78 on commit `af42c4d404bf0428151a7a04447efde7362a7fed` passed Windows, Linux musl and OpenBSD. The TASK-005 commits triggered separate runs; the final scan implementation commit is `214d0f4f5a9bcc654372a19e4bc56669073b8ce2` (Actions run #52214159470). Its CI result is pending at report-authoring time and must be updated from GitHub Actions before calling the change green.
 
 CI does not establish real Windows 10 model/server behavior or target-host performance.
 
