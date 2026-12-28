@@ -185,7 +185,7 @@ def main():
     rows = read_jsonl(args.dataset if args.adapter else args.predictions)
     if args.adapter:
         # One adapter process per run: model loading happens once, not once per row.
-        payload = "".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in rows)
+        payload = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
         proc = subprocess.run(args.adapter, input=payload, text=True,
                               capture_output=True, timeout=args.timeout)
         if proc.returncode:
