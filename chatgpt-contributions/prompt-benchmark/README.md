@@ -14,7 +14,7 @@ Included cases are original smoke/calibration tasks, not official datasets. Offi
 
 ## Run
 
-Requires Python 3.9+ and the standard library only. Start a local OpenAI-compatible server first.
+Requires Python 3.9+ and the standard library only. Start a local OpenAI-compatible server first. For llama.cpp tool-call cases, start the server with --jinja; the upstream server documents that requirement for OpenAI-style function calling.
 
     python benchmark.py --self-test
     python benchmark.py --endpoint http://127.0.0.1:8080/v1 --model local-model --repeats 1
