@@ -46,7 +46,9 @@ where F: FnMut(&str) -> Result<usize> {
 }
 
 fn token_count_from_response(body: &serde_json::Value) -> Result<usize> {
-    token_count_from_response(&body)
+    let tokens = body.get("tokens").and_then(|v| v.as_array())
+        .ok_or_else(|| anyhow!("llama-server /tokenize response has no tokens array"))?;
+    Ok(tokens.len())
 }
 
 /// llama-server tokenizer. `endpoint` is the OpenAI-compatible base URL ending
@@ -60,12 +62,10 @@ pub async fn server_token_count(client: &reqwest::Client, endpoint: &str, text: 
     let status = response.status();
     let body: serde_json::Value = response.json().await?;
     if !status.is_success() { return Err(anyhow!("llama-server /tokenize returned {}: {}", status, body)); }
-    let tokens = body.get("tokens").and_then(|v| v.as_array())
-        .ok_or_else(|| anyhow!("llama-server /tokenize response has no tokens array"))?;
-    Ok(tokens.len())
+    token_count_from_response(&body)
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)
 pub struct ScanChunk {
     pub run_id: i64, pub ordinal: usize, pub start_byte: usize,
     pub end_byte: usize, pub text: String, pub attempts: u32,
