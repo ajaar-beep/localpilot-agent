@@ -1,9 +1,76 @@
+// ───────────────────────────── gatekeeper boundaries ─────────────────────────────
+fn clean_tool_bytes(bytes: &[u8]) -> String {
+    if looks_binary(bytes) {
+        "[binary output omitted; content was not sent to the model]".into()
+    } else {
+        strip(&String::from_utf8_lossy(bytes))
+    }
+}
+fn clean_tool_text(text: &str) -> String {
+    if looks_binary(text.as_bytes()) {
+        "[binary output omitted; content was not sent to the model]".into()
+    } else {
+        strip(text)
+    }
+}
+fn redact_json_value(value: &Value) -> Value {
+    match value {
+        Value::Object(object) => {
+            let mut clean = serde_json::Map::new();
+            for (key, item) in object {
+                let value = if let Some(text) = item.as_str() {
+                    let redacted = redact(&format!("{key}={text}"));
+                    redacted.split_once('=').map(|(_, value)| Value::String(value.to_string()))
+                        .unwrap_or_else(|| Value::String(redact(text)))
+                } else if item.is_number() || item.is_boolean() || item.is_null() {
+                    let redacted = redact(&format!("{key}={item}"));
+                    if redacted.ends_with("=[redacted]") { Value::String("[redacted]".into()) } else { item.clone() }
+                } else {
+                    redact_json_value(item)
+                };
+                clean.insert(key.clone(), value);
+            }
+            Value::Object(clean)
+        }
+        Value::Array(items) => Value::Array(items.iter().map(redact_json_value).collect()),
+        Value::String(text) => Value::String(redact(text)),
+        _ => value.clone(),
+    }
+}
+fn outgoing_message(message: &ChatMessage, redact_secrets: bool) -> Value {
+    let mut value = message.to_value();
+    if !redact_secrets { return value; }
+    if let Some(content) = value.get("content").and_then(Value::as_str).map(str::to_owned) {
+        value["content"] = json!(redact(&content));
+    }
+    if let Some(calls) = value.get_mut("tool_calls").and_then(Value::as_array_mut) {
+        for call in calls {
+            if let Some(arguments) = call.pointer("/function/arguments").and_then(Value::as_str).map(str::to_owned) {
+                let safe = serde_json::from_str::<Value>(&arguments)
+                    .map(|parsed| serde_json::to_string(&redact_json_value(&parsed)).unwrap_or_else(|_| "{}".into()))
+                    .unwrap_or_else(|_| "{}".into());
+                call["function"]["arguments"] = json!(safe);
+            }
+        }
+    }
+    value
+}
+fn tool_schema(name: &str) -> Option<Value> {
+    match name {
+        "workspace_list" | "workspace_read" | "workspace_write" | "workspace_search"
+        | "powershell" | "enable_tools" => Some(tool_def(name)["function"]["parameters"].clone()),
+        "recall" => Some(recall_def()["function"]["parameters"].clone()),
+        "skill_load" => Some(json!({"type":"object","properties":{"name":{"type":"string"}},"required":["name"]})),
+        _ => None,
+    }
+}
+
 // ───────────────────────────── model call (streaming) ─────────────────────────────
 async fn call_model_stream(client: &reqwest::Client, terminal: &mut Term, app: &mut App, msgs: &[ChatMessage], tools: &[Value], limit: u32, prefix: &str) -> Result<ModelReply> {
     let cfg = app.config.clone();
     let idle = Duration::from_secs(cfg.model_idle_timeout_secs.max(5));
     let url = format!("{}/chat/completions", cfg.endpoint.trim_end_matches('/'));
-    let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| m.to_value()).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":limit});
+    let mut body = json!({"model":cfg.model,"messages":msgs.iter().map(|m| outgoing_message(m, !is_local(&cfg.endpoint))).collect::<Vec<_>>(),"stream":true,"stream_options":{"include_usage":true},"temperature":cfg.temperature,"max_tokens":limit});
     if is_local(&cfg.endpoint) {
         match app.thinking().as_str() { "off" => body["chat_template_kwargs"] = json!({"enable_thinking": false}), "on" => body["chat_template_kwargs"] = json!({"enable_thinking": true}), _ => {} }
         if let Some(v) = cfg.repeat_penalty { body["repeat_penalty"] = json!(v); }
@@ -151,7 +218,26 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
         let mut stuck = false;
         for call in calls {
             let id = call["id"].as_str().unwrap_or("").to_string(); let name = call["function"]["name"].as_str().unwrap_or("").to_string();
-            let args: Value = serde_json::from_str(call["function"]["arguments"].as_str().unwrap_or("{}")).unwrap_or_else(|e| json!({"_parse_error": e.to_string()}));
+            let raw_args = call["function"]["arguments"].as_str().unwrap_or("{}");
+            let args = match tool_schema(&name) {
+                Some(schema) => match check_call(raw_args, &schema) {
+                    Ok(value) => value,
+                    Err(error) => {
+                        let message = format!("Invalid arguments for tool '{}': {}. Correct the arguments and retry; no action was taken.", name, error);
+                        app.log(format!("[tool arguments rejected] {}", message));
+                        app.store.begin_tool(&id, &name, None, Some(false), "invalid_arguments")?;
+                        app.push_message(ChatMessage::tool(id, message))?;
+                        continue;
+                    }
+                },
+                None => {
+                    let message = format!("Unknown tool '{}'; no action was taken.", name);
+                    app.log(format!("[tool rejected] {}", message));
+                    app.store.begin_tool(&id, &name, None, Some(false), "unknown_tool")?;
+                    app.push_message(ChatMessage::tool(id, message))?;
+                    continue;
+                }
+            };
             let exposed = name == "enable_tools" || name == "skill_load" || name == "recall" || app.config.tool_exposure == "all" || tool_group(&name).map_or(true, |g| app.enabled.contains(g));
             if !exposed {
                 let msg = format!("Tool '{}' is not enabled. Call enable_tools with groups [\"{}\"] first.", name, tool_group(&name).unwrap_or("read"));
@@ -170,12 +256,12 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             }
             if name == "recall" {
                 let out = recall(app, &args); app.log(format!("[tool request] recall {}", head(&args.to_string(), 200)));
-                app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, truncate(out)))?; continue;
+                app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, truncate(clean_tool_text(&out))))?; continue;
             }
             if name == "skill_load" {
                 let n = args["name"].as_str().unwrap_or("");
                 let out = skill_body(&app.config, n).unwrap_or_else(|e| format!("Tool error: {}", e));
-                app.log(format!("[skill] {} loaded by model", n)); app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, out))?; continue;
+                app.log(format!("[skill] {} loaded by model", n)); app.store.begin_tool(&id, &name, None, None, "completed")?; app.push_message(ChatMessage::tool(id, clean_tool_text(&out)))?; continue;
             }
             if name == "enable_tools" {
                 let mut ok = Vec::new();
@@ -199,15 +285,16 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                     for k in app.home.0.profiles.values().filter_map(|p| p.api_key_env.as_ref()).chain(app.home.0.api_key_env.as_ref()) { cmd.env_remove(k); } let mut host = UiHost { terminal, app, partial: [String::new(), String::new()] }; let r = run_group(cmd, timeout, &mut host); for (i, s) in ["stdout", "stderr"].iter().enumerate() { if !host.partial[i].is_empty() { let p = std::mem::take(&mut host.partial[i]); host.app.log(format!("[{}] {}", s, p)); } } r });
                 match run {
                     Ok(r) => {
-                        let (out, err) = (String::from_utf8_lossy(&r.stdout).to_string(), String::from_utf8_lossy(&r.stderr).to_string());
+                        let (out, err) = (clean_tool_bytes(&r.stdout), clean_tool_bytes(&r.stderr));
+                        let (stored_out, stored_err) = (String::from_utf8_lossy(&r.stdout).to_string(), String::from_utf8_lossy(&r.stderr).to_string());
                         if r.truncated { app.log("[output capture limit reached; remaining process output was discarded]"); }
                         if r.leftover_killed { app.log("[background processes still attached to the command were terminated]"); }
                         app.log(format!("[process status: {}; exit code: {}; duration: {} ms]", r.status, r.code.map(|v| v.to_string()).unwrap_or_else(|| "unavailable".into()), r.ms));
-                        app.store.finish_tool(rid, &out, &err, r.code, r.ms, r.status)?;
+                        app.store.finish_tool(rid, &stored_out, &stored_err, r.code, r.ms, r.status)?;
                         let result = format!("stdout:\n{}\nstderr:\n{}\nexit_code: {}\nexecution_status: {}\nduration_ms: {}{}", out, err, r.code.map(|v| v.to_string()).unwrap_or_else(|| "unavailable".into()), r.status, r.ms, if r.truncated { "\noutput_truncated: true" } else { "" });
                         app.log("[captured command result delivered to model]"); app.push_message(ChatMessage::tool(id, truncate(result)))?;
                     }
-                    Err(e) => { let msg = e.to_string(); app.store.finish_tool(rid, "", &msg, None, 0, "spawn_failed")?; app.log(format!("[command failed to start] {}", msg)); app.push_message(ChatMessage::tool(id, format!("Command execution failed: {}", msg)))?; }
+                    Err(e) => { let msg = e.to_string(); app.store.finish_tool(rid, "", &msg, None, 0, "spawn_failed")?; app.log(format!("[command failed to start] {}", msg)); app.push_message(ChatMessage::tool(id, format!("Command execution failed: {}", clean_tool_text(&msg))))?; }
                 }
             } else {
                 app.log(format!("[tool request] {} {}", name, head(&args.to_string(), 300)));
@@ -224,7 +311,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                 let undo = (name == "workspace_write").then(|| snapshot(&app.config, args["path"].as_str().unwrap_or("")));
                 let output = match execute_non_shell(&app.config, &name, &args) {
                     Ok(s) => { app.log(format!("[tool result: {}]\n{}", name, s)); app.store.finish_tool(rid, &s, "", Some(0), start.elapsed().as_millis(), "completed")?; s }
-                    Err(e) => { let msg = e.to_string(); app.log(format!("[tool error: {}] {}", name, msg)); app.store.finish_tool(rid, "", &msg, None, start.elapsed().as_millis(), "failed")?; format!("Tool error: {}", msg) }
+                    Err(e) => { let msg = e.to_string(); app.log(format!("[tool error: {}] {}", name, msg)); app.store.finish_tool(rid, "", &msg, None, start.elapsed().as_millis(), "failed")?; format!("Tool error: {}", clean_tool_text(&msg)) }
                 };
                 match undo {
                     Some(Ok((path, before))) if !output.starts_with("Tool error") => app.store.add_backup(&plain(&path), before.as_deref(), args["content"].as_str().unwrap_or("").as_bytes())?,
@@ -259,3 +346,45 @@ async fn run_parts(client: &reqwest::Client, terminal: &mut Term, app: &mut App,
     Ok(())
 }
 
+
+#[cfg(test)]
+mod gatekeeper_integration_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn tool_and_command_output_is_cleaned_or_omitted() {
+        assert_eq!(clean_tool_text("ok\x1b[31mred\x1b[0m\n"), "okred\n");
+        assert!(clean_tool_bytes(b"abc\0def").contains("binary output omitted"));
+        assert_eq!(clean_tool_bytes(b"hello\n"), "hello\n");
+    }
+
+    #[test]
+    fn outgoing_redaction_is_online_only_and_does_not_mutate_history() {
+        let message = ChatMessage::simple("user", "api_key=sk-example-secret-value\nnext line");
+        let original = message.to_value();
+        let local = outgoing_message(&message, false);
+        let online = outgoing_message(&message, true);
+        assert_eq!(local["content"], original["content"]);
+        assert!(online["content"].as_str().unwrap().contains("[redacted]\nnext line"));
+        assert_eq!(message.to_value(), original);
+
+        let mut call_message = ChatMessage::simple("assistant", "");
+        call_message.tool_calls = Some(json!([{"id":"c1","type":"function","function":{"name":"example","arguments":"{\"api_key\":\"secret-value\",\"safe\":\"ok\"}"}}]));
+        let sent = outgoing_message(&call_message, true);
+        let args: Value = serde_json::from_str(sent["tool_calls"][0]["function"]["arguments"].as_str().unwrap()).unwrap();
+        assert_eq!(args["api_key"], "[redacted]");
+        assert_eq!(args["safe"], "ok");
+    }
+
+    #[test]
+    fn tool_schema_rejects_bad_arguments_before_any_approval_path() {
+        let schema = tool_schema("powershell").unwrap();
+        assert!(check_call(r#"{"command":"echo safe"}"#, &schema).is_ok());
+        assert!(check_call(r#"{"command":7}"#, &schema).is_err());
+        assert!(check_call(r#"{"command":"echo safe","extra":true}"#, &schema).is_err());
+        assert!(tool_schema("not_a_tool").is_none());
+        let groups = tool_schema("enable_tools").unwrap();
+        assert!(check_call(r#"{"groups":["read",2]}"#, &groups).is_err());
+    }
+}

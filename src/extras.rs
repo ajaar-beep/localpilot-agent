@@ -18,23 +18,27 @@ fn save_level_memory(app: &App, scope: &str, v: &[String]) -> Result<()> {
 /// Masks common secret shapes before text is stored as a note or handed back by recall. Not a full secret scanner.
 fn redact(s: &str) -> String {
     let mut out = Vec::new();
-    for line in clean(s).split('\n') {
-        let mut words: Vec<String> = line.split(' ').map(str::to_string).collect();
+    for line in strip(s).split('\n') {
         let (mut hide_next, mut after_key) = (false, false);
-        for w in words.iter_mut() {
-            let l = w.to_lowercase();
-            let bare = l.trim_start_matches(|c: char| !c.is_alphanumeric());
-            if after_key && (l == "=" || l == ":") { after_key = false; hide_next = true; continue; }
-            if !w.is_empty() { after_key = false; }
-            if hide_next && !w.is_empty() { if l == "=" || l == ":" { continue; } *w = "[redacted]".into(); hide_next = false; continue; }
-            if ["sk-", "ghp_", "gho_", "github_pat_", "hf_", "xoxb-", "akia"].iter().any(|p| bare.starts_with(p)) && w.len() > 12 { *w = "[redacted]".into(); continue; }
-            if ["password", "passwd", "api_key", "apikey", "secret", "token"].iter().any(|k| l.contains(k)) {
-                if let Some(i) = w.find(|c| c == '=' || c == ':') { if i + 1 < w.len() { w.truncate(i + 1); w.push_str("[redacted]"); } else { hide_next = true; } }
-                else { after_key = true; }
+        let mut segments = Vec::new();
+        for segment in line.split('\t') {
+            let mut words: Vec<String> = segment.split(' ').map(str::to_string).collect();
+            for w in words.iter_mut() {
+                let l = w.to_lowercase();
+                let bare = l.trim_start_matches(|c: char| !c.is_alphanumeric());
+                if after_key && (l == "=" || l == ":") { after_key = false; hide_next = true; continue; }
+                if !w.is_empty() { after_key = false; }
+                if hide_next && !w.is_empty() { if l == "=" || l == ":" { continue; } *w = "[redacted]".into(); hide_next = false; continue; }
+                if ["sk-", "ghp_", "gho_", "github_pat_", "hf_", "xoxb-", "akia"].iter().any(|p| bare.starts_with(p)) && w.len() > 12 { *w = "[redacted]".into(); continue; }
+                if ["password", "passwd", "api_key", "apikey", "secret", "token"].iter().any(|k| l.contains(k)) {
+                    if let Some(i) = w.find(|c| c == '=' || c == ':') { if i + 1 < w.len() { w.truncate(i + 1); w.push_str("[redacted]"); } else { hide_next = true; } }
+                    else { after_key = true; }
+                }
+                if l == "bearer" { hide_next = true; }
             }
-            if l == "bearer" { hide_next = true; }
+            segments.push(words.join(" "));
         }
-        out.push(words.join(" "));
+        out.push(segments.join("\t"));
     }
     out.join("\n")
 }

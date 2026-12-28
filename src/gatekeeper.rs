@@ -1,10 +1,3 @@
-//!
-//! This module intentionally uses only the Rust standard library and serde_json.
-
-#![forbid(unsafe_code)]
-
-use serde_json::Value;
-
 /// Remove ANSI CSI/OSC escape sequences and terminal control characters.
 /// CRLF and lone CR are normalized to LF. LF and TAB are retained.
 pub fn strip(s: &str) -> String {
@@ -173,6 +166,12 @@ fn validate_type(name: &str, value: &Value, schema: &Value) -> Result<(), String
     };
 
     if matches {
+        if let Some(items_schema) = schema.get("items") {
+            let items = value.as_array().ok_or_else(|| format!("property '{name}' must be an array"))?;
+            for (index, item) in items.iter().enumerate() {
+                validate_type(&format!("{name}[{index}]"), item, items_schema)?;
+            }
+        }
         Ok(())
     } else {
         Err(format!(
@@ -295,7 +294,7 @@ pub fn envelope(source: &str, ok: bool, part: usize, parts: usize, body: &str) -
 }
 
 #[cfg(test)]
-mod tests {
+mod gatekeeper_tests {
     use super::*;
     use serde_json::json;
 
@@ -420,6 +419,13 @@ mod tests {
         assert!(wrapped.contains("\\[end result]"));
         assert!(wrapped.contains("\\[result source=user"));
         assert_eq!(wrapped.matches("[end result]").count(), 2); // escaped body marker plus real terminator
+    }
+
+    #[test]
+    fn check_call_validates_array_items() {
+        let schema = json!({"properties":{"groups":{"type":"array","items":{"type":"string"}}},"required":["groups"]});
+        assert!(check_call(r#"{"groups":["read","shell"]}"#, &schema).is_ok());
+        assert!(check_call(r#"{"groups":["read",2]}"#, &schema).is_err());
     }
 
     #[test]
