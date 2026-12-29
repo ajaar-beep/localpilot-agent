@@ -70,6 +70,8 @@ struct Config {
     max_tool_rounds: usize,
     database: String,
     command_timeout_secs: u64,
+    /// Embedding server used by /pick (started from models/picker/ when nothing answers).
+    picker_endpoint: String,
     server_command: Option<String>,
     /// Model file in models/ for the bundled engine, and its idle sleep.
     server_model: Option<String>,
@@ -105,6 +107,7 @@ impl Default for Config {
             database: "localpilot-data/localpilot.sqlite3".into(),
             command_timeout_secs: 120,
             server_command: None,
+            picker_endpoint: "http://127.0.0.1:8081/v1".into(),
             server_model: None,
             server_sleep_idle_secs: None,
             server_args: None,
@@ -173,6 +176,7 @@ include!("plan.rs");
 include!("bench_ifeval.rs");
 include!("bench_official.rs");
 include!("bench.rs");
+include!("picker.rs");
 include!("ui.rs");
 include!("turn.rs");
 include!("commands.rs");
@@ -255,7 +259,7 @@ async fn main() -> Result<()> {
                             if let Err(e) = run_parts(&client, &mut terminal, &mut app, "", &text).await { app.log(format!("[error] {:#}", e)); }
                         } else {
                             if app.auto_compact() && app.needs_compact(text.len()) { if let Err(e) = compact(&client, &mut terminal, &mut app).await { app.log(format!("[error] {:#}", e)); } }
-                            run_one(&client, &mut terminal, &mut app, text).await; }
+                            run_labelled(&client, &mut terminal, &mut app, text).await; }
                         app.once.clear();
                     } else { edit_key(&mut app, &key); }
                 }
@@ -265,6 +269,7 @@ async fn main() -> Result<()> {
         Ok::<(), anyhow::Error>(())
     }.await;
     disable_raw_mode().ok(); execute!(terminal.backend_mut(), DisableMouseCapture, LeaveAlternateScreen).ok(); terminal.show_cursor().ok();
+    if let Some(mut proc) = app.picker_server.take() { let _ = proc.kill(); let _ = proc.wait(); }
     if let Some(mut proc) = managed_server.take() { if !config.keep_server_alive_after_exit { let _ = proc.kill(); let _ = proc.wait(); } }
     result
 }

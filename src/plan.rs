@@ -38,13 +38,17 @@ fn split_tasks(text: &str, k: usize) -> Option<Vec<String>> {
 async fn run_planned(client: &reqwest::Client, terminal: &mut Term, app: &mut App, parts: Vec<String>, k: usize) -> Result<()> {
     let n = parts.len();
     for (i, part) in parts.iter().enumerate() { app.log(format!("── part {}/{} ──\n{}", i + 1, n, part)); }
-    if !confirm(app, terminal, format!("Your list is longer than this model handled in calibration ({} at once). Send it as the {} parts above? (N sends it unchanged or cancels)", k, n))? {
+    let offered = confirm(app, terminal, format!("Your list is longer than this model handled in calibration ({} at once). Send it as the {} parts above? (N sends it unchanged or cancels)", k, n))?;
+    record(app, "split", json!({"limit": k, "parts": n, "accepted": offered}));
+    if !offered {
         return Err(anyhow!("Not sent. To send it unchanged, set /split off and send again."));
     }
     let all = confirm(app, terminal, "Approve all parts now? (N asks before each part)".to_string())?;
     for (i, part) in parts.into_iter().enumerate() {
-        if !all && !confirm(app, terminal, format!("Send part {}/{}?", i + 1, n))? { app.log(format!("[part {} skipped]", i + 1)); continue; }
-        run_one(client, terminal, app, format!("[part {}/{}]\n{}", i + 1, n, part)).await;
+        let send = all || confirm(app, terminal, format!("Send part {}/{}?", i + 1, n))?;
+        record(app, "part", json!({"text": kept(&part), "index": i + 1, "parts": n, "sent": send, "approved_all": all}));
+        if !send { app.log(format!("[part {} skipped]", i + 1)); continue; }
+        run_labelled(client, terminal, app, format!("[part {}/{}]\n{}", i + 1, n, part)).await;
         if app.status == "Cancelled" || app.status.starts_with("Error") { app.log(format!("[stopped after part {}/{}]", i + 1, n)); break; }
     }
     Ok(())
