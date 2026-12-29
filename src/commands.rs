@@ -19,7 +19,7 @@ const HELP: &[&str] = &[
     "  /partial [tokens|off] · /think [auto|on|off]",
     "  /bench · /bench make <dir> · /bench check <dir>",
     "  /cpu [quiet|balanced|full|default]   CPU use of the server LocalPilot starts",
-    "  /calibrate [full]     measure what this model handles; sets partial and chunk sizes",
+    "  /calibrate [full]     test the loaded model and set its limits (one part: rules|input|vars|tools|rewrite)",
     "  /split on|off         split a long list in your prompt to the calibrated task size",
     "  /compact · /compact auto on|off   model-written summary replaces old context",
     "  /continue             resume an answer that stopped early · Tab completes commands",

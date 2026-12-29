@@ -2,6 +2,19 @@
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
 
+## Unreleased (0.14.0-dev)
+`/calibrate` is a new set of small tests, each checked by code. They pick settings for this app and are not benchmark scores.
+
+| Part | Test | Sets or tells you |
+|---|---|---|
+| `rules` | several instructions at once (IFEval, ManyIFEval) | the size at which a long list is split |
+| `input` | facts hidden in long text, one of them absent (RULER) | tool output and chunk limits; whether it invents answers |
+| `vars` | follow a value passed between variables (RULER) | whether it can trace values |
+| `tools` | pick the right tool, or none, using the app's own tools (BFCL categories) | how much to trust its tool calls |
+| `rewrite` | change one line and return the whole file (our own) | partial answer size; whether it may overwrite files |
+
+`/calibrate` runs all parts, `/calibrate tools` one part, and `full` adds tries and larger sizes. It shows a time estimate first, continues after Ctrl-C, and adds each report to a file in `localpilot-data/`. `/calibrate basic` is the previous input and counting test.
+
 ## What's new in 0.13.0
 - The instruction step of `/calibrate` now uses one writing request with several rules that code checks (kinds taken from IFEval), and names the rules that were broken. Results are usually lower than with 0.12.0; run `/calibrate full` again. It still only approximates real work.
 

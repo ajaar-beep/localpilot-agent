@@ -35,7 +35,7 @@ use std::{
 
 type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
-const VERSION: &str = "0.13.0";
+const VERSION: &str = "0.14.0-dev";
 const MAX_INPUT_PARTS: usize = 30;
 const READ_CHUNK: usize = 8_000;
 const DATA_DIR: &str = "localpilot-data";
@@ -170,6 +170,7 @@ include!("guard.rs");
 include!("extras.rs");
 include!("engine.rs");
 include!("plan.rs");
+include!("bench.rs");
 include!("ui.rs");
 include!("turn.rs");
 include!("commands.rs");
@@ -237,7 +238,7 @@ async fn main() -> Result<()> {
                         let (word, rest) = text.split_once(' ').map_or((text.as_str(), ""), |(a, b)| (a, b.trim()));
                         if word == "/cpu" { if let Err(e) = set_cpu(&client, &mut terminal, &mut app, &mut managed_server, rest).await { app.log(format!("[error] {:#}", e)); } app.load_cal(&client).await; continue; }
                         if word == "/split" { let v = if rest == "off" { "off" } else { "on" }; let _ = app.store.set_setting("split", v); app.log(format!("[list splitting {}]", v)); continue; }
-                        if word == "/calibrate" { if let Err(e) = calibrate(&client, &mut terminal, &mut app, rest).await { app.log(format!("[error] {:#}", e)); } if let Err(e) = calibrate_tasks(&client, &mut terminal, &mut app, rest).await { app.log(format!("[error] {:#}", e)); } continue; }
+                        if word == "/calibrate" { if let Err(e) = calibrate_bench(&client, &mut terminal, &mut app, rest).await { app.log(format!("[error] {:#}", e)); } continue; }
                         if word == "/model" && !rest.is_empty() { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } app.load_cal(&client).await; continue; }
                         if text.starts_with('/') { if let Err(e) = handle_command(&mut app, &mut terminal, &mut managed_server, &text) { app.log(format!("[error] {:#}", e)); } continue; }
                         if app.store.setting("split").as_deref() != Some("off") && split_tasks(&text, 1).is_some() {
