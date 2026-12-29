@@ -1,6 +1,6 @@
 [package]
 name = "localpilot"
-version = "0.13.0"
+version = "0.14.0-dev"
 edition = "2021"
 description = "Offline-first terminal agent for local OpenAI-compatible model servers"
 license = "MIT"
@@ -18,3 +18,4 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 command-group = "5"
 futures-util = "0.3"
+regex = "1"
