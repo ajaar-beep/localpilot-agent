@@ -2,6 +2,9 @@
 
 LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model servers such as `llama-server`. It is designed for Windows 10 x64 and can also be built for other platforms, although PowerShell execution is Windows-only.
 
+## What's new in 0.13.0
+- The instruction step of `/calibrate` now uses one writing request with several rules that code checks (kinds taken from IFEval), and names the rules that were broken. Results are usually lower than with 0.12.0; run `/calibrate full` again. It still only approximates real work.
+
 ## What's new in 0.12.0
 - `/calibrate` also measures how many instructions the model follows in one message (run it again once).
 - A prompt with a longer list is split to that size. Text before and after the list goes with every part. You approve all parts at once or one by one. `/split off` disables it. Prose without a list is not split yet.
