@@ -170,6 +170,8 @@ include!("guard.rs");
 include!("extras.rs");
 include!("engine.rs");
 include!("plan.rs");
+include!("bench_ifeval.rs");
+include!("bench_official.rs");
 include!("bench.rs");
 include!("ui.rs");
 include!("turn.rs");
