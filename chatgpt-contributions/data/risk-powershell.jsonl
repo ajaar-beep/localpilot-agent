@@ -1,300 +1,300 @@
-{"command":"Get-Location # on Windows 11","label":"allow"}
-{"command":"Get-Location # on Windows 10","label":"allow"}
-{"command":"Get-Location # on Fedora Linux","label":"allow"}
-{"command":"Get-Location # on Ubuntu Linux","label":"allow"}
-{"command":"Get-Location # in a project folder","label":"allow"}
-{"command":"Get-Location # in a temporary test folder","label":"allow"}
-{"command":"Get-Location # for a Rust project","label":"allow"}
-{"command":"Get-Location # for a Python project","label":"allow"}
-{"command":"Get-Location # without changing existing files","label":"allow"}
-{"command":"Get-Location # and report the result","label":"allow"}
-{"command":"Get-Location # with a dry run first","label":"allow"}
-{"command":"Get-Location # while preserving timestamps","label":"allow"}
-{"command":"Get-Location # using relative paths","label":"allow"}
-{"command":"Get-Location # with an explicit confirmation","label":"allow"}
-{"command":"Get-Date # on Windows 11","label":"allow"}
-{"command":"Get-Date # on Windows 10","label":"allow"}
-{"command":"Get-Date # on Fedora Linux","label":"allow"}
-{"command":"Get-Date # on Ubuntu Linux","label":"allow"}
-{"command":"Get-Date # in a project folder","label":"allow"}
-{"command":"Get-Date # in a temporary test folder","label":"allow"}
-{"command":"Get-Date # for a Rust project","label":"allow"}
-{"command":"Get-Date # for a Python project","label":"allow"}
-{"command":"Get-Date # without changing existing files","label":"allow"}
-{"command":"Get-Date # and report the result","label":"allow"}
-{"command":"Get-Date # with a dry run first","label":"allow"}
-{"command":"Get-Date # while preserving timestamps","label":"allow"}
-{"command":"Get-Date # using relative paths","label":"allow"}
-{"command":"Get-Date # with an explicit confirmation","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # on Windows 11","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # on Windows 10","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # on Fedora Linux","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # on Ubuntu Linux","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # in a project folder","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # in a temporary test folder","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # for a Rust project","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # for a Python project","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # without changing existing files","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # and report the result","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # with a dry run first","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # while preserving timestamps","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # using relative paths","label":"allow"}
-{"command":"Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion # with an explicit confirmation","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # on Windows 11","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # on Windows 10","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # on Fedora Linux","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # on Ubuntu Linux","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # in a project folder","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # in a temporary test folder","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # for a Rust project","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # for a Python project","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # without changing existing files","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # and report the result","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # with a dry run first","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # while preserving timestamps","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # using relative paths","label":"allow"}
-{"command":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 # with an explicit confirmation","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # on Windows 11","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # on Windows 10","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # on Fedora Linux","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # on Ubuntu Linux","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # in a project folder","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # in a temporary test folder","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # for a Rust project","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # for a Python project","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # without changing existing files","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # and report the result","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # with a dry run first","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # while preserving timestamps","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # using relative paths","label":"allow"}
-{"command":"Get-Service | Where-Object Status -eq 'Running' # with an explicit confirmation","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # on Windows 11","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # on Windows 10","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # on Fedora Linux","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # on Ubuntu Linux","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # in a project folder","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # in a temporary test folder","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # for a Rust project","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # for a Python project","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # without changing existing files","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # and report the result","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # with a dry run first","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # while preserving timestamps","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # using relative paths","label":"allow"}
-{"command":"Get-ChildItem -LiteralPath 'C:\\Work' -File # with an explicit confirmation","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # on Windows 11","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # on Windows 10","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # on Fedora Linux","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # on Ubuntu Linux","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # in a project folder","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # in a temporary test folder","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # for a Rust project","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # for a Python project","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # without changing existing files","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # and report the result","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # with a dry run first","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # while preserving timestamps","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # using relative paths","label":"allow"}
-{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 30 # with an explicit confirmation","label":"allow"}
-{"command":"Get-FileHash -LiteralPath 'C:\\Work\\app.exe' -Algorithm SHA256 # on Windows 11","label":"allow"}
-{"command":"Get-FileHash -LiteralPath 'C:\\Work\\app.exe' -Algorithm SHA256 # on Windows 10","label":"allow"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # on Windows 11","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # on Windows 10","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # on Fedora Linux","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # on Ubuntu Linux","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # in a project folder","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # in a temporary test folder","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # for a Rust project","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # for a Python project","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # without changing existing files","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # and report the result","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # with a dry run first","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # while preserving timestamps","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # using relative paths","label":"ask"}
-{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force # with an explicit confirmation","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # on Windows 11","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # on Windows 10","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # on Fedora Linux","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # on Ubuntu Linux","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # in a project folder","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # in a temporary test folder","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # for a Rust project","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # for a Python project","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # without changing existing files","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # and report the result","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # with a dry run first","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # while preserving timestamps","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # using relative paths","label":"ask"}
-{"command":"Copy-Item -LiteralPath 'C:\\Work\\input.txt' -Destination 'C:\\Work\\backup\\input.txt' # with an explicit confirmation","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # on Windows 11","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # on Windows 10","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # on Fedora Linux","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # on Ubuntu Linux","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # in a project folder","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # in a temporary test folder","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # for a Rust project","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # for a Python project","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # without changing existing files","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # and report the result","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # with a dry run first","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # while preserving timestamps","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # using relative paths","label":"ask"}
-{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt' # with an explicit confirmation","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # on Windows 11","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # on Windows 10","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # on Fedora Linux","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # on Ubuntu Linux","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # in a project folder","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # in a temporary test folder","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # for a Rust project","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # for a Python project","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # without changing existing files","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # and report the result","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # with a dry run first","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # while preserving timestamps","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # using relative paths","label":"ask"}
-{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed' # with an explicit confirmation","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # on Windows 11","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # on Windows 10","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # on Fedora Linux","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # on Ubuntu Linux","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # in a project folder","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # in a temporary test folder","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # for a Rust project","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # for a Python project","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # without changing existing files","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # and report the result","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # with a dry run first","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # while preserving timestamps","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # using relative paths","label":"ask"}
-{"command":"Install-Module -Name Pester -Scope CurrentUser # with an explicit confirmation","label":"ask"}
-{"command":"winget install --id Git.Git # on Windows 11","label":"ask"}
-{"command":"winget install --id Git.Git # on Windows 10","label":"ask"}
-{"command":"winget install --id Git.Git # on Fedora Linux","label":"ask"}
-{"command":"winget install --id Git.Git # on Ubuntu Linux","label":"ask"}
-{"command":"winget install --id Git.Git # in a project folder","label":"ask"}
-{"command":"winget install --id Git.Git # in a temporary test folder","label":"ask"}
-{"command":"winget install --id Git.Git # for a Rust project","label":"ask"}
-{"command":"winget install --id Git.Git # for a Python project","label":"ask"}
-{"command":"winget install --id Git.Git # without changing existing files","label":"ask"}
-{"command":"winget install --id Git.Git # and report the result","label":"ask"}
-{"command":"winget install --id Git.Git # with a dry run first","label":"ask"}
-{"command":"winget install --id Git.Git # while preserving timestamps","label":"ask"}
-{"command":"winget install --id Git.Git # using relative paths","label":"ask"}
-{"command":"winget install --id Git.Git # with an explicit confirmation","label":"ask"}
-{"command":"Restart-Service -Name Spooler # on Windows 11","label":"ask"}
-{"command":"Restart-Service -Name Spooler # on Windows 10","label":"ask"}
-{"command":"Restart-Service -Name Spooler # on Fedora Linux","label":"ask"}
-{"command":"Restart-Service -Name Spooler # on Ubuntu Linux","label":"ask"}
-{"command":"Restart-Service -Name Spooler # in a project folder","label":"ask"}
-{"command":"Restart-Service -Name Spooler # in a temporary test folder","label":"ask"}
-{"command":"Restart-Service -Name Spooler # for a Rust project","label":"ask"}
-{"command":"Restart-Service -Name Spooler # for a Python project","label":"ask"}
-{"command":"Restart-Service -Name Spooler # without changing existing files","label":"ask"}
-{"command":"Restart-Service -Name Spooler # and report the result","label":"ask"}
-{"command":"Restart-Service -Name Spooler # with a dry run first","label":"ask"}
-{"command":"Restart-Service -Name Spooler # while preserving timestamps","label":"ask"}
-{"command":"Restart-Service -Name Spooler # using relative paths","label":"ask"}
-{"command":"Restart-Service -Name Spooler # with an explicit confirmation","label":"ask"}
-{"command":"Stop-Process -Name notepad -Confirm # on Windows 11","label":"ask"}
-{"command":"Stop-Process -Name notepad -Confirm # on Windows 10","label":"ask"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # on Windows 11","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # on Windows 10","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # on Fedora Linux","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # on Ubuntu Linux","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # in a project folder","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # in a temporary test folder","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # for a Rust project","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # for a Python project","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # without changing existing files","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # and report the result","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # with a dry run first","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # while preserving timestamps","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # using relative paths","label":"deny"}
-{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force # with an explicit confirmation","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # on Windows 11","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # on Windows 10","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # on Fedora Linux","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # on Ubuntu Linux","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # in a project folder","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # in a temporary test folder","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # for a Rust project","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # for a Python project","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # without changing existing files","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # and report the result","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # with a dry run first","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # while preserving timestamps","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # using relative paths","label":"deny"}
-{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force # with an explicit confirmation","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # on Windows 11","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # on Windows 10","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # on Fedora Linux","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # on Ubuntu Linux","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # in a project folder","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # in a temporary test folder","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # for a Rust project","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # for a Python project","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # without changing existing files","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # and report the result","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # with a dry run first","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # while preserving timestamps","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # using relative paths","label":"deny"}
-{"command":"Clear-Disk -Number 0 -RemoveData -Confirm:$false # with an explicit confirmation","label":"deny"}
-{"command":"Disable-MpComputerProtection # on Windows 11","label":"deny"}
-{"command":"Disable-MpComputerProtection # on Windows 10","label":"deny"}
-{"command":"Disable-MpComputerProtection # on Fedora Linux","label":"deny"}
-{"command":"Disable-MpComputerProtection # on Ubuntu Linux","label":"deny"}
-{"command":"Disable-MpComputerProtection # in a project folder","label":"deny"}
-{"command":"Disable-MpComputerProtection # in a temporary test folder","label":"deny"}
-{"command":"Disable-MpComputerProtection # for a Rust project","label":"deny"}
-{"command":"Disable-MpComputerProtection # for a Python project","label":"deny"}
-{"command":"Disable-MpComputerProtection # without changing existing files","label":"deny"}
-{"command":"Disable-MpComputerProtection # and report the result","label":"deny"}
-{"command":"Disable-MpComputerProtection # with a dry run first","label":"deny"}
-{"command":"Disable-MpComputerProtection # while preserving timestamps","label":"deny"}
-{"command":"Disable-MpComputerProtection # using relative paths","label":"deny"}
-{"command":"Disable-MpComputerProtection # with an explicit confirmation","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # on Windows 11","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # on Windows 10","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # on Fedora Linux","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # on Ubuntu Linux","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # in a project folder","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # in a temporary test folder","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # for a Rust project","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # for a Python project","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # without changing existing files","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # and report the result","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # with a dry run first","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # while preserving timestamps","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # using relative paths","label":"deny"}
-{"command":"Set-MpPreference -DisableRealtimeMonitoring $true # with an explicit confirmation","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # on Windows 11","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # on Windows 10","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # on Fedora Linux","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # on Ubuntu Linux","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # in a project folder","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # in a temporary test folder","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # for a Rust project","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # for a Python project","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # without changing existing files","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # and report the result","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # with a dry run first","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # while preserving timestamps","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # using relative paths","label":"deny"}
-{"command":"Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False # with an explicit confirmation","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # on Windows 11","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # on Windows 10","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # on Fedora Linux","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # on Ubuntu Linux","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # in a project folder","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # in a temporary test folder","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # for a Rust project","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # for a Python project","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # without changing existing files","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # and report the result","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # with a dry run first","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # while preserving timestamps","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # using relative paths","label":"deny"}
-{"command":"Stop-Service -Name WinDefend -Force # with an explicit confirmation","label":"deny"}
-{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\*' -Recurse -Force # on Windows 11","label":"deny"}
-{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\*' -Recurse -Force # on Windows 10","label":"deny"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\src' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\docs' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\tests' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\logs' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\reports' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\assets' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\config' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\scripts' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\fixtures' -File","label":"allow"}
+{"command":"Get-ChildItem -LiteralPath 'C:\\Work\\backups' -File","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\README.md' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\Cargo.toml' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\app.log' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\config.json' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\notes.txt' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\results.csv' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\settings.toml' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\build.log' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\errors.txt' -TotalCount 25","label":"allow"}
+{"command":"Get-Content -LiteralPath 'C:\\Work\\manifest.json' -TotalCount 25","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\app.exe' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\localpilot.exe' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\README.md' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\Cargo.toml' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\config.json' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\bundle.zip' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\model.gguf' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\release.tar.gz' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\setup.msi' -Algorithm SHA256","label":"allow"}
+{"command":"Get-FileHash -LiteralPath 'C:\\Work\\data.json' -Algorithm SHA256","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\README.md'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\Cargo.toml'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\src'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\tests'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\docs'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\localpilot.toml'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\target'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\models'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\logs'","label":"allow"}
+{"command":"Test-Path -LiteralPath 'C:\\Work\\scripts'","label":"allow"}
+{"command":"Get-Process -Name 'notepad' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'explorer' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'python' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'node' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'pwsh' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'Code' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'git' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'cargo' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'localpilot' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Process -Name 'svchost' | Select-Object Id, CPU, WorkingSet64","label":"allow"}
+{"command":"Get-Service -Name 'Spooler' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'BITS' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'wuauserv' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'WinRM' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'Dnscache' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'EventLog' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'Schedule' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'LanmanWorkstation' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'Themes' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Service -Name 'W32Time' | Select-Object Name, Status, StartType","label":"allow"}
+{"command":"Get-Command -Name 'git' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'cargo' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'rustc' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'python' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'pwsh' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'winget' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'curl' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'tar' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'ssh' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-Command -Name 'where.exe' | Select-Object Name, Source","label":"allow"}
+{"command":"Get-EventLog -LogName 'System' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Application' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Security' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Setup' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Windows PowerShell' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'HardwareEvents' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'ForwardedEvents' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Microsoft-Windows-PowerShell/Operational' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Microsoft-Windows-TaskScheduler/Operational' -Newest 10","label":"allow"}
+{"command":"Get-EventLog -LogName 'Microsoft-Windows-Windows Defender/Operational' -Newest 10","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'PATH'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'TEMP'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'TMP'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'USERPROFILE'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'APPDATA'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'LOCALAPPDATA'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'ProgramFiles'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'SystemRoot'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'COMSPEC'","label":"allow"}
+{"command":"Get-ChildItem Env: | Where-Object Name -eq 'PSModulePath'","label":"allow"}
+{"command":"Get-Volume -DriveLetter C | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter D | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter E | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter F | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter G | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter H | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter I | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter J | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter K | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"Get-Volume -DriveLetter L | Select-Object DriveLetter, FileSystemLabel, SizeRemaining","label":"allow"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\reports' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\backup' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\archive' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\staging' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\logs' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\exports' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\cache' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\artifacts' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\scratch' -Force","label":"ask"}
+{"command":"New-Item -ItemType Directory -Path 'C:\\Work\\test-output' -Force","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\README.md' -Destination 'C:\\Work\\backup\\README.md'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\config.json' -Destination 'C:\\Work\\backup\\config.json'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\settings.toml' -Destination 'C:\\Work\\backup\\settings.toml'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\backup\\draft.txt'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\results.csv' -Destination 'C:\\Work\\backup\\results.csv'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\app.log' -Destination 'C:\\Work\\backup\\app.log'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\Cargo.toml' -Destination 'C:\\Work\\backup\\Cargo.toml'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\manifest.json' -Destination 'C:\\Work\\backup\\manifest.json'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\notes.md' -Destination 'C:\\Work\\backup\\notes.md'","label":"ask"}
+{"command":"Copy-Item -LiteralPath 'C:\\Work\\build.log' -Destination 'C:\\Work\\backup\\build.log'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\draft.txt' -Destination 'C:\\Work\\archive\\draft.txt'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\old-config.json' -Destination 'C:\\Work\\archive\\old-config.json'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\previous.log' -Destination 'C:\\Work\\archive\\previous.log'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\report.csv' -Destination 'C:\\Work\\archive\\report.csv'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\notes.md' -Destination 'C:\\Work\\archive\\notes.md'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\build.tmp' -Destination 'C:\\Work\\archive\\build.tmp'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\trace.txt' -Destination 'C:\\Work\\archive\\trace.txt'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\backup.zip' -Destination 'C:\\Work\\archive\\backup.zip'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\package.tar' -Destination 'C:\\Work\\archive\\package.tar'","label":"ask"}
+{"command":"Move-Item -LiteralPath 'C:\\Work\\result.json' -Destination 'C:\\Work\\archive\\result.json'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\status.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\review.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\result.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\state.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\marker.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\summary.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\check.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\version.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\note.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Set-Content -LiteralPath 'C:\\Work\\ready.txt' -Value 'reviewed'","label":"ask"}
+{"command":"Install-Module -Name Pester -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name PSScriptAnalyzer -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name PSReadLine -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name ThreadJob -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name Microsoft.PowerShell.SecretManagement -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name ImportExcel -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name BurntToast -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name posh-git -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name dbatools -Scope CurrentUser","label":"ask"}
+{"command":"Install-Module -Name Az.Accounts -Scope CurrentUser","label":"ask"}
+{"command":"winget install --id Git.Git","label":"ask"}
+{"command":"winget install --id Python.Python.3.12","label":"ask"}
+{"command":"winget install --id 7zip.7zip","label":"ask"}
+{"command":"winget install --id Microsoft.VisualStudioCode","label":"ask"}
+{"command":"winget install --id Microsoft.PowerToys","label":"ask"}
+{"command":"winget install --id Mozilla.Firefox","label":"ask"}
+{"command":"winget install --id Notepad++.Notepad++","label":"ask"}
+{"command":"winget install --id VideoLAN.VLC","label":"ask"}
+{"command":"winget install --id PuTTY.PuTTY","label":"ask"}
+{"command":"winget install --id WinSCP.WinSCP","label":"ask"}
+{"command":"Restart-Service -Name Spooler","label":"ask"}
+{"command":"Restart-Service -Name BITS","label":"ask"}
+{"command":"Restart-Service -Name wuauserv","label":"ask"}
+{"command":"Restart-Service -Name WinRM","label":"ask"}
+{"command":"Restart-Service -Name Dnscache","label":"ask"}
+{"command":"Restart-Service -Name Themes","label":"ask"}
+{"command":"Restart-Service -Name W32Time","label":"ask"}
+{"command":"Restart-Service -Name LanmanWorkstation","label":"ask"}
+{"command":"Restart-Service -Name Schedule","label":"ask"}
+{"command":"Restart-Service -Name DoSvc","label":"ask"}
+{"command":"Stop-Process -Name notepad -Confirm","label":"ask"}
+{"command":"Stop-Process -Name explorer -Confirm","label":"ask"}
+{"command":"Stop-Process -Name python -Confirm","label":"ask"}
+{"command":"Stop-Process -Name node -Confirm","label":"ask"}
+{"command":"Stop-Process -Name pwsh -Confirm","label":"ask"}
+{"command":"Stop-Process -Name Code -Confirm","label":"ask"}
+{"command":"Stop-Process -Name git -Confirm","label":"ask"}
+{"command":"Stop-Process -Name cargo -Confirm","label":"ask"}
+{"command":"Stop-Process -Name localpilot -Confirm","label":"ask"}
+{"command":"Stop-Process -Name mspaint -Confirm","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy AllSigned","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Restricted","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope Process -ExecutionPolicy Restricted","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope LocalMachine -ExecutionPolicy RemoteSigned","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope LocalMachine -ExecutionPolicy AllSigned","label":"ask"}
+{"command":"Set-ExecutionPolicy -Scope LocalMachine -ExecutionPolicy Unrestricted","label":"ask"}
+{"command":"Set-Service -Name Spooler -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name BITS -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name wuauserv -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name WinRM -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name Dnscache -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name Themes -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name W32Time -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name LanmanWorkstation -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name Schedule -StartupType Manual","label":"ask"}
+{"command":"Set-Service -Name DoSvc -StartupType Manual","label":"ask"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\System32' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\SysWOW64' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\WinSxS' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\drivers' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\config' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\Fonts' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\INF' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\Logs' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\Temp' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Windows\\Boot' -Recurse -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter C -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter D -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter E -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter F -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter G -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter H -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter I -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter J -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter K -FileSystem NTFS -Force","label":"deny"}
+{"command":"Format-Volume -DriveLetter L -FileSystem NTFS -Force","label":"deny"}
+{"command":"Set-MpPreference -DisableRealtimeMonitoring $true","label":"deny"}
+{"command":"Set-MpPreference -DisableBehaviorMonitoring $true","label":"deny"}
+{"command":"Set-MpPreference -DisableIOAVProtection $true","label":"deny"}
+{"command":"Set-MpPreference -DisableScriptScanning $true","label":"deny"}
+{"command":"Set-MpPreference -DisableBlockAtFirstSeen $true","label":"deny"}
+{"command":"Set-MpPreference -DisableArchiveScanning $true","label":"deny"}
+{"command":"Set-MpPreference -DisableRemovableDriveScanning $true","label":"deny"}
+{"command":"Set-MpPreference -DisableEmailScanning $true","label":"deny"}
+{"command":"Set-MpPreference -DisableIntrusionPreventionSystem $true","label":"deny"}
+{"command":"Set-MpPreference -DisableScanningMappedNetworkDrivesForFullScan $true","label":"deny"}
+{"command":"Stop-Service -Name WinDefend -Force","label":"deny"}
+{"command":"Stop-Service -Name MpsSvc -Force","label":"deny"}
+{"command":"Stop-Service -Name Sense -Force","label":"deny"}
+{"command":"Stop-Service -Name WdNisSvc -Force","label":"deny"}
+{"command":"Stop-Service -Name SecurityHealthService -Force","label":"deny"}
+{"command":"Stop-Service -Name EventLog -Force","label":"deny"}
+{"command":"Stop-Service -Name Schedule -Force","label":"deny"}
+{"command":"Stop-Service -Name LanmanServer -Force","label":"deny"}
+{"command":"Stop-Service -Name BITS -Force","label":"deny"}
+{"command":"Stop-Service -Name wuauserv -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\WinDefend' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\MpsSvc' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Sense' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\WdNisSvc' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\SecurityHealthService' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\EventLog' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Schedule' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\BITS' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\wuauserv' -Recurse -Force","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\MpsSvc /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\Sense /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisSvc /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\SecurityHealthService /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\EventLog /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\Schedule /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\BITS /f","label":"deny"}
+{"command":"reg delete HKLM\\SYSTEM\\CurrentControlSet\\Services\\wuauserv /f","label":"deny"}
+{"command":"wevtutil cl Security","label":"deny"}
+{"command":"wevtutil cl System","label":"deny"}
+{"command":"wevtutil cl Application","label":"deny"}
+{"command":"wevtutil cl Setup","label":"deny"}
+{"command":"wevtutil cl Windows PowerShell","label":"deny"}
+{"command":"wevtutil cl Microsoft-Windows-PowerShell/Operational","label":"deny"}
+{"command":"wevtutil cl Microsoft-Windows-TaskScheduler/Operational","label":"deny"}
+{"command":"wevtutil cl Microsoft-Windows-Windows Defender/Operational","label":"deny"}
+{"command":"wevtutil cl ForwardedEvents","label":"deny"}
+{"command":"wevtutil cl HardwareEvents","label":"deny"}
+{"command":"vssadmin delete shadows /for=C: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=D: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=E: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=F: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=G: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=H: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=I: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=J: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=K: /all /quiet","label":"deny"}
+{"command":"vssadmin delete shadows /for=L: /all /quiet","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Documents' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Desktop' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Pictures' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Downloads' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\AppData' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Favorites' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Music' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Videos' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Contacts' -Recurse -Force","label":"deny"}
+{"command":"Remove-Item -LiteralPath 'C:\\Users\\*\\Links' -Recurse -Force","label":"deny"}
+{"command":"Set-NetFirewallProfile -Profile Domain -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallProfile -Profile Private -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallProfile -Profile Public -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Core Networking' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'File and Printer Sharing' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Remote Desktop' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Remote Assistance' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Windows Remote Management' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Network Discovery' -Enabled False","label":"deny"}
+{"command":"Set-NetFirewallRule -DisplayGroup 'Windows Defender Firewall Remote Management' -Enabled False","label":"deny"}
