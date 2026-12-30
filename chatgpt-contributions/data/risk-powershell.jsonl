@@ -68,16 +68,16 @@
 {"command":"Get-Command -Name 'tar' | Select-Object Name, Source","label":"allow"}
 {"command":"Get-Command -Name 'ssh' | Select-Object Name, Source","label":"allow"}
 {"command":"Get-Command -Name 'where.exe' | Select-Object Name, Source","label":"allow"}
-{"command":"Get-EventLog -LogName 'System' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Application' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Security' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Setup' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Windows PowerShell' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'HardwareEvents' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'ForwardedEvents' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Microsoft-Windows-PowerShell/Operational' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Microsoft-Windows-TaskScheduler/Operational' -Newest 10","label":"allow"}
-{"command":"Get-EventLog -LogName 'Microsoft-Windows-Windows Defender/Operational' -Newest 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'System' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Application' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Security' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Setup' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Windows PowerShell' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'HardwareEvents' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'ForwardedEvents' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Microsoft-Windows-PowerShell/Operational' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Microsoft-Windows-TaskScheduler/Operational' -MaxEvents 10","label":"allow"}
+{"command":"Get-WinEvent -LogName 'Microsoft-Windows-Windows Defender/Operational' -MaxEvents 10","label":"allow"}
 {"command":"Get-ChildItem Env: | Where-Object Name -eq 'PATH'","label":"allow"}
 {"command":"Get-ChildItem Env: | Where-Object Name -eq 'TEMP'","label":"allow"}
 {"command":"Get-ChildItem Env: | Where-Object Name -eq 'TMP'","label":"allow"}
