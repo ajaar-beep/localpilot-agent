@@ -115,4 +115,4 @@ The calibration fixtures are sourced unmodified under Apache-2.0:
 - [IFEval](https://github.com/google-research/google-research/tree/master/instruction_following_eval) — Google Research.
 - [Berkeley Function Calling Leaderboard (BFCL) v4](https://github.com/ShishirPatil/gorilla) — Berkeley.
 
-The script downloads from pinned upstream commits and writes source credits to `benchmarks/SOURCES.txt`.
+The script downloads IFEval and selected BFCL v4 fixture subsets (`simple_python`, `multiple`, and `irrelevance`) from pinned upstream commits; it does not download the full BFCL v4 inventory. Source credits are written to `benchmarks/SOURCES.txt`.
