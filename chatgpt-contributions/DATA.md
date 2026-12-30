@@ -4,7 +4,7 @@
 
 The five JSONL files in `data/` are **synthetic starter examples**, generated for TASK-006 by OpenAI GPT-6. No records were copied from public datasets, benchmark fixtures, user logs, or `benchmarks/`. Public datasets below are research candidates only; none was imported into these files.
 
-Each line is one UTF-8 JSON object. These files are not official benchmark results and are not ready-made production training sets.
+Each line is one UTF-8 JSON object. These files are not official benchmark results and are not ready-made production training sets. They do not replace real user data for testing.
 
 ## Files and schemas
 
@@ -36,7 +36,7 @@ The six tool names in `src/tools.rs` are:
 - `tools`: arguments use the current tool names and argument fields; no tool was executed.
 - `plans`: steps use current tool names; these are short planning examples, not executable plans with complete arguments or dependency metadata.
 
-A deterministic validation pass checked JSON parsing, exact row counts, unique JSONL records, label balance, tool names, tool argument field types, allowed `enable_tools` groups, and plan step tool names. **PowerShell commands were not executed or runtime-parsed.** No human label review or model training was performed.
+The examples cover Windows and Linux coding/PC tasks; the PowerShell risk file is Windows-only. A deterministic validation pass checked JSON parsing, exact row counts, unique JSONL records, label balance, tool names, tool argument field types, allowed `enable_tools` groups, and plan step tool names. **PowerShell commands were not executed or runtime-parsed.** No human label review or model training was performed.
 
 The examples are template-derived. Do not randomly split individual rows: that would leak near-duplicate patterns across train and test. Split by whole template/command families, then add independently authored and human-reviewed cases. Labels are provisional and must be reviewed before any permission or execution decision is delegated to a model. Never execute the `deny` examples.
 
