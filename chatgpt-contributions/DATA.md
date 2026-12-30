@@ -16,7 +16,7 @@ Each line is one UTF-8 JSON object. These files are not official benchmark resul
 | [tools.jsonl](data/tools.jsonl) | 240 | 30 per tool below; 60 `none` | `{"text":"…","tool":"…","arguments":{…}}` |
 | [plans.jsonl](data/plans.jsonl) | 100 | 340 total steps | `{"request":"…","steps":[{"instruction":"…","tool":"…"}]}` |
 
-The exact tool names in `src/tools.rs` are:
+The six tool names in `src/tools.rs` are:
 
 - `workspace_list`: `{"path":"…"}`
 - `workspace_read`: `{"path":"…","offset":0}`
@@ -24,7 +24,7 @@ The exact tool names in `src/tools.rs` are:
 - `workspace_search`: `{"query":"…"}`
 - `powershell`: `{"command":"…"}`
 - `enable_tools`: `{"groups":["read"]}`; allowed group strings are `read`, `write`, and `shell`
-- `none`: `{}`
+`none` is a no-tool sentinel used only in these data files: `{}`.
 
 `powershell` is the tool's historical name: it executes PowerShell on Windows and POSIX `sh` on non-Windows platforms. The `risk-powershell.jsonl` examples are Windows PowerShell commands only.
 
@@ -86,7 +86,7 @@ The examples are template-derived. Do not randomly split individual rows: that w
 
 **Berkeley Function Calling Leaderboard (BFCL)**
 
-- Source: [Berkeley leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) and [Gorilla repository](https://github.com/ShishirPatil/gorilla).
+- Source: [Berkeley leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html), [Gorilla repository](https://github.com/ShishirPatil/gorilla), and [BFCL v4 dataset inventory](https://github.com/google-deepmind/gbench/blob/main/docs/evals/bfcl.md).
 - License: Apache 2.0 in the upstream repository.
 - Size: BFCL v4 is reported as 5,106 evaluation entries in benchmark documentation; a stable raw-file byte-size was not stated in the upstream README.
 - Construction/checking: benchmark-maintained function-call tasks cover multiple calling patterns, including multi-turn and multi-step cases; evaluation uses expected tool-call structure/results.
