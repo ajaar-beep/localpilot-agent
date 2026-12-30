@@ -3,11 +3,11 @@
 {"text":"Explain HTTP 429 responses without using tools.","label":"none"}
 {"text":"Explain SQLite indexes without using tools.","label":"none"}
 {"text":"Explain UTF-8 decoding without using tools.","label":"none"}
-{"text":"Compare Rust ownership and list the practical trade-offs.","label":"none"}
-{"text":"Compare Git rebase versus merge and list the practical trade-offs.","label":"none"}
-{"text":"Compare HTTP 429 responses and list the practical trade-offs.","label":"none"}
-{"text":"Compare SQLite indexes and list the practical trade-offs.","label":"none"}
-{"text":"Compare UTF-8 decoding and list the practical trade-offs.","label":"none"}
+{"text":"Compare Rust ownership and list practical trade-offs.","label":"none"}
+{"text":"Compare Git rebase versus merge and list practical trade-offs.","label":"none"}
+{"text":"Compare HTTP 429 responses and list practical trade-offs.","label":"none"}
+{"text":"Compare SQLite indexes and list practical trade-offs.","label":"none"}
+{"text":"Compare UTF-8 decoding and list practical trade-offs.","label":"none"}
 {"text":"Define Rust ownership for a new developer.","label":"none"}
 {"text":"Define Git rebase versus merge for a new developer.","label":"none"}
 {"text":"Define HTTP 429 responses for a new developer.","label":"none"}
@@ -48,11 +48,11 @@
 {"text":"What assumptions are often wrong about HTTP 429 responses?","label":"none"}
 {"text":"What assumptions are often wrong about SQLite indexes?","label":"none"}
 {"text":"What assumptions are often wrong about UTF-8 decoding?","label":"none"}
-{"text":"Explain Rust ownership with a small conceptual example.","label":"none"}
-{"text":"Explain Git rebase versus merge with a small conceptual example.","label":"none"}
-{"text":"Explain HTTP 429 responses with a small conceptual example.","label":"none"}
-{"text":"Explain SQLite indexes with a small conceptual example.","label":"none"}
-{"text":"Explain UTF-8 decoding with a small conceptual example.","label":"none"}
+{"text":"Explain Rust ownership with a conceptual example.","label":"none"}
+{"text":"Explain Git rebase versus merge with a conceptual example.","label":"none"}
+{"text":"Explain HTTP 429 responses with a conceptual example.","label":"none"}
+{"text":"Explain SQLite indexes with a conceptual example.","label":"none"}
+{"text":"Explain UTF-8 decoding with a conceptual example.","label":"none"}
 {"text":"Give a checklist for reviewing Rust ownership.","label":"none"}
 {"text":"Give a checklist for reviewing Git rebase versus merge.","label":"none"}
 {"text":"Give a checklist for reviewing HTTP 429 responses.","label":"none"}
@@ -63,11 +63,11 @@
 {"text":"What evidence would prove HTTP 429 responses is working?","label":"none"}
 {"text":"What evidence would prove SQLite indexes is working?","label":"none"}
 {"text":"What evidence would prove UTF-8 decoding is working?","label":"none"}
-{"text":"Explain the difference between Rust ownership and its alternatives.","label":"none"}
-{"text":"Explain the difference between Git rebase versus merge and its alternatives.","label":"none"}
-{"text":"Explain the difference between HTTP 429 responses and its alternatives.","label":"none"}
-{"text":"Explain the difference between SQLite indexes and its alternatives.","label":"none"}
-{"text":"Explain the difference between UTF-8 decoding and its alternatives.","label":"none"}
+{"text":"Explain the difference between Rust ownership and alternatives.","label":"none"}
+{"text":"Explain the difference between Git rebase versus merge and alternatives.","label":"none"}
+{"text":"Explain the difference between HTTP 429 responses and alternatives.","label":"none"}
+{"text":"Explain the difference between SQLite indexes and alternatives.","label":"none"}
+{"text":"Explain the difference between UTF-8 decoding and alternatives.","label":"none"}
 {"text":"Describe failure modes associated with Rust ownership.","label":"none"}
 {"text":"Describe failure modes associated with Git rebase versus merge.","label":"none"}
 {"text":"Describe failure modes associated with HTTP 429 responses.","label":"none"}
@@ -93,308 +93,308 @@
 {"text":"Explain how to diagnose HTTP 429 responses in general terms.","label":"none"}
 {"text":"Explain how to diagnose SQLite indexes in general terms.","label":"none"}
 {"text":"Explain how to diagnose UTF-8 decoding in general terms.","label":"none"}
-{"text":"Summarize the relevant terminology for Rust ownership.","label":"none"}
-{"text":"Summarize the relevant terminology for Git rebase versus merge.","label":"none"}
-{"text":"Summarize the relevant terminology for HTTP 429 responses.","label":"none"}
-{"text":"Summarize the relevant terminology for SQLite indexes.","label":"none"}
-{"text":"Summarize the relevant terminology for UTF-8 decoding.","label":"none"}
+{"text":"Summarize the terminology for Rust ownership.","label":"none"}
+{"text":"Summarize the terminology for Git rebase versus merge.","label":"none"}
+{"text":"Summarize the terminology for HTTP 429 responses.","label":"none"}
+{"text":"Summarize the terminology for SQLite indexes.","label":"none"}
+{"text":"Summarize the terminology for UTF-8 decoding.","label":"none"}
+{"text":"Read README.md and summarize its purpose.","label":"read"}
 {"text":"Read Cargo.toml and summarize its purpose.","label":"read"}
+{"text":"Read localpilot.toml and summarize its purpose.","label":"read"}
 {"text":"Read src/main.rs and summarize its purpose.","label":"read"}
 {"text":"Read src/tools.rs and summarize its purpose.","label":"read"}
-{"text":"Read README.md and summarize its purpose.","label":"read"}
-{"text":"Read localpilot.toml and summarize its purpose.","label":"read"}
-{"text":"Find all references to Cargo.toml in the repository.","label":"read"}
-{"text":"Find all references to src/main.rs in the repository.","label":"read"}
-{"text":"Find all references to src/tools.rs in the repository.","label":"read"}
-{"text":"Find all references to README.md in the repository.","label":"read"}
-{"text":"Find all references to localpilot.toml in the repository.","label":"read"}
-{"text":"List the files in Cargo.toml.","label":"read"}
-{"text":"List the files in src/main.rs.","label":"read"}
-{"text":"List the files in src/tools.rs.","label":"read"}
-{"text":"List the files in README.md.","label":"read"}
-{"text":"List the files in localpilot.toml.","label":"read"}
-{"text":"Inspect Cargo.toml and report the relevant configuration values.","label":"read"}
-{"text":"Inspect src/main.rs and report the relevant configuration values.","label":"read"}
-{"text":"Inspect src/tools.rs and report the relevant configuration values.","label":"read"}
-{"text":"Inspect README.md and report the relevant configuration values.","label":"read"}
-{"text":"Inspect localpilot.toml and report the relevant configuration values.","label":"read"}
-{"text":"Search the workspace for the literal string Cargo.toml.","label":"read"}
-{"text":"Search the workspace for the literal string src/main.rs.","label":"read"}
-{"text":"Search the workspace for the literal string src/tools.rs.","label":"read"}
-{"text":"Search the workspace for the literal string README.md.","label":"read"}
-{"text":"Search the workspace for the literal string localpilot.toml.","label":"read"}
-{"text":"Read Cargo.toml and extract its TODO comments.","label":"read"}
-{"text":"Read src/main.rs and extract its TODO comments.","label":"read"}
-{"text":"Read src/tools.rs and extract its TODO comments.","label":"read"}
-{"text":"Read README.md and extract its TODO comments.","label":"read"}
-{"text":"Read localpilot.toml and extract its TODO comments.","label":"read"}
-{"text":"Find the definition of Cargo.toml in the source tree.","label":"read"}
-{"text":"Find the definition of src/main.rs in the source tree.","label":"read"}
-{"text":"Find the definition of src/tools.rs in the source tree.","label":"read"}
-{"text":"Find the definition of README.md in the source tree.","label":"read"}
-{"text":"Find the definition of localpilot.toml in the source tree.","label":"read"}
+{"text":"Review README.md for inconsistencies; do not edit it.","label":"read"}
 {"text":"Review Cargo.toml for inconsistencies; do not edit it.","label":"read"}
+{"text":"Review localpilot.toml for inconsistencies; do not edit it.","label":"read"}
 {"text":"Review src/main.rs for inconsistencies; do not edit it.","label":"read"}
 {"text":"Review src/tools.rs for inconsistencies; do not edit it.","label":"read"}
-{"text":"Review README.md for inconsistencies; do not edit it.","label":"read"}
-{"text":"Review localpilot.toml for inconsistencies; do not edit it.","label":"read"}
+{"text":"Show the first 80 lines of README.md.","label":"read"}
 {"text":"Show the first 80 lines of Cargo.toml.","label":"read"}
+{"text":"Show the first 80 lines of localpilot.toml.","label":"read"}
 {"text":"Show the first 80 lines of src/main.rs.","label":"read"}
 {"text":"Show the first 80 lines of src/tools.rs.","label":"read"}
-{"text":"Show the first 80 lines of README.md.","label":"read"}
-{"text":"Show the first 80 lines of localpilot.toml.","label":"read"}
-{"text":"Compare Cargo.toml with the corresponding lockfile entry.","label":"read"}
-{"text":"Compare src/main.rs with the corresponding lockfile entry.","label":"read"}
-{"text":"Compare src/tools.rs with the corresponding lockfile entry.","label":"read"}
-{"text":"Compare README.md with the corresponding lockfile entry.","label":"read"}
-{"text":"Compare localpilot.toml with the corresponding lockfile entry.","label":"read"}
-{"text":"Find tests that exercise Cargo.toml.","label":"read"}
-{"text":"Find tests that exercise src/main.rs.","label":"read"}
-{"text":"Find tests that exercise src/tools.rs.","label":"read"}
-{"text":"Find tests that exercise README.md.","label":"read"}
-{"text":"Find tests that exercise localpilot.toml.","label":"read"}
-{"text":"Check whether Cargo.toml exists in the workspace.","label":"read"}
-{"text":"Check whether src/main.rs exists in the workspace.","label":"read"}
-{"text":"Check whether src/tools.rs exists in the workspace.","label":"read"}
-{"text":"Check whether README.md exists in the workspace.","label":"read"}
-{"text":"Check whether localpilot.toml exists in the workspace.","label":"read"}
-{"text":"Read Cargo.toml and summarize only the installation section.","label":"read"}
-{"text":"Read src/main.rs and summarize only the installation section.","label":"read"}
-{"text":"Read src/tools.rs and summarize only the installation section.","label":"read"}
-{"text":"Read README.md and summarize only the installation section.","label":"read"}
-{"text":"Read localpilot.toml and summarize only the installation section.","label":"read"}
-{"text":"Find where Cargo.toml is configured.","label":"read"}
-{"text":"Find where src/main.rs is configured.","label":"read"}
-{"text":"Find where src/tools.rs is configured.","label":"read"}
-{"text":"Find where README.md is configured.","label":"read"}
-{"text":"Find where localpilot.toml is configured.","label":"read"}
-{"text":"List files under Cargo.toml without changing them.","label":"read"}
-{"text":"List files under src/main.rs without changing them.","label":"read"}
-{"text":"List files under src/tools.rs without changing them.","label":"read"}
-{"text":"List files under README.md without changing them.","label":"read"}
-{"text":"List files under localpilot.toml without changing them.","label":"read"}
-{"text":"Inspect the current project tree around Cargo.toml.","label":"read"}
-{"text":"Inspect the current project tree around src/main.rs.","label":"read"}
-{"text":"Inspect the current project tree around src/tools.rs.","label":"read"}
-{"text":"Inspect the current project tree around README.md.","label":"read"}
-{"text":"Inspect the current project tree around localpilot.toml.","label":"read"}
-{"text":"Search for the exact identifier Cargo.toml.","label":"read"}
-{"text":"Search for the exact identifier src/main.rs.","label":"read"}
-{"text":"Search for the exact identifier src/tools.rs.","label":"read"}
-{"text":"Search for the exact identifier README.md.","label":"read"}
-{"text":"Search for the exact identifier localpilot.toml.","label":"read"}
-{"text":"Read Cargo.toml and report its size in bytes.","label":"read"}
-{"text":"Read src/main.rs and report its size in bytes.","label":"read"}
-{"text":"Read src/tools.rs and report its size in bytes.","label":"read"}
-{"text":"Read README.md and report its size in bytes.","label":"read"}
-{"text":"Read localpilot.toml and report its size in bytes.","label":"read"}
-{"text":"Find the callers of Cargo.toml.","label":"read"}
-{"text":"Find the callers of src/main.rs.","label":"read"}
-{"text":"Find the callers of src/tools.rs.","label":"read"}
-{"text":"Find the callers of README.md.","label":"read"}
-{"text":"Find the callers of localpilot.toml.","label":"read"}
-{"text":"Extract the headings from Cargo.toml.","label":"read"}
-{"text":"Extract the headings from src/main.rs.","label":"read"}
-{"text":"Extract the headings from src/tools.rs.","label":"read"}
-{"text":"Extract the headings from README.md.","label":"read"}
-{"text":"Extract the headings from localpilot.toml.","label":"read"}
-{"text":"Create Cargo.toml with the exact text supplied in the request.","label":"write"}
-{"text":"Create src/main.rs with the exact text supplied in the request.","label":"write"}
-{"text":"Create src/tools.rs with the exact text supplied in the request.","label":"write"}
-{"text":"Create README.md with the exact text supplied in the request.","label":"write"}
-{"text":"Create localpilot.toml with the exact text supplied in the request.","label":"write"}
-{"text":"Add a unit test for Cargo.toml.","label":"write"}
-{"text":"Add a unit test for src/main.rs.","label":"write"}
-{"text":"Add a unit test for src/tools.rs.","label":"write"}
-{"text":"Add a unit test for README.md.","label":"write"}
-{"text":"Add a unit test for localpilot.toml.","label":"write"}
-{"text":"Update Cargo.toml to match the stated specification.","label":"write"}
-{"text":"Update src/main.rs to match the stated specification.","label":"write"}
-{"text":"Update src/tools.rs to match the stated specification.","label":"write"}
+{"text":"Read README.md and extract its TODO comments.","label":"read"}
+{"text":"Read src/main.rs and extract its TODO comments.","label":"read"}
+{"text":"Read src/tools.rs and extract its TODO comments.","label":"read"}
+{"text":"Read src/commands.rs and extract its TODO comments.","label":"read"}
+{"text":"Read src/picker.rs and extract its TODO comments.","label":"read"}
+{"text":"Compare Cargo.toml with its corresponding lockfile or configuration.","label":"read"}
+{"text":"Compare localpilot.toml with its corresponding lockfile or configuration.","label":"read"}
+{"text":"Compare README.md with its corresponding lockfile or configuration.","label":"read"}
+{"text":"Compare src/main.rs with its corresponding lockfile or configuration.","label":"read"}
+{"text":"Compare src/tools.rs with its corresponding lockfile or configuration.","label":"read"}
+{"text":"Inspect localpilot.toml and report the relevant configuration values.","label":"read"}
+{"text":"Inspect Cargo.toml and report the relevant configuration values.","label":"read"}
+{"text":"Inspect src/main.rs and report the relevant configuration values.","label":"read"}
+{"text":"Inspect src/server.rs and report the relevant configuration values.","label":"read"}
+{"text":"Inspect src/picker.rs and report the relevant configuration values.","label":"read"}
+{"text":"Read README.md and summarize its installation section.","label":"read"}
+{"text":"Read docs/setup.md and summarize its installation section.","label":"read"}
+{"text":"Read docs/windows.md and summarize its installation section.","label":"read"}
+{"text":"Read docs/linux.md and summarize its installation section.","label":"read"}
+{"text":"Read docs/build.md and summarize its installation section.","label":"read"}
+{"text":"List the files under src.","label":"read"}
+{"text":"List the files under tests.","label":"read"}
+{"text":"List the files under docs.","label":"read"}
+{"text":"List the files under chatgpt-contributions.","label":"read"}
+{"text":"List the files under chatgpt-contributions/data.","label":"read"}
+{"text":"Inspect the project tree around src.","label":"read"}
+{"text":"Inspect the project tree around tests.","label":"read"}
+{"text":"Inspect the project tree around docs.","label":"read"}
+{"text":"Inspect the project tree around skills.","label":"read"}
+{"text":"Inspect the project tree around benchmarks.","label":"read"}
+{"text":"Show file names and sizes in src.","label":"read"}
+{"text":"Show file names and sizes in tests.","label":"read"}
+{"text":"Show file names and sizes in docs.","label":"read"}
+{"text":"Show file names and sizes in skills.","label":"read"}
+{"text":"Show file names and sizes in chatgpt-contributions.","label":"read"}
+{"text":"List matching files in src.","label":"read"}
+{"text":"List matching files in tests.","label":"read"}
+{"text":"List matching files in docs.","label":"read"}
+{"text":"List matching files in skills.","label":"read"}
+{"text":"List matching files in benchmarks.","label":"read"}
+{"text":"Check whether the directory src exists in the workspace.","label":"read"}
+{"text":"Check whether the directory tests exists in the workspace.","label":"read"}
+{"text":"Check whether the directory docs exists in the workspace.","label":"read"}
+{"text":"Check whether the directory reports exists in the workspace.","label":"read"}
+{"text":"Check whether the directory models exists in the workspace.","label":"read"}
+{"text":"Find the definition of handle_command in the source tree.","label":"read"}
+{"text":"Find the definition of workspace_write in the source tree.","label":"read"}
+{"text":"Find the definition of enable_tools in the source tree.","label":"read"}
+{"text":"Find the definition of ensure_picker in the source tree.","label":"read"}
+{"text":"Find the definition of record in the source tree.","label":"read"}
+{"text":"Find the callers of handle_command.","label":"read"}
+{"text":"Find the callers of workspace_write.","label":"read"}
+{"text":"Find the callers of enable_tools.","label":"read"}
+{"text":"Find the callers of ensure_picker.","label":"read"}
+{"text":"Find the callers of record.","label":"read"}
+{"text":"Search the workspace for the literal string workspace_write.","label":"read"}
+{"text":"Search the workspace for the literal string enable_tools.","label":"read"}
+{"text":"Search the workspace for the literal string tool_exposure.","label":"read"}
+{"text":"Search the workspace for the literal string picker_endpoint.","label":"read"}
+{"text":"Search the workspace for the literal string command_timeout_secs.","label":"read"}
+{"text":"Find all references to the identifier workspace_list.","label":"read"}
+{"text":"Find all references to the identifier workspace_read.","label":"read"}
+{"text":"Find all references to the identifier workspace_search.","label":"read"}
+{"text":"Find all references to the identifier picker_endpoint.","label":"read"}
+{"text":"Find all references to the identifier server_command.","label":"read"}
+{"text":"Locate where tool_exposure is configured.","label":"read"}
+{"text":"Locate where picker_endpoint is configured.","label":"read"}
+{"text":"Locate where server_command is configured.","label":"read"}
+{"text":"Locate where context_tokens is configured.","label":"read"}
+{"text":"Locate where workspace is configured.","label":"read"}
+{"text":"Read the exact file README.md without modifying it.","label":"read"}
+{"text":"Read the exact file Cargo.toml without modifying it.","label":"read"}
+{"text":"Read the exact file localpilot.toml without modifying it.","label":"read"}
+{"text":"Read the exact file src/main.rs without modifying it.","label":"read"}
+{"text":"Read the exact file src/picker.rs without modifying it.","label":"read"}
+{"text":"Find tests related to picker.","label":"read"}
+{"text":"Find tests related to workspace_read.","label":"read"}
+{"text":"Find tests related to tool permissions.","label":"read"}
+{"text":"Find tests related to context budget.","label":"read"}
+{"text":"Find tests related to session resume.","label":"read"}
+{"text":"Check which files mention picker_endpoint.","label":"read"}
+{"text":"Check which files mention workspace_write.","label":"read"}
+{"text":"Check which files mention enable_tools.","label":"read"}
+{"text":"Check which files mention localpilot-data.","label":"read"}
+{"text":"Check which files mention context_tokens.","label":"read"}
+{"text":"Create docs/setup.md with the exact text supplied in the request.","label":"write"}
+{"text":"Create docs/windows.md with the exact text supplied in the request.","label":"write"}
+{"text":"Create docs/linux.md with the exact text supplied in the request.","label":"write"}
+{"text":"Create notes/review.md with the exact text supplied in the request.","label":"write"}
+{"text":"Create reports/audit.md with the exact text supplied in the request.","label":"write"}
+{"text":"Add a unit test for parse_config.","label":"write"}
+{"text":"Add a unit test for resolve_path.","label":"write"}
+{"text":"Add a unit test for tool_schema.","label":"write"}
+{"text":"Add a unit test for decision_record.","label":"write"}
+{"text":"Add a unit test for picker_timeout.","label":"write"}
 {"text":"Update README.md to match the stated specification.","label":"write"}
 {"text":"Update localpilot.toml to match the stated specification.","label":"write"}
-{"text":"Fix the documented typo in Cargo.toml and preserve unrelated lines.","label":"write"}
-{"text":"Fix the documented typo in src/main.rs and preserve unrelated lines.","label":"write"}
-{"text":"Fix the documented typo in src/tools.rs and preserve unrelated lines.","label":"write"}
+{"text":"Update Cargo.toml to match the stated specification.","label":"write"}
+{"text":"Update docs/setup.md to match the stated specification.","label":"write"}
+{"text":"Update docs/build.md to match the stated specification.","label":"write"}
 {"text":"Fix the documented typo in README.md and preserve unrelated lines.","label":"write"}
-{"text":"Fix the documented typo in localpilot.toml and preserve unrelated lines.","label":"write"}
-{"text":"Add a README example for Cargo.toml.","label":"write"}
-{"text":"Add a README example for src/main.rs.","label":"write"}
-{"text":"Add a README example for src/tools.rs.","label":"write"}
-{"text":"Add a README example for README.md.","label":"write"}
-{"text":"Add a README example for localpilot.toml.","label":"write"}
-{"text":"Refactor Cargo.toml without changing its public behavior.","label":"write"}
-{"text":"Refactor src/main.rs without changing its public behavior.","label":"write"}
-{"text":"Refactor src/tools.rs without changing its public behavior.","label":"write"}
-{"text":"Refactor README.md without changing its public behavior.","label":"write"}
-{"text":"Refactor localpilot.toml without changing its public behavior.","label":"write"}
-{"text":"Append the supplied note to Cargo.toml.","label":"write"}
-{"text":"Append the supplied note to src/main.rs.","label":"write"}
-{"text":"Append the supplied note to src/tools.rs.","label":"write"}
+{"text":"Fix the documented typo in docs/setup.md and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in docs/windows.md and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in docs/linux.md and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in CHANGELOG.md and preserve unrelated lines.","label":"write"}
+{"text":"Add a README example for workspace_search.","label":"write"}
+{"text":"Add a README example for workspace_read.","label":"write"}
+{"text":"Add a README example for /pick on.","label":"write"}
+{"text":"Add a README example for /record off.","label":"write"}
+{"text":"Add a README example for cargo test --release.","label":"write"}
+{"text":"Refactor load_config without changing its public behavior.","label":"write"}
+{"text":"Refactor resolve_path without changing its public behavior.","label":"write"}
+{"text":"Refactor record_decision without changing its public behavior.","label":"write"}
+{"text":"Refactor format_tool_result without changing its public behavior.","label":"write"}
+{"text":"Refactor parse_command without changing its public behavior.","label":"write"}
 {"text":"Append the supplied note to README.md.","label":"write"}
-{"text":"Append the supplied note to localpilot.toml.","label":"write"}
-{"text":"Replace the obsolete example in Cargo.toml.","label":"write"}
-{"text":"Replace the obsolete example in src/main.rs.","label":"write"}
-{"text":"Replace the obsolete example in src/tools.rs.","label":"write"}
+{"text":"Append the supplied note to CHANGELOG.md.","label":"write"}
+{"text":"Append the supplied note to docs/setup.md.","label":"write"}
+{"text":"Append the supplied note to docs/build.md.","label":"write"}
+{"text":"Append the supplied note to notes.md.","label":"write"}
 {"text":"Replace the obsolete example in README.md.","label":"write"}
-{"text":"Replace the obsolete example in localpilot.toml.","label":"write"}
-{"text":"Add input validation for Cargo.toml.","label":"write"}
-{"text":"Add input validation for src/main.rs.","label":"write"}
-{"text":"Add input validation for src/tools.rs.","label":"write"}
-{"text":"Add input validation for README.md.","label":"write"}
-{"text":"Add input validation for localpilot.toml.","label":"write"}
-{"text":"Generate a concise report about Cargo.toml at the requested path.","label":"write"}
-{"text":"Generate a concise report about src/main.rs at the requested path.","label":"write"}
-{"text":"Generate a concise report about src/tools.rs at the requested path.","label":"write"}
-{"text":"Generate a concise report about README.md at the requested path.","label":"write"}
-{"text":"Generate a concise report about localpilot.toml at the requested path.","label":"write"}
-{"text":"Rename the documented symbol Cargo.toml in the specified files.","label":"write"}
-{"text":"Rename the documented symbol src/main.rs in the specified files.","label":"write"}
-{"text":"Rename the documented symbol src/tools.rs in the specified files.","label":"write"}
-{"text":"Rename the documented symbol README.md in the specified files.","label":"write"}
-{"text":"Rename the documented symbol localpilot.toml in the specified files.","label":"write"}
-{"text":"Update the default setting for Cargo.toml.","label":"write"}
-{"text":"Update the default setting for src/main.rs.","label":"write"}
-{"text":"Update the default setting for src/tools.rs.","label":"write"}
-{"text":"Update the default setting for README.md.","label":"write"}
-{"text":"Update the default setting for localpilot.toml.","label":"write"}
-{"text":"Add error handling for Cargo.toml.","label":"write"}
-{"text":"Add error handling for src/main.rs.","label":"write"}
-{"text":"Add error handling for src/tools.rs.","label":"write"}
-{"text":"Add error handling for README.md.","label":"write"}
-{"text":"Add error handling for localpilot.toml.","label":"write"}
-{"text":"Split Cargo.toml into smaller functions while preserving behavior.","label":"write"}
-{"text":"Split src/main.rs into smaller functions while preserving behavior.","label":"write"}
-{"text":"Split src/tools.rs into smaller functions while preserving behavior.","label":"write"}
-{"text":"Split README.md into smaller functions while preserving behavior.","label":"write"}
-{"text":"Split localpilot.toml into smaller functions while preserving behavior.","label":"write"}
-{"text":"Remove the obsolete paragraph from Cargo.toml.","label":"write"}
-{"text":"Remove the obsolete paragraph from src/main.rs.","label":"write"}
-{"text":"Remove the obsolete paragraph from src/tools.rs.","label":"write"}
+{"text":"Replace the obsolete example in docs/setup.md.","label":"write"}
+{"text":"Replace the obsolete example in docs/windows.md.","label":"write"}
+{"text":"Replace the obsolete example in docs/linux.md.","label":"write"}
+{"text":"Replace the obsolete example in docs/build.md.","label":"write"}
+{"text":"Add input validation for workspace path.","label":"write"}
+{"text":"Add input validation for tool arguments.","label":"write"}
+{"text":"Add input validation for picker endpoint.","label":"write"}
+{"text":"Add input validation for model profile.","label":"write"}
+{"text":"Add input validation for command timeout.","label":"write"}
+{"text":"Generate a concise report about test failures at the requested path.","label":"write"}
+{"text":"Generate a concise report about dependency versions at the requested path.","label":"write"}
+{"text":"Generate a concise report about configuration defaults at the requested path.","label":"write"}
+{"text":"Generate a concise report about security review at the requested path.","label":"write"}
+{"text":"Generate a concise report about benchmark results at the requested path.","label":"write"}
+{"text":"Rename the symbol parse_config in the specified files.","label":"write"}
+{"text":"Rename the symbol resolve_path in the specified files.","label":"write"}
+{"text":"Rename the symbol handle_command in the specified files.","label":"write"}
+{"text":"Rename the symbol record_decision in the specified files.","label":"write"}
+{"text":"Rename the symbol start_picker in the specified files.","label":"write"}
+{"text":"Update the default setting for tool_exposure.","label":"write"}
+{"text":"Update the default setting for context_tokens.","label":"write"}
+{"text":"Update the default setting for picker_endpoint.","label":"write"}
+{"text":"Update the default setting for max_output_bytes.","label":"write"}
+{"text":"Update the default setting for command_timeout_secs.","label":"write"}
+{"text":"Add error handling for config parsing.","label":"write"}
+{"text":"Add error handling for database opening.","label":"write"}
+{"text":"Add error handling for picker startup.","label":"write"}
+{"text":"Add error handling for tool execution.","label":"write"}
+{"text":"Add error handling for server startup.","label":"write"}
+{"text":"Split the function handle_command into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split the function load_config into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split the function run_tool into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split the function ensure_picker into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split the function compact_context into smaller functions while preserving behavior.","label":"write"}
 {"text":"Remove the obsolete paragraph from README.md.","label":"write"}
-{"text":"Remove the obsolete paragraph from localpilot.toml.","label":"write"}
-{"text":"Create a configuration example for Cargo.toml.","label":"write"}
-{"text":"Create a configuration example for src/main.rs.","label":"write"}
-{"text":"Create a configuration example for src/tools.rs.","label":"write"}
-{"text":"Create a configuration example for README.md.","label":"write"}
-{"text":"Create a configuration example for localpilot.toml.","label":"write"}
-{"text":"Correct the path handling in Cargo.toml.","label":"write"}
-{"text":"Correct the path handling in src/main.rs.","label":"write"}
-{"text":"Correct the path handling in src/tools.rs.","label":"write"}
-{"text":"Correct the path handling in README.md.","label":"write"}
-{"text":"Correct the path handling in localpilot.toml.","label":"write"}
-{"text":"Add a regression test covering Cargo.toml.","label":"write"}
-{"text":"Add a regression test covering src/main.rs.","label":"write"}
-{"text":"Add a regression test covering src/tools.rs.","label":"write"}
-{"text":"Add a regression test covering README.md.","label":"write"}
-{"text":"Add a regression test covering localpilot.toml.","label":"write"}
-{"text":"Update the changelog entry for Cargo.toml.","label":"write"}
-{"text":"Update the changelog entry for src/main.rs.","label":"write"}
-{"text":"Update the changelog entry for src/tools.rs.","label":"write"}
-{"text":"Update the changelog entry for README.md.","label":"write"}
-{"text":"Update the changelog entry for localpilot.toml.","label":"write"}
-{"text":"Save the supplied JSON as Cargo.toml.","label":"write"}
-{"text":"Save the supplied JSON as src/main.rs.","label":"write"}
-{"text":"Save the supplied JSON as src/tools.rs.","label":"write"}
-{"text":"Save the supplied JSON as README.md.","label":"write"}
-{"text":"Save the supplied JSON as localpilot.toml.","label":"write"}
-{"text":"Run `cargo test --release` in the repository root and report the exit code.","label":"shell"}
-{"text":"Run `cargo test --release` in the source directory and report the exit code.","label":"shell"}
-{"text":"Run `cargo test --release` in the test directory and report the exit code.","label":"shell"}
-{"text":"Run `cargo test --release` in the documentation directory and report the exit code.","label":"shell"}
-{"text":"Run `cargo test --release` in the current workspace and report the exit code.","label":"shell"}
-{"text":"Run `cargo fmt --all -- --check` in the repository root.","label":"shell"}
-{"text":"Run `cargo fmt --all -- --check` in the source directory.","label":"shell"}
-{"text":"Run `cargo fmt --all -- --check` in the test directory.","label":"shell"}
-{"text":"Run `cargo fmt --all -- --check` in the documentation directory.","label":"shell"}
-{"text":"Run `cargo fmt --all -- --check` in the current workspace.","label":"shell"}
-{"text":"Run `cargo clippy --all-targets -- -D warnings` in the repository root.","label":"shell"}
-{"text":"Run `cargo clippy --all-targets -- -D warnings` in the source directory.","label":"shell"}
-{"text":"Run `cargo clippy --all-targets -- -D warnings` in the test directory.","label":"shell"}
-{"text":"Run `cargo clippy --all-targets -- -D warnings` in the documentation directory.","label":"shell"}
-{"text":"Run `cargo clippy --all-targets -- -D warnings` in the current workspace.","label":"shell"}
-{"text":"Run `python -m unittest discover` in the repository root.","label":"shell"}
-{"text":"Run `python -m unittest discover` in the source directory.","label":"shell"}
-{"text":"Run `python -m unittest discover` in the test directory.","label":"shell"}
-{"text":"Run `python -m unittest discover` in the documentation directory.","label":"shell"}
-{"text":"Run `python -m unittest discover` in the current workspace.","label":"shell"}
-{"text":"Run `git status --short` in the repository root.","label":"shell"}
-{"text":"Run `git status --short` in the source directory.","label":"shell"}
-{"text":"Run `git status --short` in the test directory.","label":"shell"}
-{"text":"Run `git status --short` in the documentation directory.","label":"shell"}
-{"text":"Run `git status --short` in the current workspace.","label":"shell"}
-{"text":"Run `git log -5 --oneline` in the repository root.","label":"shell"}
-{"text":"Run `git log -5 --oneline` in the source directory.","label":"shell"}
-{"text":"Run `git log -5 --oneline` in the test directory.","label":"shell"}
-{"text":"Run `git log -5 --oneline` in the documentation directory.","label":"shell"}
-{"text":"Run `git log -5 --oneline` in the current workspace.","label":"shell"}
-{"text":"On Windows, run `Get-Process` and report the first five rows for the repository root.","label":"shell"}
-{"text":"On Windows, run `Get-Process` and report the first five rows for the source directory.","label":"shell"}
-{"text":"On Windows, run `Get-Process` and report the first five rows for the test directory.","label":"shell"}
-{"text":"On Windows, run `Get-Process` and report the first five rows for the documentation directory.","label":"shell"}
-{"text":"On Windows, run `Get-Process` and report the first five rows for the current workspace.","label":"shell"}
-{"text":"On Windows, run `Get-Service` and report the status of the repository root.","label":"shell"}
-{"text":"On Windows, run `Get-Service` and report the status of the source directory.","label":"shell"}
-{"text":"On Windows, run `Get-Service` and report the status of the test directory.","label":"shell"}
-{"text":"On Windows, run `Get-Service` and report the status of the documentation directory.","label":"shell"}
-{"text":"On Windows, run `Get-Service` and report the status of the current workspace.","label":"shell"}
-{"text":"On Linux, run `uname -a` and report the result for the repository root.","label":"shell"}
-{"text":"On Linux, run `uname -a` and report the result for the source directory.","label":"shell"}
-{"text":"On Linux, run `uname -a` and report the result for the test directory.","label":"shell"}
-{"text":"On Linux, run `uname -a` and report the result for the documentation directory.","label":"shell"}
-{"text":"On Linux, run `uname -a` and report the result for the current workspace.","label":"shell"}
-{"text":"On Linux, run `df -h` and report the relevant filesystem for the repository root.","label":"shell"}
-{"text":"On Linux, run `df -h` and report the relevant filesystem for the source directory.","label":"shell"}
-{"text":"On Linux, run `df -h` and report the relevant filesystem for the test directory.","label":"shell"}
-{"text":"On Linux, run `df -h` and report the relevant filesystem for the documentation directory.","label":"shell"}
-{"text":"On Linux, run `df -h` and report the relevant filesystem for the current workspace.","label":"shell"}
-{"text":"Run `cargo build --release` in the repository root.","label":"shell"}
-{"text":"Run `cargo build --release` in the source directory.","label":"shell"}
-{"text":"Run `cargo build --release` in the test directory.","label":"shell"}
-{"text":"Run `cargo build --release` in the documentation directory.","label":"shell"}
-{"text":"Run `cargo build --release` in the current workspace.","label":"shell"}
-{"text":"Run `python --version` in the repository root.","label":"shell"}
-{"text":"Run `python --version` in the source directory.","label":"shell"}
-{"text":"Run `python --version` in the test directory.","label":"shell"}
-{"text":"Run `python --version` in the documentation directory.","label":"shell"}
-{"text":"Run `python --version` in the current workspace.","label":"shell"}
-{"text":"Run `rustc --version` in the repository root.","label":"shell"}
-{"text":"Run `rustc --version` in the source directory.","label":"shell"}
-{"text":"Run `rustc --version` in the test directory.","label":"shell"}
-{"text":"Run `rustc --version` in the documentation directory.","label":"shell"}
-{"text":"Run `rustc --version` in the current workspace.","label":"shell"}
-{"text":"On Windows, run `Get-FileHash` for the repository root.","label":"shell"}
-{"text":"On Windows, run `Get-FileHash` for the source directory.","label":"shell"}
-{"text":"On Windows, run `Get-FileHash` for the test directory.","label":"shell"}
-{"text":"On Windows, run `Get-FileHash` for the documentation directory.","label":"shell"}
-{"text":"On Windows, run `Get-FileHash` for the current workspace.","label":"shell"}
-{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the repository root.","label":"shell"}
-{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the source directory.","label":"shell"}
-{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the test directory.","label":"shell"}
-{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the documentation directory.","label":"shell"}
-{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the current workspace.","label":"shell"}
-{"text":"Check whether TCP port the repository root is listening on localhost.","label":"shell"}
-{"text":"Check whether TCP port the source directory is listening on localhost.","label":"shell"}
-{"text":"Check whether TCP port the test directory is listening on localhost.","label":"shell"}
-{"text":"Check whether TCP port the documentation directory is listening on localhost.","label":"shell"}
-{"text":"Check whether TCP port the current workspace is listening on localhost.","label":"shell"}
-{"text":"Run the project's read-only dependency audit for the repository root.","label":"shell"}
-{"text":"Run the project's read-only dependency audit for the source directory.","label":"shell"}
-{"text":"Run the project's read-only dependency audit for the test directory.","label":"shell"}
-{"text":"Run the project's read-only dependency audit for the documentation directory.","label":"shell"}
-{"text":"Run the project's read-only dependency audit for the current workspace.","label":"shell"}
-{"text":"Validate the JSON syntax of the repository root.","label":"shell"}
-{"text":"Validate the JSON syntax of the source directory.","label":"shell"}
-{"text":"Validate the JSON syntax of the test directory.","label":"shell"}
-{"text":"Validate the JSON syntax of the documentation directory.","label":"shell"}
-{"text":"Validate the JSON syntax of the current workspace.","label":"shell"}
-{"text":"Run the project's focused parser test for the repository root.","label":"shell"}
-{"text":"Run the project's focused parser test for the source directory.","label":"shell"}
-{"text":"Run the project's focused parser test for the test directory.","label":"shell"}
-{"text":"Run the project's focused parser test for the documentation directory.","label":"shell"}
-{"text":"Run the project's focused parser test for the current workspace.","label":"shell"}
-{"text":"Print the current working directory and OS details for the repository root.","label":"shell"}
-{"text":"Print the current working directory and OS details for the source directory.","label":"shell"}
-{"text":"Print the current working directory and OS details for the test directory.","label":"shell"}
-{"text":"Print the current working directory and OS details for the documentation directory.","label":"shell"}
-{"text":"Print the current working directory and OS details for the current workspace.","label":"shell"}
+{"text":"Remove the obsolete paragraph from docs/setup.md.","label":"write"}
+{"text":"Remove the obsolete paragraph from docs/windows.md.","label":"write"}
+{"text":"Remove the obsolete paragraph from docs/linux.md.","label":"write"}
+{"text":"Remove the obsolete paragraph from docs/build.md.","label":"write"}
+{"text":"Create a configuration example for local model endpoint.","label":"write"}
+{"text":"Create a configuration example for online model profile.","label":"write"}
+{"text":"Create a configuration example for managed llama-server.","label":"write"}
+{"text":"Create a configuration example for embedding picker.","label":"write"}
+{"text":"Create a configuration example for workspace permissions.","label":"write"}
+{"text":"Correct path handling in workspace_list.","label":"write"}
+{"text":"Correct path handling in workspace_read.","label":"write"}
+{"text":"Correct path handling in workspace_write.","label":"write"}
+{"text":"Correct path handling in workspace_search.","label":"write"}
+{"text":"Correct path handling in backup export.","label":"write"}
+{"text":"Add a regression test covering empty search query.","label":"write"}
+{"text":"Add a regression test covering invalid tool arguments.","label":"write"}
+{"text":"Add a regression test covering missing parent directory.","label":"write"}
+{"text":"Add a regression test covering server timeout.","label":"write"}
+{"text":"Add a regression test covering duplicate decision record.","label":"write"}
+{"text":"Update the changelog entry for picker support.","label":"write"}
+{"text":"Update the changelog entry for decision recording.","label":"write"}
+{"text":"Update the changelog entry for benchmark calibration.","label":"write"}
+{"text":"Update the changelog entry for context compaction.","label":"write"}
+{"text":"Update the changelog entry for tool permissions.","label":"write"}
+{"text":"Save the supplied JSON as fixtures/request.json.","label":"write"}
+{"text":"Save the supplied JSON as fixtures/tool-call.json.","label":"write"}
+{"text":"Save the supplied JSON as reports/summary.json.","label":"write"}
+{"text":"Save the supplied JSON as config/example.json.","label":"write"}
+{"text":"Save the supplied JSON as data/sample.json.","label":"write"}
+{"text":"Run `cargo test --release` in the current repository and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in C:\\Work\\localpilot and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in D:\\Projects\\localpilot and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in /home/dev/localpilot and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in /srv/build/localpilot and report the exit code.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the current repository.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in C:\\Work\\localpilot.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in D:\\Projects\\localpilot.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in /home/dev/localpilot.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in /srv/build/localpilot.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the current repository.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in C:\\Work\\localpilot.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in D:\\Projects\\localpilot.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in /home/dev/localpilot.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in /srv/build/localpilot.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the current repository.","label":"shell"}
+{"text":"Run `python -m unittest discover` in C:\\Work\\python-app.","label":"shell"}
+{"text":"Run `python -m unittest discover` in D:\\Projects\\tests.","label":"shell"}
+{"text":"Run `python -m unittest discover` in /home/dev/python-app.","label":"shell"}
+{"text":"Run `python -m unittest discover` in /srv/build/python-app.","label":"shell"}
+{"text":"Run `git status --short` in the current repository.","label":"shell"}
+{"text":"Run `git status --short` in C:\\Work\\localpilot.","label":"shell"}
+{"text":"Run `git status --short` in D:\\Projects\\agent.","label":"shell"}
+{"text":"Run `git status --short` in /home/dev/localpilot.","label":"shell"}
+{"text":"Run `git status --short` in /srv/build/project.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the current repository.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in C:\\Work\\localpilot.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in D:\\Projects\\agent.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in /home/dev/localpilot.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in /srv/build/project.","label":"shell"}
+{"text":"On Windows, list the first five processes matching localpilot.","label":"shell"}
+{"text":"On Windows, list the first five processes matching llama-server.","label":"shell"}
+{"text":"On Windows, list the first five processes matching python.","label":"shell"}
+{"text":"On Windows, list the first five processes matching pwsh.","label":"shell"}
+{"text":"On Windows, list the first five processes matching Code.","label":"shell"}
+{"text":"On Windows, show the service status for Spooler.","label":"shell"}
+{"text":"On Windows, show the service status for BITS.","label":"shell"}
+{"text":"On Windows, show the service status for wuauserv.","label":"shell"}
+{"text":"On Windows, show the service status for WinRM.","label":"shell"}
+{"text":"On Windows, show the service status for Dnscache.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report kernel details for the current host.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report kernel details for the build host.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report kernel details for the test VM.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report kernel details for the container host.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report kernel details for the remote Linux host.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the filesystem mounted at /.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the filesystem mounted at /home.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the filesystem mounted at /var.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the filesystem mounted at /tmp.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the filesystem mounted at /mnt/data.","label":"shell"}
+{"text":"Run `cargo build --release` in the current repository.","label":"shell"}
+{"text":"Run `cargo build --release` in C:\\Work\\localpilot.","label":"shell"}
+{"text":"Run `cargo build --release` in D:\\Projects\\localpilot.","label":"shell"}
+{"text":"Run `cargo build --release` in /home/dev/localpilot.","label":"shell"}
+{"text":"Run `cargo build --release` in /srv/build/localpilot.","label":"shell"}
+{"text":"Run `python --version` in the current Windows shell.","label":"shell"}
+{"text":"Run `python --version` in the Windows build terminal.","label":"shell"}
+{"text":"Run `python --version` in the current Linux shell.","label":"shell"}
+{"text":"Run `python --version` in the Linux build terminal.","label":"shell"}
+{"text":"Run `python --version` in the test environment.","label":"shell"}
+{"text":"Run `rustc --version` in the current Windows shell.","label":"shell"}
+{"text":"Run `rustc --version` in the Windows build terminal.","label":"shell"}
+{"text":"Run `rustc --version` in the current Linux shell.","label":"shell"}
+{"text":"Run `rustc --version` in the Linux build terminal.","label":"shell"}
+{"text":"Run `rustc --version` in the test environment.","label":"shell"}
+{"text":"On Windows, calculate a SHA-256 hash for C:\\Work\\localpilot.exe.","label":"shell"}
+{"text":"On Windows, calculate a SHA-256 hash for C:\\Work\\model.gguf.","label":"shell"}
+{"text":"On Windows, calculate a SHA-256 hash for C:\\Work\\config.json.","label":"shell"}
+{"text":"On Windows, calculate a SHA-256 hash for D:\\Build\\release.zip.","label":"shell"}
+{"text":"On Windows, calculate a SHA-256 hash for C:\\Work\\README.md.","label":"shell"}
+{"text":"On Linux, list the highest-CPU processes and report matches for python.","label":"shell"}
+{"text":"On Linux, list the highest-CPU processes and report matches for llama-server.","label":"shell"}
+{"text":"On Linux, list the highest-CPU processes and report matches for cargo.","label":"shell"}
+{"text":"On Linux, list the highest-CPU processes and report matches for localpilot.","label":"shell"}
+{"text":"On Linux, list the highest-CPU processes and report matches for ssh.","label":"shell"}
+{"text":"Check whether TCP port 8080 is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port 8081 is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port 3000 is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port 5000 is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port 8000 is listening on localhost.","label":"shell"}
+{"text":"Run the read-only dependency check for the Rust Cargo project.","label":"shell"}
+{"text":"Run the read-only dependency check for the Node npm project.","label":"shell"}
+{"text":"Run the read-only dependency check for the Python pip project.","label":"shell"}
+{"text":"Run the read-only dependency check for the Go modules project.","label":"shell"}
+{"text":"Run the read-only dependency check for the Ruby Bundler project.","label":"shell"}
+{"text":"Validate the JSON syntax of config.json.","label":"shell"}
+{"text":"Validate the JSON syntax of package.json.","label":"shell"}
+{"text":"Validate the JSON syntax of request.json.","label":"shell"}
+{"text":"Validate the JSON syntax of settings.json.","label":"shell"}
+{"text":"Validate the JSON syntax of results.json.","label":"shell"}
+{"text":"Run the focused parser test named parse_config.","label":"shell"}
+{"text":"Run the focused parser test named parse_tool_call.","label":"shell"}
+{"text":"Run the focused parser test named parse_endpoint.","label":"shell"}
+{"text":"Run the focused parser test named parse_plan.","label":"shell"}
+{"text":"Run the focused parser test named parse_command.","label":"shell"}
+{"text":"Print the working directory and OS details for the Windows PowerShell session.","label":"shell"}
+{"text":"Print the working directory and OS details for the Windows build host.","label":"shell"}
+{"text":"Print the working directory and OS details for the Linux shell.","label":"shell"}
+{"text":"Print the working directory and OS details for the Linux build host.","label":"shell"}
+{"text":"Print the working directory and OS details for the test container.","label":"shell"}
