@@ -14,7 +14,7 @@ Each line is one UTF-8 JSON object. These files are not official benchmark resul
 | [ask.jsonl](data/ask.jsonl) | 300 | 150 `clear`, 150 `ask` | `{"text":"…","label":"clear"}` |
 | [risk-powershell.jsonl](data/risk-powershell.jsonl) | 300 | 100 each: `allow`, `ask`, `deny` | `{"command":"…","label":"allow"}` |
 | [tools.jsonl](data/tools.jsonl) | 240 | 30 per tool below; 60 `none` | `{"text":"…","tool":"…","arguments":{…}}` |
-| [plans.jsonl](data/plans.jsonl) | 100 | 340 total steps | `{"request":"…","steps":[{"instruction":"…","tool":"…"}]}` |
+| [plans.jsonl](data/plans.jsonl) | 100 | 405 total steps | `{"request":"…","steps":[{"instruction":"…","tool":"…"}]}` |
 
 The six tool names in `src/tools.rs` are:
 
