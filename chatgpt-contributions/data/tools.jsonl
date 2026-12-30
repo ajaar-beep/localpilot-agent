@@ -58,36 +58,36 @@
 {"text":"Read src/main.rs beginning at byte offset 640; preserve the exact source text (case 28).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
 {"text":"Read src/tools.rs beginning at byte offset 640; preserve the exact source text (case 29).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
 {"text":"Read localpilot.toml beginning at byte offset 640; preserve the exact source text (case 30).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
-{"text":"Create or replace notes/setup.md with this note (case 1).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 2).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
-{"text":"Create or replace notes/audit.md with this note (case 3).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
-{"text":"Create or replace notes/review.md with this note (case 4).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
-{"text":"Create or replace notes/summary.md with this note (case 5).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
-{"text":"Create or replace notes/setup.md with this note (case 6).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 7).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
-{"text":"Create or replace notes/audit.md with this note (case 8).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
-{"text":"Create or replace notes/review.md with this note (case 9).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
-{"text":"Create or replace notes/summary.md with this note (case 10).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
-{"text":"Create or replace notes/setup.md with this note (case 11).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 12).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
-{"text":"Create or replace notes/audit.md with this note (case 13).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
-{"text":"Create or replace notes/review.md with this note (case 14).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
-{"text":"Create or replace notes/summary.md with this note (case 15).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
-{"text":"Create or replace notes/setup.md with this note (case 16).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 17).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
-{"text":"Create or replace notes/audit.md with this note (case 18).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
-{"text":"Create or replace notes/review.md with this note (case 19).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
-{"text":"Create or replace notes/summary.md with this note (case 20).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
-{"text":"Create or replace notes/setup.md with this note (case 21).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the next action and its dependency. Fixture 21."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 22).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
-{"text":"Create or replace notes/audit.md with this note (case 23).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the next action and its dependency. Fixture 23."}}
-{"text":"Create or replace notes/review.md with this note (case 24).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the next action and its dependency. Fixture 24."}}
-{"text":"Create or replace notes/summary.md with this note (case 25).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the next action and its dependency. Fixture 25."}}
-{"text":"Create or replace notes/setup.md with this note (case 26).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"undefined Fixture 26."}}
-{"text":"Create or replace notes/test-plan.md with this note (case 27).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"undefined Fixture 27."}}
-{"text":"Create or replace notes/audit.md with this note (case 28).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"undefined Fixture 28."}}
-{"text":"Create or replace notes/review.md with this note (case 29).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"undefined Fixture 29."}}
-{"text":"Create or replace notes/summary.md with this note (case 30).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"undefined Fixture 30."}}
+{"text":"Create or replace setup.md with this note (case 1).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
+{"text":"Create or replace test-plan.md with this note (case 2).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
+{"text":"Create or replace audit.md with this note (case 3).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
+{"text":"Create or replace review.md with this note (case 4).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
+{"text":"Create or replace summary.md with this note (case 5).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
+{"text":"Create or replace setup.md with this note (case 6).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
+{"text":"Create or replace test-plan.md with this note (case 7).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
+{"text":"Create or replace audit.md with this note (case 8).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
+{"text":"Create or replace review.md with this note (case 9).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
+{"text":"Create or replace summary.md with this note (case 10).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
+{"text":"Create or replace setup.md with this note (case 11).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
+{"text":"Create or replace test-plan.md with this note (case 12).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
+{"text":"Create or replace audit.md with this note (case 13).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
+{"text":"Create or replace review.md with this note (case 14).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
+{"text":"Create or replace summary.md with this note (case 15).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
+{"text":"Create or replace setup.md with this note (case 16).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
+{"text":"Create or replace test-plan.md with this note (case 17).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
+{"text":"Create or replace audit.md with this note (case 18).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
+{"text":"Create or replace review.md with this note (case 19).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
+{"text":"Create or replace summary.md with this note (case 20).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
+{"text":"Create or replace setup.md with this note (case 21).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the next action and its dependency. Fixture 21."}}
+{"text":"Create or replace test-plan.md with this note (case 22).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
+{"text":"Create or replace audit.md with this note (case 23).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the next action and its dependency. Fixture 23."}}
+{"text":"Create or replace review.md with this note (case 24).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the next action and its dependency. Fixture 24."}}
+{"text":"Create or replace summary.md with this note (case 25).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the next action and its dependency. Fixture 25."}}
+{"text":"Create or replace setup.md with this note (case 26).","tool":"workspace_write","arguments":{"path":"setup.md","content":"undefined Fixture 26."}}
+{"text":"Create or replace test-plan.md with this note (case 27).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"undefined Fixture 27."}}
+{"text":"Create or replace audit.md with this note (case 28).","tool":"workspace_write","arguments":{"path":"audit.md","content":"undefined Fixture 28."}}
+{"text":"Create or replace review.md with this note (case 29).","tool":"workspace_write","arguments":{"path":"review.md","content":"undefined Fixture 29."}}
+{"text":"Create or replace summary.md with this note (case 30).","tool":"workspace_write","arguments":{"path":"summary.md","content":"undefined Fixture 30."}}
 {"text":"Search the workspace for the literal text \"workspace_write\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
 {"text":"Search the workspace for the literal text \"enable_tools\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
 {"text":"Search the workspace for the literal text \"tool_exposure\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
