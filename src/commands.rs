@@ -22,6 +22,8 @@ const HELP: &[&str] = &[
     "  /calibrate [full|official] [redo]   benchmark the loaded model and set its limits",
     "  /calibrate <ifeval|rules|input|vars|bfcl|tools|rewrite|basic>   one part only",
     "  /split on|off         split a long list in your prompt to the calibrated task size",
+    "  /pick on|off|report   a small model suggests skills; watches tool choice",
+    "  /record on|off        keep your yes/no decisions in localpilot-data/decisions.jsonl (on)",
     "  /compact · /compact auto on|off   model-written summary replaces old context",
     "  /continue             resume an answer that stopped early · Tab completes commands",
     "  /skills [category]    categories, or the skills in one",
@@ -39,6 +41,16 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
     match cmd {
         "/help" => for l in HELP { app.log(*l); },
         "/exit" | "/quit" => app.quit = true,
+        "/record" => {
+            if !arg.is_empty() { app.store.set_setting("record", if arg == "off" { "off" } else { "on" })?; }
+            let now = app.store.setting("record").unwrap_or_else(|| "on".into()); app.log(format!("[recording decisions: {} — {}/{}]", now, DATA_DIR, DECISIONS));
+        }
+        "/pick" => match arg {
+            "report" => { let text = fs::read_to_string(Path::new(DATA_DIR).join(DECISIONS)).unwrap_or_default(); app.log(format!("[{}]", pick_report(&text))); }
+            "on" => { app.store.set_setting("pick", "on")?; app.log("[picker on: put all-MiniLM-L6-v2 (.gguf) in models/picker/, or run llama-server --embeddings on picker_endpoint]"); }
+            "off" => { app.store.set_setting("pick", "off")?; if let Some(mut p) = app.picker_server.take() { let _ = p.kill(); let _ = p.wait(); } app.log("[picker off]"); }
+            _ => app.log(format!("[picker: {} — /pick on|off|report]", app.store.setting("pick").unwrap_or_else(|| "off".into()))),
+        },
         "/stats" => { let s = &app.stats; let line = format!("[since launch: {} requests · {} tokens in · {} out · {:.0}s waiting and generating]", s.requests, s.prompt, s.output, s.seconds); app.log(line); }
         "/task" => {
             let key = format!("task.{}", app.store.session_id);

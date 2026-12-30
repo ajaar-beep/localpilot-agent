@@ -23,6 +23,11 @@ LocalPilot is an offline-first Rust TUI agent for local OpenAI-compatible model 
 
 `/calibrate` runs everything, `/calibrate bfcl full` one part. It shows a time estimate first and continues after Ctrl-C (`redo` asks again). Each score comes with its likely range, the report is added to `localpilot-data/`, and IFEval answers are saved so Google's scorer can check them. Scores are from samples under your settings, not leaderboard entries. The test data is in `benchmarks/` (in the download; from source run `sh scripts/get-benchmarks.sh`). `/calibrate basic` is the previous test.
 
+### Decisions and the picker
+LocalPilot keeps your yes/no answers (tool requests, split parts, skill suggestions) and each message with the tools it used in `localpilot-data/decisions.jsonl`, on your computer only; `/record off` stops it. They are the examples for training or judging small models.
+
+`/pick on` uses a small embedding model, [all-MiniLM-L6-v2](https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF) (25 MB `Q8_0.gguf`, Apache-2.0). Put the file in `models/picker/` and LocalPilot starts it with your llama-server on port 8081 (or run one yourself and set `picker_endpoint`). It suggests a skill, which you approve. For tools it only watches: `/pick report` compares its guesses with the keyword rules.
+
 ## What's new in 0.13.0
 - The instruction step of `/calibrate` now uses one writing request with several rules that code checks (kinds taken from IFEval), and names the rules that were broken. Results are usually lower than with 0.12.0; run `/calibrate full` again. It still only approximates real work.
 
