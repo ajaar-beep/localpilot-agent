@@ -23,7 +23,7 @@ The exact tool names in `src/tools.rs` are:
 - `workspace_write`: `{"path":"…","content":"…"}`
 - `workspace_search`: `{"query":"…"}`
 - `powershell`: `{"command":"…"}`
-- `enable_tools`: `{"groups":["read"|"write"|"shell"]}`
+- `enable_tools`: `{"groups":["read"]}`; allowed group strings are `read`, `write`, and `shell`
 - `none`: `{}`
 
 `powershell` is the tool's historical name: it executes PowerShell on Windows and POSIX `sh` on non-Windows platforms. The `risk-powershell.jsonl` examples are Windows PowerShell commands only.
@@ -74,7 +74,7 @@ The examples are template-derived. Do not randomly split individual rows: that w
 - License: Apache 2.0 in the repository metadata.
 - Size: 3,938 tool-use instances covering 400+ APIs; GitHub repository snapshot was about 3,756 KB, not a separately reported data-file size.
 - Construction/checking: multi-agent simulation generated tool-use examples with limited human intervention; the paper does not describe a full independent human adjudication pass for every record.
-- Fit: **moderate** for learning tool-call structure after conversion. Its API schemas do not match LocalPilot's seven exact tool names above.
+- Fit: **moderate** for learning tool-call structure after conversion. Its API schemas do not match LocalPilot's six exact tool names above.
 
 **ToolBench / ToolLLM**
 
