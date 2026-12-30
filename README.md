@@ -48,7 +48,7 @@ The picker uses an embedding model to suggest skills; it does not generate or ex
 2. Put the GGUF file in `models/picker/` under the LocalPilot folder.
 3. Run `/pick on`.
 
-The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers there, LocalPilot starts `llama-server` with `--embeddings`. It uses `server_command`, an executable in `engine/`, or `llama-server` on `PATH`. You can override the endpoint with `picker_endpoint` in `localpilot.toml`. Picker suggestions are advisory; you decide whether to load a skill.
+The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers there and a `.gguf` file is present, LocalPilot starts `llama-server` with `--embeddings`. It uses `server_command`, an executable in `engine/`, or `llama-server` on `PATH`. You can override the endpoint with `picker_endpoint` in `localpilot.toml`. Picker suggestions are advisory; you decide whether to load a skill.
 
 ## Commands
 
@@ -115,4 +115,4 @@ The calibration fixtures are sourced unmodified under Apache-2.0:
 - [IFEval](https://github.com/google-research/google-research/tree/master/instruction_following_eval) — Google Research.
 - [Berkeley Function Calling Leaderboard (BFCL) v4](https://github.com/ShishirPatil/gorilla) — Berkeley.
 
-The pinned source revisions and checksums are written to `benchmarks/SOURCES.txt` by `scripts/get-benchmarks.sh`.
+The script downloads from pinned upstream commits and writes source credits to `benchmarks/SOURCES.txt`.
