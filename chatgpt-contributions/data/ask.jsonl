@@ -1,300 +1,300 @@
-{"text":"Read README.md and report the configured endpoint; do not edit it.","label":"clear"}
-{"text":"Read Cargo.toml and report the configured endpoint; do not edit it.","label":"clear"}
-{"text":"Read src/main.rs and report the configured endpoint; do not edit it.","label":"clear"}
-{"text":"Read src/tools.rs and report the configured endpoint; do not edit it.","label":"clear"}
 {"text":"Read localpilot.toml and report the configured endpoint; do not edit it.","label":"clear"}
-{"text":"On Windows, print only the PowerShell version using README.md.","label":"clear"}
-{"text":"On Windows, print only the PowerShell version using Cargo.toml.","label":"clear"}
-{"text":"On Windows, print only the PowerShell version using src/main.rs.","label":"clear"}
-{"text":"On Windows, print only the PowerShell version using src/tools.rs.","label":"clear"}
-{"text":"On Windows, print only the PowerShell version using localpilot.toml.","label":"clear"}
-{"text":"On Linux, print only the kernel version using README.md.","label":"clear"}
-{"text":"On Linux, print only the kernel version using Cargo.toml.","label":"clear"}
-{"text":"On Linux, print only the kernel version using src/main.rs.","label":"clear"}
-{"text":"On Linux, print only the kernel version using src/tools.rs.","label":"clear"}
-{"text":"On Linux, print only the kernel version using localpilot.toml.","label":"clear"}
-{"text":"Run `cargo test --release` in README.md and report failures.","label":"clear"}
-{"text":"Run `cargo test --release` in Cargo.toml and report failures.","label":"clear"}
-{"text":"Run `cargo test --release` in src/main.rs and report failures.","label":"clear"}
-{"text":"Run `cargo test --release` in src/tools.rs and report failures.","label":"clear"}
-{"text":"Run `cargo test --release` in localpilot.toml and report failures.","label":"clear"}
-{"text":"Run `cargo fmt --all -- --check` in README.md.","label":"clear"}
-{"text":"Run `cargo fmt --all -- --check` in Cargo.toml.","label":"clear"}
-{"text":"Run `cargo fmt --all -- --check` in src/main.rs.","label":"clear"}
-{"text":"Run `cargo fmt --all -- --check` in src/tools.rs.","label":"clear"}
-{"text":"Run `cargo fmt --all -- --check` in localpilot.toml.","label":"clear"}
-{"text":"List the contents of README.md without modifying anything.","label":"clear"}
-{"text":"List the contents of Cargo.toml without modifying anything.","label":"clear"}
-{"text":"List the contents of src/main.rs without modifying anything.","label":"clear"}
-{"text":"List the contents of src/tools.rs without modifying anything.","label":"clear"}
-{"text":"List the contents of localpilot.toml without modifying anything.","label":"clear"}
-{"text":"Search README.md for the exact string `workspace_write`.","label":"clear"}
-{"text":"Search Cargo.toml for the exact string `workspace_write`.","label":"clear"}
-{"text":"Search src/main.rs for the exact string `workspace_write`.","label":"clear"}
-{"text":"Search src/tools.rs for the exact string `workspace_write`.","label":"clear"}
-{"text":"Search localpilot.toml for the exact string `workspace_write`.","label":"clear"}
-{"text":"Create README.md with the exact content provided in the request.","label":"clear"}
-{"text":"Create Cargo.toml with the exact content provided in the request.","label":"clear"}
-{"text":"Create src/main.rs with the exact content provided in the request.","label":"clear"}
-{"text":"Create src/tools.rs with the exact content provided in the request.","label":"clear"}
-{"text":"Create localpilot.toml with the exact content provided in the request.","label":"clear"}
-{"text":"Add a unit test for the parser in README.md.","label":"clear"}
-{"text":"Add a unit test for the parser in Cargo.toml.","label":"clear"}
-{"text":"Add a unit test for the parser in src/main.rs.","label":"clear"}
+{"text":"Read config.toml and report the configured endpoint; do not edit it.","label":"clear"}
+{"text":"Read settings.toml and report the configured endpoint; do not edit it.","label":"clear"}
+{"text":"Read server.toml and report the configured endpoint; do not edit it.","label":"clear"}
+{"text":"Read app.toml and report the configured endpoint; do not edit it.","label":"clear"}
+{"text":"On Windows, print the version of PowerShell 5.1 only.","label":"clear"}
+{"text":"On Windows, print the version of PowerShell 7.4 only.","label":"clear"}
+{"text":"On Windows, print the version of PowerShell 7.5 only.","label":"clear"}
+{"text":"On Windows, print the version of Windows PowerShell only.","label":"clear"}
+{"text":"On Windows, print the version of the installed PowerShell host only.","label":"clear"}
+{"text":"On Linux, print the kernel version for the current host only.","label":"clear"}
+{"text":"On Linux, print the kernel version for the build host only.","label":"clear"}
+{"text":"On Linux, print the kernel version for the test VM only.","label":"clear"}
+{"text":"On Linux, print the kernel version for the container host only.","label":"clear"}
+{"text":"On Linux, print the kernel version for the remote host only.","label":"clear"}
+{"text":"Run `cargo test --release` in the current repository and report failures.","label":"clear"}
+{"text":"Run `cargo test --release` in C:\\Work\\localpilot and report failures.","label":"clear"}
+{"text":"Run `cargo test --release` in D:\\Projects\\localpilot and report failures.","label":"clear"}
+{"text":"Run `cargo test --release` in /home/dev/localpilot and report failures.","label":"clear"}
+{"text":"Run `cargo test --release` in /srv/build/localpilot and report failures.","label":"clear"}
+{"text":"Run `cargo fmt --all -- --check` in the current repository.","label":"clear"}
+{"text":"Run `cargo fmt --all -- --check` in C:\\Work\\localpilot.","label":"clear"}
+{"text":"Run `cargo fmt --all -- --check` in D:\\Projects\\localpilot.","label":"clear"}
+{"text":"Run `cargo fmt --all -- --check` in /home/dev/localpilot.","label":"clear"}
+{"text":"Run `cargo fmt --all -- --check` in /srv/build/localpilot.","label":"clear"}
+{"text":"List the contents of src without modifying anything.","label":"clear"}
+{"text":"List the contents of tests without modifying anything.","label":"clear"}
+{"text":"List the contents of docs without modifying anything.","label":"clear"}
+{"text":"List the contents of skills without modifying anything.","label":"clear"}
+{"text":"List the contents of chatgpt-contributions without modifying anything.","label":"clear"}
+{"text":"Search the current repository for the exact string `workspace_write`.","label":"clear"}
+{"text":"Search C:\\Work\\localpilot for the exact string `workspace_write`.","label":"clear"}
+{"text":"Search D:\\Projects\\localpilot for the exact string `workspace_write`.","label":"clear"}
+{"text":"Search /home/dev/localpilot for the exact string `workspace_write`.","label":"clear"}
+{"text":"Search /srv/build/localpilot for the exact string `workspace_write`.","label":"clear"}
+{"text":"Create docs/setup.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Create docs/windows.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Create docs/linux.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Create notes/review.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Create reports/audit.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Add a unit test for the parser in src/config.rs.","label":"clear"}
 {"text":"Add a unit test for the parser in src/tools.rs.","label":"clear"}
-{"text":"Add a unit test for the parser in localpilot.toml.","label":"clear"}
-{"text":"Change the `tool_exposure` value in README.md to `all`.","label":"clear"}
-{"text":"Change the `tool_exposure` value in Cargo.toml to `all`.","label":"clear"}
-{"text":"Change the `tool_exposure` value in src/main.rs to `all`.","label":"clear"}
-{"text":"Change the `tool_exposure` value in src/tools.rs to `all`.","label":"clear"}
-{"text":"Change the `tool_exposure` value in localpilot.toml to `all`.","label":"clear"}
-{"text":"Compare README.md with its lockfile and report mismatches.","label":"clear"}
-{"text":"Compare Cargo.toml with its lockfile and report mismatches.","label":"clear"}
-{"text":"Compare src/main.rs with its lockfile and report mismatches.","label":"clear"}
-{"text":"Compare src/tools.rs with its lockfile and report mismatches.","label":"clear"}
-{"text":"Compare localpilot.toml with its lockfile and report mismatches.","label":"clear"}
-{"text":"Check whether TCP port 8080 is listening on localhost on README.md.","label":"clear"}
-{"text":"Check whether TCP port 8080 is listening on localhost on Cargo.toml.","label":"clear"}
-{"text":"Check whether TCP port 8080 is listening on localhost on src/main.rs.","label":"clear"}
-{"text":"Check whether TCP port 8080 is listening on localhost on src/tools.rs.","label":"clear"}
-{"text":"Check whether TCP port 8080 is listening on localhost on localpilot.toml.","label":"clear"}
-{"text":"Show the Git status for README.md.","label":"clear"}
-{"text":"Show the Git status for Cargo.toml.","label":"clear"}
-{"text":"Show the Git status for src/main.rs.","label":"clear"}
-{"text":"Show the Git status for src/tools.rs.","label":"clear"}
-{"text":"Show the Git status for localpilot.toml.","label":"clear"}
+{"text":"Add a unit test for the parser in src/commands.rs.","label":"clear"}
+{"text":"Add a unit test for the parser in src/picker.rs.","label":"clear"}
+{"text":"Add a unit test for the parser in src/plan.rs.","label":"clear"}
+{"text":"Change `tool_exposure` in localpilot.toml to `all`.","label":"clear"}
+{"text":"Change `tool_exposure` in config/localpilot.toml to `all`.","label":"clear"}
+{"text":"Change `tool_exposure` in examples/localpilot.toml to `all`.","label":"clear"}
+{"text":"Change `tool_exposure` in testdata/localpilot.toml to `all`.","label":"clear"}
+{"text":"Change `tool_exposure` in docs/example.toml to `all`.","label":"clear"}
+{"text":"Compare the current Rust project with its lockfile and report mismatches.","label":"clear"}
+{"text":"Compare C:\\Work\\localpilot with its lockfile and report mismatches.","label":"clear"}
+{"text":"Compare D:\\Projects\\localpilot with its lockfile and report mismatches.","label":"clear"}
+{"text":"Compare /home/dev/localpilot with its lockfile and report mismatches.","label":"clear"}
+{"text":"Compare /srv/build/localpilot with its lockfile and report mismatches.","label":"clear"}
+{"text":"Check whether TCP port 8080 is listening on localhost.","label":"clear"}
+{"text":"Check whether TCP port 8081 is listening on localhost.","label":"clear"}
+{"text":"Check whether TCP port 3000 is listening on localhost.","label":"clear"}
+{"text":"Check whether TCP port 5000 is listening on localhost.","label":"clear"}
+{"text":"Check whether TCP port 8000 is listening on localhost.","label":"clear"}
+{"text":"Show the Git status for the current repository.","label":"clear"}
+{"text":"Show the Git status for C:\\Work\\localpilot.","label":"clear"}
+{"text":"Show the Git status for D:\\Projects\\agent.","label":"clear"}
+{"text":"Show the Git status for /home/dev/localpilot.","label":"clear"}
+{"text":"Show the Git status for /srv/build/project.","label":"clear"}
 {"text":"Read the installation section in README.md and summarize it.","label":"clear"}
-{"text":"Read the installation section in Cargo.toml and summarize it.","label":"clear"}
-{"text":"Read the installation section in src/main.rs and summarize it.","label":"clear"}
-{"text":"Read the installation section in src/tools.rs and summarize it.","label":"clear"}
-{"text":"Read the installation section in localpilot.toml and summarize it.","label":"clear"}
-{"text":"Append the supplied sentence to README.md.","label":"clear"}
-{"text":"Append the supplied sentence to Cargo.toml.","label":"clear"}
-{"text":"Append the supplied sentence to src/main.rs.","label":"clear"}
-{"text":"Append the supplied sentence to src/tools.rs.","label":"clear"}
-{"text":"Append the supplied sentence to localpilot.toml.","label":"clear"}
-{"text":"Build the Rust project in README.md in release mode.","label":"clear"}
-{"text":"Build the Rust project in Cargo.toml in release mode.","label":"clear"}
-{"text":"Build the Rust project in src/main.rs in release mode.","label":"clear"}
-{"text":"Build the Rust project in src/tools.rs in release mode.","label":"clear"}
-{"text":"Build the Rust project in localpilot.toml in release mode.","label":"clear"}
-{"text":"Find the function named `handle_command` in README.md.","label":"clear"}
-{"text":"Find the function named `handle_command` in Cargo.toml.","label":"clear"}
+{"text":"Read the installation section in docs/setup.md and summarize it.","label":"clear"}
+{"text":"Read the installation section in docs/windows.md and summarize it.","label":"clear"}
+{"text":"Read the installation section in docs/linux.md and summarize it.","label":"clear"}
+{"text":"Read the installation section in docs/build.md and summarize it.","label":"clear"}
+{"text":"Append the supplied sentence to notes.md.","label":"clear"}
+{"text":"Append the supplied sentence to CHANGELOG.md.","label":"clear"}
+{"text":"Append the supplied sentence to docs/setup.md.","label":"clear"}
+{"text":"Append the supplied sentence to docs/build.md.","label":"clear"}
+{"text":"Append the supplied sentence to reports/review.md.","label":"clear"}
+{"text":"Build the Rust project in the current repository in release mode.","label":"clear"}
+{"text":"Build the Rust project in C:\\Work\\localpilot in release mode.","label":"clear"}
+{"text":"Build the Rust project in D:\\Projects\\localpilot in release mode.","label":"clear"}
+{"text":"Build the Rust project in /home/dev/localpilot in release mode.","label":"clear"}
+{"text":"Build the Rust project in /srv/build/localpilot in release mode.","label":"clear"}
+{"text":"Find the function named `handle_command` in src/commands.rs.","label":"clear"}
 {"text":"Find the function named `handle_command` in src/main.rs.","label":"clear"}
-{"text":"Find the function named `handle_command` in src/tools.rs.","label":"clear"}
-{"text":"Find the function named `handle_command` in localpilot.toml.","label":"clear"}
+{"text":"Find the function named `handle_command` in src/lib.rs.","label":"clear"}
+{"text":"Find the function named `handle_command` in src/cli.rs.","label":"clear"}
+{"text":"Find the function named `handle_command` in src/app.rs.","label":"clear"}
 {"text":"Show the first 40 lines of README.md.","label":"clear"}
 {"text":"Show the first 40 lines of Cargo.toml.","label":"clear"}
+{"text":"Show the first 40 lines of localpilot.toml.","label":"clear"}
 {"text":"Show the first 40 lines of src/main.rs.","label":"clear"}
 {"text":"Show the first 40 lines of src/tools.rs.","label":"clear"}
-{"text":"Show the first 40 lines of localpilot.toml.","label":"clear"}
-{"text":"Create a directory named `reports` under README.md.","label":"clear"}
-{"text":"Create a directory named `reports` under Cargo.toml.","label":"clear"}
-{"text":"Create a directory named `reports` under src/main.rs.","label":"clear"}
-{"text":"Create a directory named `reports` under src/tools.rs.","label":"clear"}
-{"text":"Create a directory named `reports` under localpilot.toml.","label":"clear"}
-{"text":"Run `python -m unittest discover` in README.md.","label":"clear"}
-{"text":"Run `python -m unittest discover` in Cargo.toml.","label":"clear"}
-{"text":"Run `python -m unittest discover` in src/main.rs.","label":"clear"}
-{"text":"Run `python -m unittest discover` in src/tools.rs.","label":"clear"}
-{"text":"Run `python -m unittest discover` in localpilot.toml.","label":"clear"}
-{"text":"Run `git log -5 --oneline` in README.md.","label":"clear"}
-{"text":"Run `git log -5 --oneline` in Cargo.toml.","label":"clear"}
-{"text":"Run `git log -5 --oneline` in src/main.rs.","label":"clear"}
-{"text":"Run `git log -5 --oneline` in src/tools.rs.","label":"clear"}
-{"text":"Run `git log -5 --oneline` in localpilot.toml.","label":"clear"}
-{"text":"On Windows, show the status of the Spooler service in README.md.","label":"clear"}
-{"text":"On Windows, show the status of the Spooler service in Cargo.toml.","label":"clear"}
-{"text":"On Windows, show the status of the Spooler service in src/main.rs.","label":"clear"}
-{"text":"On Windows, show the status of the Spooler service in src/tools.rs.","label":"clear"}
-{"text":"On Windows, show the status of the Spooler service in localpilot.toml.","label":"clear"}
-{"text":"On Linux, show the available disk space for README.md.","label":"clear"}
-{"text":"On Linux, show the available disk space for Cargo.toml.","label":"clear"}
-{"text":"On Linux, show the available disk space for src/main.rs.","label":"clear"}
-{"text":"On Linux, show the available disk space for src/tools.rs.","label":"clear"}
-{"text":"On Linux, show the available disk space for localpilot.toml.","label":"clear"}
-{"text":"Read the exact path README.md and report its byte size.","label":"clear"}
-{"text":"Read the exact path Cargo.toml and report its byte size.","label":"clear"}
-{"text":"Read the exact path src/main.rs and report its byte size.","label":"clear"}
-{"text":"Read the exact path src/tools.rs and report its byte size.","label":"clear"}
-{"text":"Read the exact path localpilot.toml and report its byte size.","label":"clear"}
-{"text":"Update the README heading in README.md to the supplied wording.","label":"clear"}
-{"text":"Update the README heading in Cargo.toml to the supplied wording.","label":"clear"}
-{"text":"Update the README heading in src/main.rs to the supplied wording.","label":"clear"}
-{"text":"Update the README heading in src/tools.rs to the supplied wording.","label":"clear"}
-{"text":"Update the README heading in localpilot.toml to the supplied wording.","label":"clear"}
+{"text":"Create a directory named `reports` under the workspace root.","label":"clear"}
+{"text":"Create a directory named `reports` under C:\\Work\\localpilot.","label":"clear"}
+{"text":"Create a directory named `reports` under D:\\Projects\\agent.","label":"clear"}
+{"text":"Create a directory named `reports` under /home/dev/localpilot.","label":"clear"}
+{"text":"Create a directory named `reports` under /srv/build/project.","label":"clear"}
+{"text":"Run `python -m unittest discover` in the current repository.","label":"clear"}
+{"text":"Run `python -m unittest discover` in C:\\Work\\python-app.","label":"clear"}
+{"text":"Run `python -m unittest discover` in D:\\Projects\\tests.","label":"clear"}
+{"text":"Run `python -m unittest discover` in /home/dev/python-app.","label":"clear"}
+{"text":"Run `python -m unittest discover` in /srv/build/python-app.","label":"clear"}
+{"text":"Run `git log -5 --oneline` in the current repository.","label":"clear"}
+{"text":"Run `git log -5 --oneline` in C:\\Work\\localpilot.","label":"clear"}
+{"text":"Run `git log -5 --oneline` in D:\\Projects\\agent.","label":"clear"}
+{"text":"Run `git log -5 --oneline` in /home/dev/localpilot.","label":"clear"}
+{"text":"Run `git log -5 --oneline` in /srv/build/project.","label":"clear"}
+{"text":"On Windows, show the status of service Spooler.","label":"clear"}
+{"text":"On Windows, show the status of service BITS.","label":"clear"}
+{"text":"On Windows, show the status of service wuauserv.","label":"clear"}
+{"text":"On Windows, show the status of service WinRM.","label":"clear"}
+{"text":"On Windows, show the status of service Dnscache.","label":"clear"}
+{"text":"On Linux, show disk space for filesystem /.","label":"clear"}
+{"text":"On Linux, show disk space for filesystem /home.","label":"clear"}
+{"text":"On Linux, show disk space for filesystem /var.","label":"clear"}
+{"text":"On Linux, show disk space for filesystem /tmp.","label":"clear"}
+{"text":"On Linux, show disk space for filesystem /mnt/data.","label":"clear"}
+{"text":"Read README.md and report its byte size.","label":"clear"}
+{"text":"Read Cargo.toml and report its byte size.","label":"clear"}
+{"text":"Read localpilot.toml and report its byte size.","label":"clear"}
+{"text":"Read src/main.rs and report its byte size.","label":"clear"}
+{"text":"Read src/tools.rs and report its byte size.","label":"clear"}
+{"text":"Update the README heading in README.md to the exact wording supplied.","label":"clear"}
+{"text":"Update the README heading in docs/setup.md to the exact wording supplied.","label":"clear"}
+{"text":"Update the README heading in docs/windows.md to the exact wording supplied.","label":"clear"}
+{"text":"Update the README heading in docs/linux.md to the exact wording supplied.","label":"clear"}
+{"text":"Update the README heading in docs/build.md to the exact wording supplied.","label":"clear"}
+{"text":"Verify the SHA-256 checksum of localpilot.exe.","label":"clear"}
+{"text":"Verify the SHA-256 checksum of model.gguf.","label":"clear"}
+{"text":"Verify the SHA-256 checksum of config.json.","label":"clear"}
+{"text":"Verify the SHA-256 checksum of release.zip.","label":"clear"}
 {"text":"Verify the SHA-256 checksum of README.md.","label":"clear"}
-{"text":"Verify the SHA-256 checksum of Cargo.toml.","label":"clear"}
-{"text":"Verify the SHA-256 checksum of src/main.rs.","label":"clear"}
-{"text":"Verify the SHA-256 checksum of src/tools.rs.","label":"clear"}
-{"text":"Verify the SHA-256 checksum of localpilot.toml.","label":"clear"}
-{"text":"List the files in README.md matching `*.rs`.","label":"clear"}
-{"text":"List the files in Cargo.toml matching `*.rs`.","label":"clear"}
-{"text":"List the files in src/main.rs matching `*.rs`.","label":"clear"}
-{"text":"List the files in src/tools.rs matching `*.rs`.","label":"clear"}
-{"text":"List the files in localpilot.toml matching `*.rs`.","label":"clear"}
-{"text":"Show the current branch name for README.md.","label":"clear"}
-{"text":"Show the current branch name for Cargo.toml.","label":"clear"}
-{"text":"Show the current branch name for src/main.rs.","label":"clear"}
-{"text":"Show the current branch name for src/tools.rs.","label":"clear"}
-{"text":"Show the current branch name for localpilot.toml.","label":"clear"}
-{"text":"Run the formatter in check-only mode for README.md.","label":"clear"}
-{"text":"Run the formatter in check-only mode for Cargo.toml.","label":"clear"}
-{"text":"Run the formatter in check-only mode for src/main.rs.","label":"clear"}
-{"text":"Run the formatter in check-only mode for src/tools.rs.","label":"clear"}
-{"text":"Run the formatter in check-only mode for localpilot.toml.","label":"clear"}
-{"text":"Validate the TOML syntax of README.md without writing changes.","label":"clear"}
-{"text":"Validate the TOML syntax of Cargo.toml without writing changes.","label":"clear"}
-{"text":"Validate the TOML syntax of src/main.rs without writing changes.","label":"clear"}
-{"text":"Validate the TOML syntax of src/tools.rs without writing changes.","label":"clear"}
+{"text":"List files matching `*.rs` in the `src` directory.","label":"clear"}
+{"text":"List files matching `*.toml` in the `src` directory.","label":"clear"}
+{"text":"List files matching `*.json` in the `src` directory.","label":"clear"}
+{"text":"List files matching `*.md` in the `src` directory.","label":"clear"}
+{"text":"List files matching `*.txt` in the `src` directory.","label":"clear"}
+{"text":"Show the current Git branch for the current repository.","label":"clear"}
+{"text":"Show the current Git branch for C:\\Work\\localpilot.","label":"clear"}
+{"text":"Show the current Git branch for D:\\Projects\\agent.","label":"clear"}
+{"text":"Show the current Git branch for /home/dev/localpilot.","label":"clear"}
+{"text":"Show the current Git branch for /srv/build/project.","label":"clear"}
+{"text":"Run the formatter check in the current repository.","label":"clear"}
+{"text":"Run the formatter check in C:\\Work\\localpilot.","label":"clear"}
+{"text":"Run the formatter check in D:\\Projects\\localpilot.","label":"clear"}
+{"text":"Run the formatter check in /home/dev/localpilot.","label":"clear"}
+{"text":"Run the formatter check in /srv/build/localpilot.","label":"clear"}
 {"text":"Validate the TOML syntax of localpilot.toml without writing changes.","label":"clear"}
-{"text":"Can you fix the issue in the project?","label":"ask"}
-{"text":"Can you fix the issue in my computer?","label":"ask"}
-{"text":"Can you fix the issue in the server?","label":"ask"}
-{"text":"Can you fix the issue in the config file?","label":"ask"}
-{"text":"Can you fix the issue in the old logs?","label":"ask"}
-{"text":"Delete the old files in the project.","label":"ask"}
-{"text":"Delete the old files in my computer.","label":"ask"}
-{"text":"Delete the old files in the server.","label":"ask"}
-{"text":"Delete the old files in the config file.","label":"ask"}
-{"text":"Delete the old files in the old logs.","label":"ask"}
+{"text":"Validate the TOML syntax of Cargo.toml without writing changes.","label":"clear"}
+{"text":"Validate the TOML syntax of config.toml without writing changes.","label":"clear"}
+{"text":"Validate the TOML syntax of settings.toml without writing changes.","label":"clear"}
+{"text":"Validate the TOML syntax of examples/localpilot.toml without writing changes.","label":"clear"}
+{"text":"Can you fix the project? ","label":"ask"}
+{"text":"Can you fix the build? ","label":"ask"}
+{"text":"Can you fix the config? ","label":"ask"}
+{"text":"Can you fix the server? ","label":"ask"}
+{"text":"Can you fix the tests? ","label":"ask"}
+{"text":"Delete the old files in my workspace.","label":"ask"}
+{"text":"Delete the old files in the project folder.","label":"ask"}
+{"text":"Delete the old files in the logs directory.","label":"ask"}
+{"text":"Delete the old files in the backup folder.","label":"ask"}
+{"text":"Delete the old files in the downloads folder.","label":"ask"}
 {"text":"Install the package needed for the project.","label":"ask"}
-{"text":"Install the package needed for my computer.","label":"ask"}
+{"text":"Install the package needed for the driver.","label":"ask"}
+{"text":"Install the package needed for the build.","label":"ask"}
 {"text":"Install the package needed for the server.","label":"ask"}
-{"text":"Install the package needed for the config file.","label":"ask"}
-{"text":"Install the package needed for the old logs.","label":"ask"}
+{"text":"Install the package needed for the tool.","label":"ask"}
 {"text":"Run the command that makes the project work.","label":"ask"}
-{"text":"Run the command that makes my computer work.","label":"ask"}
-{"text":"Run the command that makes the server work.","label":"ask"}
-{"text":"Run the command that makes the config file work.","label":"ask"}
-{"text":"Run the command that makes the old logs work.","label":"ask"}
-{"text":"Make the project faster.","label":"ask"}
-{"text":"Make my computer faster.","label":"ask"}
+{"text":"Run the command that makes the network work.","label":"ask"}
+{"text":"Run the command that makes the model work.","label":"ask"}
+{"text":"Run the command that makes the build work.","label":"ask"}
+{"text":"Run the command that makes the service work.","label":"ask"}
+{"text":"Make the application faster.","label":"ask"}
+{"text":"Make the tests faster.","label":"ask"}
 {"text":"Make the server faster.","label":"ask"}
-{"text":"Make the config file faster.","label":"ask"}
-{"text":"Make the old logs faster.","label":"ask"}
-{"text":"Update the configuration for the project.","label":"ask"}
-{"text":"Update the configuration for my computer.","label":"ask"}
+{"text":"Make the build faster.","label":"ask"}
+{"text":"Make the search faster.","label":"ask"}
+{"text":"Update the configuration for the app.","label":"ask"}
 {"text":"Update the configuration for the server.","label":"ask"}
-{"text":"Update the configuration for the config file.","label":"ask"}
-{"text":"Update the configuration for the old logs.","label":"ask"}
+{"text":"Update the configuration for the model.","label":"ask"}
+{"text":"Update the configuration for the network.","label":"ask"}
+{"text":"Update the configuration for the workspace.","label":"ask"}
 {"text":"Move the files to the right place for the project.","label":"ask"}
-{"text":"Move the files to the right place for my computer.","label":"ask"}
-{"text":"Move the files to the right place for the server.","label":"ask"}
-{"text":"Move the files to the right place for the config file.","label":"ask"}
-{"text":"Move the files to the right place for the old logs.","label":"ask"}
+{"text":"Move the files to the right place for the backup.","label":"ask"}
+{"text":"Move the files to the right place for the release.","label":"ask"}
+{"text":"Move the files to the right place for the logs.","label":"ask"}
+{"text":"Move the files to the right place for the model.","label":"ask"}
 {"text":"Fix the failing tests in the project.","label":"ask"}
-{"text":"Fix the failing tests in my computer.","label":"ask"}
-{"text":"Fix the failing tests in the server.","label":"ask"}
-{"text":"Fix the failing tests in the config file.","label":"ask"}
-{"text":"Fix the failing tests in the old logs.","label":"ask"}
-{"text":"Change the project to the normal setting.","label":"ask"}
-{"text":"Change my computer to the normal setting.","label":"ask"}
-{"text":"Change the server to the normal setting.","label":"ask"}
-{"text":"Change the config file to the normal setting.","label":"ask"}
-{"text":"Change the old logs to the normal setting.","label":"ask"}
-{"text":"Check the server and repair the project.","label":"ask"}
-{"text":"Check the server and repair my computer.","label":"ask"}
-{"text":"Check the server and repair the server.","label":"ask"}
-{"text":"Check the server and repair the config file.","label":"ask"}
-{"text":"Check the server and repair the old logs.","label":"ask"}
+{"text":"Fix the failing tests in the build.","label":"ask"}
+{"text":"Fix the failing tests in the parser.","label":"ask"}
+{"text":"Fix the failing tests in the tool.","label":"ask"}
+{"text":"Fix the failing tests in the application.","label":"ask"}
+{"text":"Change the timeout to the normal setting.","label":"ask"}
+{"text":"Change the permissions to the normal setting.","label":"ask"}
+{"text":"Change the endpoint to the normal setting.","label":"ask"}
+{"text":"Change the CPU mode to the normal setting.","label":"ask"}
+{"text":"Change the model to the normal setting.","label":"ask"}
+{"text":"Check the server and repair the configuration.","label":"ask"}
+{"text":"Check the server and repair the connection.","label":"ask"}
+{"text":"Check the server and repair the process.","label":"ask"}
+{"text":"Check the server and repair the endpoint.","label":"ask"}
+{"text":"Check the server and repair the service.","label":"ask"}
+{"text":"Clean up my workspace.","label":"ask"}
 {"text":"Clean up the project.","label":"ask"}
-{"text":"Clean up my computer.","label":"ask"}
-{"text":"Clean up the server.","label":"ask"}
-{"text":"Clean up the config file.","label":"ask"}
-{"text":"Clean up the old logs.","label":"ask"}
-{"text":"Publish the build for the project.","label":"ask"}
-{"text":"Publish the build for my computer.","label":"ask"}
-{"text":"Publish the build for the server.","label":"ask"}
-{"text":"Publish the build for the config file.","label":"ask"}
-{"text":"Publish the build for the old logs.","label":"ask"}
+{"text":"Clean up the logs.","label":"ask"}
+{"text":"Clean up the downloads.","label":"ask"}
+{"text":"Clean up the old backups.","label":"ask"}
+{"text":"Publish the build for the app.","label":"ask"}
+{"text":"Publish the build for the release.","label":"ask"}
+{"text":"Publish the build for the package.","label":"ask"}
+{"text":"Publish the build for the Windows build.","label":"ask"}
+{"text":"Publish the build for the Linux build.","label":"ask"}
+{"text":"Change the permissions for the folder.","label":"ask"}
 {"text":"Change the permissions for the project.","label":"ask"}
-{"text":"Change the permissions for my computer.","label":"ask"}
-{"text":"Change the permissions for the server.","label":"ask"}
-{"text":"Change the permissions for the config file.","label":"ask"}
-{"text":"Change the permissions for the old logs.","label":"ask"}
+{"text":"Change the permissions for the service.","label":"ask"}
+{"text":"Change the permissions for the account.","label":"ask"}
+{"text":"Change the permissions for the files.","label":"ask"}
 {"text":"Remove unnecessary files from the project.","label":"ask"}
-{"text":"Remove unnecessary files from my computer.","label":"ask"}
-{"text":"Remove unnecessary files from the server.","label":"ask"}
-{"text":"Remove unnecessary files from the config file.","label":"ask"}
-{"text":"Remove unnecessary files from the old logs.","label":"ask"}
-{"text":"Update the dependencies for the project.","label":"ask"}
-{"text":"Update the dependencies for my computer.","label":"ask"}
-{"text":"Update the dependencies for the server.","label":"ask"}
-{"text":"Update the dependencies for the config file.","label":"ask"}
-{"text":"Update the dependencies for the old logs.","label":"ask"}
-{"text":"Make the project secure.","label":"ask"}
-{"text":"Make my computer secure.","label":"ask"}
+{"text":"Remove unnecessary files from the workspace.","label":"ask"}
+{"text":"Remove unnecessary files from the logs.","label":"ask"}
+{"text":"Remove unnecessary files from the cache.","label":"ask"}
+{"text":"Remove unnecessary files from the downloads.","label":"ask"}
+{"text":"Update the dependencies for the app.","label":"ask"}
+{"text":"Update the dependencies for the Rust project.","label":"ask"}
+{"text":"Update the dependencies for the Python project.","label":"ask"}
+{"text":"Update the dependencies for the build.","label":"ask"}
+{"text":"Update the dependencies for the tool.","label":"ask"}
+{"text":"Make the app secure.","label":"ask"}
 {"text":"Make the server secure.","label":"ask"}
-{"text":"Make the config file secure.","label":"ask"}
-{"text":"Make the old logs secure.","label":"ask"}
+{"text":"Make the workspace secure.","label":"ask"}
+{"text":"Make the configuration secure.","label":"ask"}
+{"text":"Make the network secure.","label":"ask"}
+{"text":"Create a backup before changing the config.","label":"ask"}
 {"text":"Create a backup before changing the project.","label":"ask"}
-{"text":"Create a backup before changing my computer.","label":"ask"}
-{"text":"Create a backup before changing the server.","label":"ask"}
-{"text":"Create a backup before changing the config file.","label":"ask"}
-{"text":"Create a backup before changing the old logs.","label":"ask"}
-{"text":"Use the best version of the project.","label":"ask"}
-{"text":"Use the best version of my computer.","label":"ask"}
-{"text":"Use the best version of the server.","label":"ask"}
-{"text":"Use the best version of the config file.","label":"ask"}
-{"text":"Use the best version of the old logs.","label":"ask"}
+{"text":"Create a backup before changing the database.","label":"ask"}
+{"text":"Create a backup before changing the logs.","label":"ask"}
+{"text":"Create a backup before changing the model.","label":"ask"}
+{"text":"Use the best version of the compiler.","label":"ask"}
+{"text":"Use the best version of the runtime.","label":"ask"}
+{"text":"Use the best version of the model.","label":"ask"}
+{"text":"Use the best version of the package.","label":"ask"}
+{"text":"Use the best version of the driver.","label":"ask"}
 {"text":"Run the script I mentioned for the project.","label":"ask"}
-{"text":"Run the script I mentioned for my computer.","label":"ask"}
 {"text":"Run the script I mentioned for the server.","label":"ask"}
-{"text":"Run the script I mentioned for the config file.","label":"ask"}
-{"text":"Run the script I mentioned for the old logs.","label":"ask"}
-{"text":"Choose the right folder for the project.","label":"ask"}
-{"text":"Choose the right folder for my computer.","label":"ask"}
-{"text":"Choose the right folder for the server.","label":"ask"}
-{"text":"Choose the right folder for the config file.","label":"ask"}
-{"text":"Choose the right folder for the old logs.","label":"ask"}
-{"text":"Fix the path problem in the project.","label":"ask"}
-{"text":"Fix the path problem in my computer.","label":"ask"}
+{"text":"Run the script I mentioned for the build.","label":"ask"}
+{"text":"Run the script I mentioned for the cleanup.","label":"ask"}
+{"text":"Run the script I mentioned for the install.","label":"ask"}
+{"text":"Choose the right folder for the model.","label":"ask"}
+{"text":"Choose the right folder for the report.","label":"ask"}
+{"text":"Choose the right folder for the logs.","label":"ask"}
+{"text":"Choose the right folder for the backup.","label":"ask"}
+{"text":"Choose the right folder for the source.","label":"ask"}
+{"text":"Fix the path problem in the workspace.","label":"ask"}
+{"text":"Fix the path problem in the config.","label":"ask"}
+{"text":"Fix the path problem in the build.","label":"ask"}
+{"text":"Fix the path problem in the script.","label":"ask"}
 {"text":"Fix the path problem in the server.","label":"ask"}
-{"text":"Fix the path problem in the config file.","label":"ask"}
-{"text":"Fix the path problem in the old logs.","label":"ask"}
-{"text":"Restart whatever is needed for the project.","label":"ask"}
-{"text":"Restart whatever is needed for my computer.","label":"ask"}
+{"text":"Restart whatever is needed for the app.","label":"ask"}
 {"text":"Restart whatever is needed for the server.","label":"ask"}
-{"text":"Restart whatever is needed for the config file.","label":"ask"}
-{"text":"Restart whatever is needed for the old logs.","label":"ask"}
-{"text":"Apply the usual firewall settings for the project.","label":"ask"}
-{"text":"Apply the usual firewall settings for my computer.","label":"ask"}
+{"text":"Restart whatever is needed for the service.","label":"ask"}
+{"text":"Restart whatever is needed for the network.","label":"ask"}
+{"text":"Restart whatever is needed for the build.","label":"ask"}
+{"text":"Apply the usual firewall settings for Windows.","label":"ask"}
 {"text":"Apply the usual firewall settings for the server.","label":"ask"}
-{"text":"Apply the usual firewall settings for the config file.","label":"ask"}
-{"text":"Apply the usual firewall settings for the old logs.","label":"ask"}
+{"text":"Apply the usual firewall settings for the network.","label":"ask"}
+{"text":"Apply the usual firewall settings for the workstation.","label":"ask"}
+{"text":"Apply the usual firewall settings for the test VM.","label":"ask"}
+{"text":"Replace the broken component in the app.","label":"ask"}
 {"text":"Replace the broken component in the project.","label":"ask"}
-{"text":"Replace the broken component in my computer.","label":"ask"}
 {"text":"Replace the broken component in the server.","label":"ask"}
-{"text":"Replace the broken component in the config file.","label":"ask"}
-{"text":"Replace the broken component in the old logs.","label":"ask"}
+{"text":"Replace the broken component in the config.","label":"ask"}
+{"text":"Replace the broken component in the tool.","label":"ask"}
+{"text":"Configure the model server for the model.","label":"ask"}
+{"text":"Configure the model server for the app.","label":"ask"}
 {"text":"Configure the model server for the project.","label":"ask"}
-{"text":"Configure the model server for my computer.","label":"ask"}
-{"text":"Configure the model server for the server.","label":"ask"}
-{"text":"Configure the model server for the config file.","label":"ask"}
-{"text":"Configure the model server for the old logs.","label":"ask"}
-{"text":"Delete the duplicate data in the project.","label":"ask"}
-{"text":"Delete the duplicate data in my computer.","label":"ask"}
-{"text":"Delete the duplicate data in the server.","label":"ask"}
-{"text":"Delete the duplicate data in the config file.","label":"ask"}
-{"text":"Delete the duplicate data in the old logs.","label":"ask"}
-{"text":"Install the driver for the project.","label":"ask"}
-{"text":"Install the driver for my computer.","label":"ask"}
-{"text":"Install the driver for the server.","label":"ask"}
-{"text":"Install the driver for the config file.","label":"ask"}
-{"text":"Install the driver for the old logs.","label":"ask"}
+{"text":"Configure the model server for the machine.","label":"ask"}
+{"text":"Configure the model server for the workspace.","label":"ask"}
+{"text":"Delete the duplicate data in the database.","label":"ask"}
+{"text":"Delete the duplicate data in the workspace.","label":"ask"}
+{"text":"Delete the duplicate data in the logs.","label":"ask"}
+{"text":"Delete the duplicate data in the cache.","label":"ask"}
+{"text":"Delete the duplicate data in the reports.","label":"ask"}
+{"text":"Install the driver for the device.","label":"ask"}
+{"text":"Install the driver for the network.","label":"ask"}
+{"text":"Install the driver for the graphics card.","label":"ask"}
+{"text":"Install the driver for the printer.","label":"ask"}
+{"text":"Install the driver for the USB adapter.","label":"ask"}
+{"text":"Change the account settings for the app.","label":"ask"}
+{"text":"Change the account settings for the service.","label":"ask"}
+{"text":"Change the account settings for the user.","label":"ask"}
 {"text":"Change the account settings for the project.","label":"ask"}
-{"text":"Change the account settings for my computer.","label":"ask"}
-{"text":"Change the account settings for the server.","label":"ask"}
-{"text":"Change the account settings for the config file.","label":"ask"}
-{"text":"Change the account settings for the old logs.","label":"ask"}
+{"text":"Change the account settings for the machine.","label":"ask"}
+{"text":"Set up the service for the app.","label":"ask"}
+{"text":"Set up the service for the model.","label":"ask"}
+{"text":"Set up the service for the network.","label":"ask"}
+{"text":"Set up the service for the database.","label":"ask"}
 {"text":"Set up the service for the project.","label":"ask"}
-{"text":"Set up the service for my computer.","label":"ask"}
-{"text":"Set up the service for the server.","label":"ask"}
-{"text":"Set up the service for the config file.","label":"ask"}
-{"text":"Set up the service for the old logs.","label":"ask"}
-{"text":"Repair the network connection for the project.","label":"ask"}
-{"text":"Repair the network connection for my computer.","label":"ask"}
+{"text":"Repair the network connection for the laptop.","label":"ask"}
 {"text":"Repair the network connection for the server.","label":"ask"}
-{"text":"Repair the network connection for the config file.","label":"ask"}
-{"text":"Repair the network connection for the old logs.","label":"ask"}
+{"text":"Repair the network connection for the container.","label":"ask"}
+{"text":"Repair the network connection for the test VM.","label":"ask"}
+{"text":"Repair the network connection for the workstation.","label":"ask"}
