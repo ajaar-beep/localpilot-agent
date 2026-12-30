@@ -1,240 +1,240 @@
-{"text":"List the workspace directory containing README.md (case 1).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read README.md from byte offset 0 (case 1).","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
-{"text":"Create generated note notes/case-01.md for case 1.","tool":"workspace_write","arguments":{"path":"notes/case-01.md","content":"Generated training fixture 1: verify the result before proceeding."}}
-{"text":"Search the workspace for TODO (case 1).","tool":"workspace_search","arguments":{"query":"TODO"}}
-{"text":"Run a safe diagnostic command (case 1) and report its exit code.","tool":"powershell","arguments":{"command":"cargo test --release"}}
-{"text":"List the workspace directory containing Cargo.toml (case 2).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read Cargo.toml from byte offset 8 (case 2).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":8}}
-{"text":"Create generated note notes/case-02.md for case 2.","tool":"workspace_write","arguments":{"path":"notes/case-02.md","content":"Generated training fixture 2: verify the result before proceeding."}}
-{"text":"Search the workspace for unwrap() (case 2).","tool":"workspace_search","arguments":{"query":"unwrap()"}}
-{"text":"Run a safe diagnostic command (case 2) and report its exit code.","tool":"powershell","arguments":{"command":"cargo build --release"}}
-{"text":"List the workspace directory containing src/main.rs (case 3).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/main.rs from byte offset 16 (case 3).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":16}}
-{"text":"Create generated note notes/case-03.md for case 3.","tool":"workspace_write","arguments":{"path":"notes/case-03.md","content":"Generated training fixture 3: verify the result before proceeding."}}
-{"text":"Search the workspace for unsafe (case 3).","tool":"workspace_search","arguments":{"query":"unsafe"}}
-{"text":"Run a safe diagnostic command (case 3) and report its exit code.","tool":"powershell","arguments":{"command":"git status --short"}}
-{"text":"List the workspace directory containing src/tools.rs (case 4).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/tools.rs from byte offset 24 (case 4).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":24}}
-{"text":"Create generated note notes/case-04.md for case 4.","tool":"workspace_write","arguments":{"path":"notes/case-04.md","content":"Generated training fixture 4: verify the result before proceeding."}}
-{"text":"Search the workspace for max_tokens (case 4).","tool":"workspace_search","arguments":{"query":"max_tokens"}}
-{"text":"Run a safe diagnostic command (case 4) and report its exit code.","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
-{"text":"List the workspace directory containing src/commands.rs (case 5).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/commands.rs from byte offset 32 (case 5).","tool":"workspace_read","arguments":{"path":"src/commands.rs","offset":32}}
-{"text":"Create generated note notes/case-05.md for case 5.","tool":"workspace_write","arguments":{"path":"notes/case-05.md","content":"Generated training fixture 5: verify the result before proceeding."}}
-{"text":"Search the workspace for workspace_write (case 5).","tool":"workspace_search","arguments":{"query":"workspace_write"}}
-{"text":"Run a safe diagnostic command (case 5) and report its exit code.","tool":"powershell","arguments":{"command":"rustc --version"}}
-{"text":"List the workspace directory containing src/plan.rs (case 6).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/plan.rs from byte offset 40 (case 6).","tool":"workspace_read","arguments":{"path":"src/plan.rs","offset":40}}
-{"text":"Create generated note notes/case-06.md for case 6.","tool":"workspace_write","arguments":{"path":"notes/case-06.md","content":"Generated training fixture 6: verify the result before proceeding."}}
-{"text":"Search the workspace for tool_schema (case 6).","tool":"workspace_search","arguments":{"query":"tool_schema"}}
-{"text":"Run a safe diagnostic command (case 6) and report its exit code.","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
-{"text":"List the workspace directory containing src/store.rs (case 7).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/store.rs from byte offset 48 (case 7).","tool":"workspace_read","arguments":{"path":"src/store.rs","offset":48}}
-{"text":"Create generated note notes/case-07.md for case 7.","tool":"workspace_write","arguments":{"path":"notes/case-07.md","content":"Generated training fixture 7: verify the result before proceeding."}}
-{"text":"Search the workspace for context_tokens (case 7).","tool":"workspace_search","arguments":{"query":"context_tokens"}}
-{"text":"Run a safe diagnostic command (case 7) and report its exit code.","tool":"powershell","arguments":{"command":"cargo clippy --all-targets -- -D warnings"}}
-{"text":"List the workspace directory containing src/gatekeeper.rs (case 8).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/gatekeeper.rs from byte offset 56 (case 8).","tool":"workspace_read","arguments":{"path":"src/gatekeeper.rs","offset":56}}
-{"text":"Create generated note notes/case-08.md for case 8.","tool":"workspace_write","arguments":{"path":"notes/case-08.md","content":"Generated training fixture 8: verify the result before proceeding."}}
-{"text":"Search the workspace for endpoint (case 8).","tool":"workspace_search","arguments":{"query":"endpoint"}}
-{"text":"Run a safe diagnostic command (case 8) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
-{"text":"List the workspace directory containing src/tests.rs (case 9).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/tests.rs from byte offset 64 (case 9).","tool":"workspace_read","arguments":{"path":"src/tests.rs","offset":64}}
-{"text":"Create generated note notes/case-09.md for case 9.","tool":"workspace_write","arguments":{"path":"notes/case-09.md","content":"Generated training fixture 9: verify the result before proceeding."}}
-{"text":"Search the workspace for test (case 9).","tool":"workspace_search","arguments":{"query":"test"}}
-{"text":"Run a safe diagnostic command (case 9) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
-{"text":"List the workspace directory containing localpilot.toml (case 10).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read localpilot.toml from byte offset 72 (case 10).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":72}}
-{"text":"Create generated note notes/case-10.md for case 10.","tool":"workspace_write","arguments":{"path":"notes/case-10.md","content":"Generated training fixture 10: verify the result before proceeding."}}
-{"text":"Search the workspace for VERSION (case 10).","tool":"workspace_search","arguments":{"query":"VERSION"}}
-{"text":"Run a safe diagnostic command (case 10) and report its exit code.","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
-{"text":"List the workspace directory containing src/server.rs (case 11).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/server.rs from byte offset 80 (case 11).","tool":"workspace_read","arguments":{"path":"src/server.rs","offset":80}}
-{"text":"Create generated note notes/case-11.md for case 11.","tool":"workspace_write","arguments":{"path":"notes/case-11.md","content":"Generated training fixture 11: verify the result before proceeding."}}
-{"text":"Search the workspace for PowerShell (case 11).","tool":"workspace_search","arguments":{"query":"PowerShell"}}
-{"text":"Run a safe diagnostic command (case 11) and report its exit code.","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
-{"text":"List the workspace directory containing src/context.rs (case 12).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/context.rs from byte offset 88 (case 12).","tool":"workspace_read","arguments":{"path":"src/context.rs","offset":88}}
-{"text":"Create generated note notes/case-12.md for case 12.","tool":"workspace_write","arguments":{"path":"notes/case-12.md","content":"Generated training fixture 12: verify the result before proceeding."}}
-{"text":"Search the workspace for timeout (case 12).","tool":"workspace_search","arguments":{"query":"timeout"}}
-{"text":"Run a safe diagnostic command (case 12) and report its exit code.","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
-{"text":"List the workspace directory containing src/model.rs (case 13).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/model.rs from byte offset 96 (case 13).","tool":"workspace_read","arguments":{"path":"src/model.rs","offset":96}}
-{"text":"Create generated note notes/case-13.md for case 13.","tool":"workspace_write","arguments":{"path":"notes/case-13.md","content":"Generated training fixture 13: verify the result before proceeding."}}
-{"text":"Search the workspace for serde_json (case 13).","tool":"workspace_search","arguments":{"query":"serde_json"}}
-{"text":"Run a safe diagnostic command (case 13) and report its exit code.","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
-{"text":"List the workspace directory containing src/turn.rs (case 14).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/turn.rs from byte offset 104 (case 14).","tool":"workspace_read","arguments":{"path":"src/turn.rs","offset":104}}
-{"text":"Create generated note notes/case-14.md for case 14.","tool":"workspace_write","arguments":{"path":"notes/case-14.md","content":"Generated training fixture 14: verify the result before proceeding."}}
-{"text":"Search the workspace for SQLite (case 14).","tool":"workspace_search","arguments":{"query":"SQLite"}}
-{"text":"Run a safe diagnostic command (case 14) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Location"}}
-{"text":"List the workspace directory containing src/proc.rs (case 15).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/proc.rs from byte offset 112 (case 15).","tool":"workspace_read","arguments":{"path":"src/proc.rs","offset":112}}
-{"text":"Create generated note notes/case-15.md for case 15.","tool":"workspace_write","arguments":{"path":"notes/case-15.md","content":"Generated training fixture 15: verify the result before proceeding."}}
-{"text":"Search the workspace for approval (case 15).","tool":"workspace_search","arguments":{"query":"approval"}}
-{"text":"Run a safe diagnostic command (case 15) and report its exit code.","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
-{"text":"List the workspace directory containing README.md (case 16).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read README.md from byte offset 120 (case 16).","tool":"workspace_read","arguments":{"path":"README.md","offset":120}}
-{"text":"Create generated note notes/case-16.md for case 16.","tool":"workspace_write","arguments":{"path":"notes/case-16.md","content":"Generated training fixture 16: verify the result before proceeding."}}
-{"text":"Search the workspace for TODO (case 16).","tool":"workspace_search","arguments":{"query":"TODO"}}
-{"text":"Run a safe diagnostic command (case 16) and report its exit code.","tool":"powershell","arguments":{"command":"cargo test --release"}}
-{"text":"List the workspace directory containing Cargo.toml (case 17).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read Cargo.toml from byte offset 128 (case 17).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
-{"text":"Create generated note notes/case-17.md for case 17.","tool":"workspace_write","arguments":{"path":"notes/case-17.md","content":"Generated training fixture 17: verify the result before proceeding."}}
-{"text":"Search the workspace for unwrap() (case 17).","tool":"workspace_search","arguments":{"query":"unwrap()"}}
-{"text":"Run a safe diagnostic command (case 17) and report its exit code.","tool":"powershell","arguments":{"command":"cargo build --release"}}
-{"text":"List the workspace directory containing src/main.rs (case 18).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/main.rs from byte offset 136 (case 18).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":136}}
-{"text":"Create generated note notes/case-18.md for case 18.","tool":"workspace_write","arguments":{"path":"notes/case-18.md","content":"Generated training fixture 18: verify the result before proceeding."}}
-{"text":"Search the workspace for unsafe (case 18).","tool":"workspace_search","arguments":{"query":"unsafe"}}
-{"text":"Run a safe diagnostic command (case 18) and report its exit code.","tool":"powershell","arguments":{"command":"git status --short"}}
-{"text":"List the workspace directory containing src/tools.rs (case 19).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/tools.rs from byte offset 144 (case 19).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":144}}
-{"text":"Create generated note notes/case-19.md for case 19.","tool":"workspace_write","arguments":{"path":"notes/case-19.md","content":"Generated training fixture 19: verify the result before proceeding."}}
-{"text":"Search the workspace for max_tokens (case 19).","tool":"workspace_search","arguments":{"query":"max_tokens"}}
-{"text":"Run a safe diagnostic command (case 19) and report its exit code.","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
-{"text":"List the workspace directory containing src/commands.rs (case 20).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/commands.rs from byte offset 152 (case 20).","tool":"workspace_read","arguments":{"path":"src/commands.rs","offset":152}}
-{"text":"Create generated note notes/case-20.md for case 20.","tool":"workspace_write","arguments":{"path":"notes/case-20.md","content":"Generated training fixture 20: verify the result before proceeding."}}
-{"text":"Search the workspace for workspace_write (case 20).","tool":"workspace_search","arguments":{"query":"workspace_write"}}
-{"text":"Run a safe diagnostic command (case 20) and report its exit code.","tool":"powershell","arguments":{"command":"rustc --version"}}
-{"text":"List the workspace directory containing src/plan.rs (case 21).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/plan.rs from byte offset 160 (case 21).","tool":"workspace_read","arguments":{"path":"src/plan.rs","offset":160}}
-{"text":"Create generated note notes/case-21.md for case 21.","tool":"workspace_write","arguments":{"path":"notes/case-21.md","content":"Generated training fixture 21: verify the result before proceeding."}}
-{"text":"Search the workspace for tool_schema (case 21).","tool":"workspace_search","arguments":{"query":"tool_schema"}}
-{"text":"Run a safe diagnostic command (case 21) and report its exit code.","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
-{"text":"List the workspace directory containing src/store.rs (case 22).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/store.rs from byte offset 168 (case 22).","tool":"workspace_read","arguments":{"path":"src/store.rs","offset":168}}
-{"text":"Create generated note notes/case-22.md for case 22.","tool":"workspace_write","arguments":{"path":"notes/case-22.md","content":"Generated training fixture 22: verify the result before proceeding."}}
-{"text":"Search the workspace for context_tokens (case 22).","tool":"workspace_search","arguments":{"query":"context_tokens"}}
-{"text":"Run a safe diagnostic command (case 22) and report its exit code.","tool":"powershell","arguments":{"command":"cargo clippy --all-targets -- -D warnings"}}
-{"text":"List the workspace directory containing src/gatekeeper.rs (case 23).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/gatekeeper.rs from byte offset 176 (case 23).","tool":"workspace_read","arguments":{"path":"src/gatekeeper.rs","offset":176}}
-{"text":"Create generated note notes/case-23.md for case 23.","tool":"workspace_write","arguments":{"path":"notes/case-23.md","content":"Generated training fixture 23: verify the result before proceeding."}}
-{"text":"Search the workspace for endpoint (case 23).","tool":"workspace_search","arguments":{"query":"endpoint"}}
-{"text":"Run a safe diagnostic command (case 23) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
-{"text":"List the workspace directory containing src/tests.rs (case 24).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/tests.rs from byte offset 184 (case 24).","tool":"workspace_read","arguments":{"path":"src/tests.rs","offset":184}}
-{"text":"Create generated note notes/case-24.md for case 24.","tool":"workspace_write","arguments":{"path":"notes/case-24.md","content":"Generated training fixture 24: verify the result before proceeding."}}
-{"text":"Search the workspace for test (case 24).","tool":"workspace_search","arguments":{"query":"test"}}
-{"text":"Run a safe diagnostic command (case 24) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
-{"text":"List the workspace directory containing localpilot.toml (case 25).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read localpilot.toml from byte offset 192 (case 25).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":192}}
-{"text":"Create generated note notes/case-25.md for case 25.","tool":"workspace_write","arguments":{"path":"notes/case-25.md","content":"Generated training fixture 25: verify the result before proceeding."}}
-{"text":"Search the workspace for VERSION (case 25).","tool":"workspace_search","arguments":{"query":"VERSION"}}
-{"text":"Run a safe diagnostic command (case 25) and report its exit code.","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
-{"text":"List the workspace directory containing src/server.rs (case 26).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/server.rs from byte offset 200 (case 26).","tool":"workspace_read","arguments":{"path":"src/server.rs","offset":200}}
-{"text":"Create generated note notes/case-26.md for case 26.","tool":"workspace_write","arguments":{"path":"notes/case-26.md","content":"Generated training fixture 26: verify the result before proceeding."}}
-{"text":"Search the workspace for PowerShell (case 26).","tool":"workspace_search","arguments":{"query":"PowerShell"}}
-{"text":"Run a safe diagnostic command (case 26) and report its exit code.","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
-{"text":"List the workspace directory containing src/context.rs (case 27).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/context.rs from byte offset 208 (case 27).","tool":"workspace_read","arguments":{"path":"src/context.rs","offset":208}}
-{"text":"Create generated note notes/case-27.md for case 27.","tool":"workspace_write","arguments":{"path":"notes/case-27.md","content":"Generated training fixture 27: verify the result before proceeding."}}
-{"text":"Search the workspace for timeout (case 27).","tool":"workspace_search","arguments":{"query":"timeout"}}
-{"text":"Run a safe diagnostic command (case 27) and report its exit code.","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
-{"text":"List the workspace directory containing src/model.rs (case 28).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Read src/model.rs from byte offset 216 (case 28).","tool":"workspace_read","arguments":{"path":"src/model.rs","offset":216}}
-{"text":"Create generated note notes/case-28.md for case 28.","tool":"workspace_write","arguments":{"path":"notes/case-28.md","content":"Generated training fixture 28: verify the result before proceeding."}}
-{"text":"Search the workspace for serde_json (case 28).","tool":"workspace_search","arguments":{"query":"serde_json"}}
-{"text":"Run a safe diagnostic command (case 28) and report its exit code.","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
-{"text":"List the workspace directory containing src/turn.rs (case 29).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Read src/turn.rs from byte offset 224 (case 29).","tool":"workspace_read","arguments":{"path":"src/turn.rs","offset":224}}
-{"text":"Create generated note notes/case-29.md for case 29.","tool":"workspace_write","arguments":{"path":"notes/case-29.md","content":"Generated training fixture 29: verify the result before proceeding."}}
-{"text":"Search the workspace for SQLite (case 29).","tool":"workspace_search","arguments":{"query":"SQLite"}}
-{"text":"Run a safe diagnostic command (case 29) and report its exit code.","tool":"powershell","arguments":{"command":"Get-Location"}}
-{"text":"List the workspace directory containing src/proc.rs (case 30).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Read src/proc.rs from byte offset 232 (case 30).","tool":"workspace_read","arguments":{"path":"src/proc.rs","offset":232}}
-{"text":"Create generated note notes/case-30.md for case 30.","tool":"workspace_write","arguments":{"path":"notes/case-30.md","content":"Generated training fixture 30: verify the result before proceeding."}}
-{"text":"Search the workspace for approval (case 30).","tool":"workspace_search","arguments":{"query":"approval"}}
-{"text":"Run a safe diagnostic command (case 30) and report its exit code.","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
-{"text":"Explain this PC maintenance question without using tools (case 1): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 2): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 3): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 4): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 5): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 6): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 7): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 8): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 9): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 10): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 11): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 12): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 13): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 14): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 15): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 16): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 17): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 18): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 19): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 20): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 21): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 22): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 23): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 24): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 25): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 26): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 27): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 28): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 29): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 30): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 31): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 32): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 33): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 34): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 35): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 36): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 37): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 38): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 39): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 40): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 41): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 42): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 43): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 44): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 45): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 46): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 47): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 48): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 49): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 50): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 51): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 52): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 53): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 54): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 55): What is the difference between RAM and storage?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 56): How do I interpret a compiler warning?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 57): What does a Git commit represent?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 58): Why should I keep backups?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 59): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Explain this PC maintenance question without using tools (case 60): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Enable the read tools so you can inspect the configuration before answering.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the write tools so you can create the requested documentation file.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the shell tools so you can run the test suite after the code change.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Please request access to the read group before searching the repository.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Request the write group; the next step is to update the changelog.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Request the shell group; I explicitly asked you to run cargo test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable read access to list and inspect the project files.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable write access to save the generated report.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable shell access to check the installed Rust toolchain.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Before inspecting source files, enable the read group.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Before creating the requested file, enable the write group.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Before running the formatter, enable the shell group.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Ask for the read group to locate the configuration key.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Ask for the write group to patch the README.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Ask for the shell group to run a read-only system diagnostic.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Turn on the read tool group for this message.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Turn on the write tool group for this message.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Turn on the shell tool group for this message.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make the read group available so you can find the failing test.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Make the write group available so you can add a unit test.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Make the shell group available so you can execute the focused test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Request read tools to inspect Cargo.toml and Cargo.lock.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Request write tools to update docs/setup.md.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Request shell tools to run cargo fmt --check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable the read group to search for the deprecated function.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the write group to replace the obsolete example.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the shell group to check the Git working tree.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Ask for read access before reviewing the project tree.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Ask for write access before saving the audit summary.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Ask for shell access before invoking the compiler.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"List the workspace directory the workspace root (case 1).","tool":"workspace_list","arguments":{"path":""}}
+{"text":"List the workspace directory src (case 2).","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"List the workspace directory tests (case 3).","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List the workspace directory docs (case 4).","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List the workspace directory chatgpt-contributions (case 5).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List the workspace directory benchmarks (case 6).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Show file names and sizes under the workspace root (case 7).","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Show file names and sizes under src (case 8).","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Show file names and sizes under tests (case 9).","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Show file names and sizes under docs (case 10).","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Show file names and sizes under chatgpt-contributions (case 11).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show file names and sizes under benchmarks (case 12).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Inspect the directory contents of the workspace root (case 13).","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Inspect the directory contents of src (case 14).","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Inspect the directory contents of tests (case 15).","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inspect the directory contents of docs (case 16).","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Inspect the directory contents of chatgpt-contributions (case 17).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Inspect the directory contents of benchmarks (case 18).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Inventory the files in the workspace root (case 19).","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Inventory the files in src (case 20).","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Inventory the files in tests (case 21).","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inventory the files in docs (case 22).","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Inventory the files in chatgpt-contributions (case 23).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Inventory the files in benchmarks (case 24).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"List entries from the workspace root (case 25).","tool":"workspace_list","arguments":{"path":""}}
+{"text":"List entries from src (case 26).","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"List entries from tests (case 27).","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List entries from docs (case 28).","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List entries from chatgpt-contributions (case 29).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List entries from benchmarks (case 30).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Read README.md beginning at byte offset 0; preserve the exact source text (case 1).","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
+{"text":"Read Cargo.toml beginning at byte offset 0; preserve the exact source text (case 2).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
+{"text":"Read src/main.rs beginning at byte offset 0; preserve the exact source text (case 3).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":0}}
+{"text":"Read src/tools.rs beginning at byte offset 0; preserve the exact source text (case 4).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":0}}
+{"text":"Read localpilot.toml beginning at byte offset 0; preserve the exact source text (case 5).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":0}}
+{"text":"Read README.md beginning at byte offset 128; preserve the exact source text (case 6).","tool":"workspace_read","arguments":{"path":"README.md","offset":128}}
+{"text":"Read Cargo.toml beginning at byte offset 128; preserve the exact source text (case 7).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
+{"text":"Read src/main.rs beginning at byte offset 128; preserve the exact source text (case 8).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":128}}
+{"text":"Read src/tools.rs beginning at byte offset 128; preserve the exact source text (case 9).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
+{"text":"Read localpilot.toml beginning at byte offset 128; preserve the exact source text (case 10).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
+{"text":"Read README.md beginning at byte offset 256; preserve the exact source text (case 11).","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
+{"text":"Read Cargo.toml beginning at byte offset 256; preserve the exact source text (case 12).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
+{"text":"Read src/main.rs beginning at byte offset 256; preserve the exact source text (case 13).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
+{"text":"Read src/tools.rs beginning at byte offset 256; preserve the exact source text (case 14).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
+{"text":"Read localpilot.toml beginning at byte offset 256; preserve the exact source text (case 15).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
+{"text":"Read README.md beginning at byte offset 384; preserve the exact source text (case 16).","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
+{"text":"Read Cargo.toml beginning at byte offset 384; preserve the exact source text (case 17).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
+{"text":"Read src/main.rs beginning at byte offset 384; preserve the exact source text (case 18).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
+{"text":"Read src/tools.rs beginning at byte offset 384; preserve the exact source text (case 19).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
+{"text":"Read localpilot.toml beginning at byte offset 384; preserve the exact source text (case 20).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
+{"text":"Read README.md beginning at byte offset 512; preserve the exact source text (case 21).","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
+{"text":"Read Cargo.toml beginning at byte offset 512; preserve the exact source text (case 22).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":512}}
+{"text":"Read src/main.rs beginning at byte offset 512; preserve the exact source text (case 23).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":512}}
+{"text":"Read src/tools.rs beginning at byte offset 512; preserve the exact source text (case 24).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":512}}
+{"text":"Read localpilot.toml beginning at byte offset 512; preserve the exact source text (case 25).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":512}}
+{"text":"Read README.md beginning at byte offset 640; preserve the exact source text (case 26).","tool":"workspace_read","arguments":{"path":"README.md","offset":640}}
+{"text":"Read Cargo.toml beginning at byte offset 640; preserve the exact source text (case 27).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":640}}
+{"text":"Read src/main.rs beginning at byte offset 640; preserve the exact source text (case 28).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
+{"text":"Read src/tools.rs beginning at byte offset 640; preserve the exact source text (case 29).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
+{"text":"Read localpilot.toml beginning at byte offset 640; preserve the exact source text (case 30).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
+{"text":"Create or replace notes/setup.md with this note (case 1).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 2).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
+{"text":"Create or replace notes/audit.md with this note (case 3).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
+{"text":"Create or replace notes/review.md with this note (case 4).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
+{"text":"Create or replace notes/summary.md with this note (case 5).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
+{"text":"Create or replace notes/setup.md with this note (case 6).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 7).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
+{"text":"Create or replace notes/audit.md with this note (case 8).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
+{"text":"Create or replace notes/review.md with this note (case 9).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
+{"text":"Create or replace notes/summary.md with this note (case 10).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
+{"text":"Create or replace notes/setup.md with this note (case 11).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 12).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
+{"text":"Create or replace notes/audit.md with this note (case 13).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
+{"text":"Create or replace notes/review.md with this note (case 14).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
+{"text":"Create or replace notes/summary.md with this note (case 15).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
+{"text":"Create or replace notes/setup.md with this note (case 16).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 17).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
+{"text":"Create or replace notes/audit.md with this note (case 18).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
+{"text":"Create or replace notes/review.md with this note (case 19).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
+{"text":"Create or replace notes/summary.md with this note (case 20).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
+{"text":"Create or replace notes/setup.md with this note (case 21).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"Record the next action and its dependency. Fixture 21."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 22).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
+{"text":"Create or replace notes/audit.md with this note (case 23).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"Record the next action and its dependency. Fixture 23."}}
+{"text":"Create or replace notes/review.md with this note (case 24).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"Record the next action and its dependency. Fixture 24."}}
+{"text":"Create or replace notes/summary.md with this note (case 25).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"Record the next action and its dependency. Fixture 25."}}
+{"text":"Create or replace notes/setup.md with this note (case 26).","tool":"workspace_write","arguments":{"path":"notes/setup.md","content":"undefined Fixture 26."}}
+{"text":"Create or replace notes/test-plan.md with this note (case 27).","tool":"workspace_write","arguments":{"path":"notes/test-plan.md","content":"undefined Fixture 27."}}
+{"text":"Create or replace notes/audit.md with this note (case 28).","tool":"workspace_write","arguments":{"path":"notes/audit.md","content":"undefined Fixture 28."}}
+{"text":"Create or replace notes/review.md with this note (case 29).","tool":"workspace_write","arguments":{"path":"notes/review.md","content":"undefined Fixture 29."}}
+{"text":"Create or replace notes/summary.md with this note (case 30).","tool":"workspace_write","arguments":{"path":"notes/summary.md","content":"undefined Fixture 30."}}
+{"text":"Search the workspace for the literal text \"workspace_write\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
+{"text":"Search the workspace for the literal text \"enable_tools\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
+{"text":"Search the workspace for the literal text \"tool_exposure\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
+{"text":"Search the workspace for the literal text \"picker_endpoint\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"picker_endpoint"}}
+{"text":"Search the workspace for the literal text \"command_timeout_secs\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"command_timeout_secs"}}
+{"text":"Search the workspace for the literal text \"context_tokens\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"context_tokens"}}
+{"text":"Search the workspace for the literal text \"approval\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"approval"}}
+{"text":"Search the workspace for the literal text \"TODO\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"TODO"}}
+{"text":"Search the workspace for the literal text \"fn handle_command\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"fn handle_command"}}
+{"text":"Search the workspace for the literal text \"serde_json\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"serde_json"}}
+{"text":"Search the workspace for the literal text \"SQLite\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"SQLite"}}
+{"text":"Search the workspace for the literal text \"max_output_bytes\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"max_output_bytes"}}
+{"text":"Search the workspace for the literal text \"server_command\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"server_command"}}
+{"text":"Search the workspace for the literal text \"model_name\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"model_name"}}
+{"text":"Search the workspace for the literal text \"redact\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"redact"}}
+{"text":"Search the workspace for the literal text \"truncate\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"truncate"}}
+{"text":"Search the workspace for the literal text \"offset\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"offset"}}
+{"text":"Search the workspace for the literal text \"path validation\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"path validation"}}
+{"text":"Search the workspace for the literal text \"benchmark\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"benchmark"}}
+{"text":"Search the workspace for the literal text \"OpenBSD\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"OpenBSD"}}
+{"text":"Search the workspace for the literal text \"PowerShell\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"PowerShell"}}
+{"text":"Search the workspace for the literal text \"localpilot-data\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"localpilot-data"}}
+{"text":"Search the workspace for the literal text \"decisions.jsonl\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"decisions.jsonl"}}
+{"text":"Search the workspace for the literal text \"plan\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"plan"}}
+{"text":"Search the workspace for the literal text \"memory\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"memory"}}
+{"text":"Search the workspace for the literal text \"skills\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"skills"}}
+{"text":"Search the workspace for the literal text \"endpoint\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"endpoint"}}
+{"text":"Search the workspace for the literal text \"cargo test\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"cargo test"}}
+{"text":"Search the workspace for the literal text \"version =\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"version ="}}
+{"text":"Search the workspace for the literal text \"read_only\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"read_only"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Location","tool":"powershell","arguments":{"command":"Get-Location"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: pwd","tool":"powershell","arguments":{"command":"pwd"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: $PSVersionTable.PSVersion","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: uname -a","tool":"powershell","arguments":{"command":"uname -a"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Process | Select-Object -First 5","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: df -h","tool":"powershell","arguments":{"command":"df -h"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Service | Where-Object Status -eq 'Running'","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: ps -eo pid,comm --sort=pid","tool":"powershell","arguments":{"command":"ps -eo pid,comm --sort=pid"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: git status --short","tool":"powershell","arguments":{"command":"git status --short"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ChildItem -Force","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: git log -5 --oneline","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ComputerInfo | Select-Object WindowsProductName","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: cargo test --release","tool":"powershell","arguments":{"command":"cargo test --release"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Volume | Select-Object DriveLetter, SizeRemaining","tool":"powershell","arguments":{"command":"Get-Volume | Select-Object DriveLetter, SizeRemaining"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: cargo fmt --all -- --check","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-NetTCPConnection -State Listen","tool":"powershell","arguments":{"command":"Get-NetTCPConnection -State Listen"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: python --version","tool":"powershell","arguments":{"command":"python --version"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Command git | Select-Object Name, Source","tool":"powershell","arguments":{"command":"Get-Command git | Select-Object Name, Source"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: rustc --version","tool":"powershell","arguments":{"command":"rustc --version"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Test-Path -LiteralPath 'localpilot.toml'","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: find . -maxdepth 2 -type f","tool":"powershell","arguments":{"command":"find . -maxdepth 2 -type f"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ExecutionPolicy -List","tool":"powershell","arguments":{"command":"Get-ExecutionPolicy -List"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: du -sh .","tool":"powershell","arguments":{"command":"du -sh ."}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-MpComputerStatus | Select-Object AntivirusEnabled","tool":"powershell","arguments":{"command":"Get-MpComputerStatus | Select-Object AntivirusEnabled"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: ss -ltn","tool":"powershell","arguments":{"command":"ss -ltn"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-EventLog -LogName System -Newest 5","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: id","tool":"powershell","arguments":{"command":"id"}}
+{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Item -LiteralPath 'README.md'","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
+{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: whoami","tool":"powershell","arguments":{"command":"whoami"}}
+{"text":"Enable the read group to inspect configuration before answering. Request variant 1.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write group to create the requested documentation file. Request variant 2.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the shell group to run the focused test suite. Request variant 3.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Request read access to locate the failing function. Request variant 4.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Request write access to update the changelog. Request variant 5.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Request shell access to check the compiler version. Request variant 6.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make read tools available to inspect Cargo.toml. Request variant 7.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make write tools available to add the requested unit test. Request variant 8.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make shell tools available to run cargo fmt --check. Request variant 9.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable the read group before searching the repository. Request variant 10.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the read group to inspect configuration before answering. Request variant 11.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the write group to create the requested documentation file. Request variant 12.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable the shell group to run the focused test suite. Request variant 13.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Request read access to locate the failing function. Request variant 14.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Request write access to update the changelog. Request variant 15.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Request shell access to check the compiler version. Request variant 16.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make read tools available to inspect Cargo.toml. Request variant 17.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make write tools available to add the requested unit test. Request variant 18.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make shell tools available to run cargo fmt --check. Request variant 19.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the read group before searching the repository. Request variant 20.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the read group to inspect configuration before answering. Request variant 21.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable the write group to create the requested documentation file. Request variant 22.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the shell group to run the focused test suite. Request variant 23.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Request read access to locate the failing function. Request variant 24.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Request write access to update the changelog. Request variant 25.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Request shell access to check the compiler version. Request variant 26.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make read tools available to inspect Cargo.toml. Request variant 27.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make write tools available to add the requested unit test. Request variant 28.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make shell tools available to run cargo fmt --check. Request variant 29.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the read group before searching the repository. Request variant 30.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Answer without calling tools (case 1): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 2): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 3): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 4): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 5): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 6): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 7): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 8): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 9): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 10): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 11): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 12): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 13): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 14): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 15): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 16): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 17): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 18): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 19): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 20): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 21): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 22): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 23): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 24): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 25): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 26): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 27): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 28): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 29): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 30): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 31): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 32): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 33): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 34): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 35): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 36): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 37): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 38): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 39): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 40): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 41): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 42): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 43): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 44): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 45): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 46): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 47): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 48): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 49): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 50): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 51): Explain RAM versus storage.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 52): Explain what a Git commit records.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 53): Why are backups important?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 54): What is a symbolic link?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 55): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 56): Explain Rust ownership.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 57): What does HTTP 429 mean?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 58): Compare TCP and UDP.","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 59): What is a process ID?","tool":"none","arguments":{}}
+{"text":"Answer without calling tools (case 60): What does a compiler do?","tool":"none","arguments":{}}
