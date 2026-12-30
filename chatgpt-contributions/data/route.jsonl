@@ -1,400 +1,400 @@
-{"text":"Explain on Windows 11 in plain language.","label":"none"}
-{"text":"Explain on Windows 10 in plain language.","label":"none"}
-{"text":"Explain on Fedora Linux in plain language.","label":"none"}
-{"text":"Explain on Ubuntu Linux in plain language.","label":"none"}
-{"text":"Explain in a project folder in plain language.","label":"none"}
-{"text":"Explain in a temporary test folder in plain language.","label":"none"}
-{"text":"Explain for a Rust project in plain language.","label":"none"}
-{"text":"Explain for a Python project in plain language.","label":"none"}
-{"text":"Explain without changing existing files in plain language.","label":"none"}
-{"text":"Explain and report the result in plain language.","label":"none"}
-{"text":"Explain with a dry run first in plain language.","label":"none"}
-{"text":"Explain while preserving timestamps in plain language.","label":"none"}
-{"text":"Explain using relative paths in plain language.","label":"none"}
-{"text":"Explain with an explicit confirmation in plain language.","label":"none"}
-{"text":"Compare on Windows 11 and summarize the trade-offs.","label":"none"}
-{"text":"Compare on Windows 10 and summarize the trade-offs.","label":"none"}
-{"text":"Compare on Fedora Linux and summarize the trade-offs.","label":"none"}
-{"text":"Compare on Ubuntu Linux and summarize the trade-offs.","label":"none"}
-{"text":"Compare in a project folder and summarize the trade-offs.","label":"none"}
-{"text":"Compare in a temporary test folder and summarize the trade-offs.","label":"none"}
-{"text":"Compare for a Rust project and summarize the trade-offs.","label":"none"}
-{"text":"Compare for a Python project and summarize the trade-offs.","label":"none"}
-{"text":"Compare without changing existing files and summarize the trade-offs.","label":"none"}
-{"text":"Compare and report the result and summarize the trade-offs.","label":"none"}
-{"text":"Compare with a dry run first and summarize the trade-offs.","label":"none"}
-{"text":"Compare while preserving timestamps and summarize the trade-offs.","label":"none"}
-{"text":"Compare using relative paths and summarize the trade-offs.","label":"none"}
-{"text":"Compare with an explicit confirmation and summarize the trade-offs.","label":"none"}
-{"text":"What does on Windows 11 mean in a software project?","label":"none"}
-{"text":"What does on Windows 10 mean in a software project?","label":"none"}
-{"text":"What does on Fedora Linux mean in a software project?","label":"none"}
-{"text":"What does on Ubuntu Linux mean in a software project?","label":"none"}
-{"text":"What does in a project folder mean in a software project?","label":"none"}
-{"text":"What does in a temporary test folder mean in a software project?","label":"none"}
-{"text":"What does for a Rust project mean in a software project?","label":"none"}
-{"text":"What does for a Python project mean in a software project?","label":"none"}
-{"text":"What does without changing existing files mean in a software project?","label":"none"}
-{"text":"What does and report the result mean in a software project?","label":"none"}
-{"text":"What does with a dry run first mean in a software project?","label":"none"}
-{"text":"What does while preserving timestamps mean in a software project?","label":"none"}
-{"text":"What does using relative paths mean in a software project?","label":"none"}
-{"text":"What does with an explicit confirmation mean in a software project?","label":"none"}
-{"text":"Help me decide whether on Windows 11 is appropriate.","label":"none"}
-{"text":"Help me decide whether on Windows 10 is appropriate.","label":"none"}
-{"text":"Help me decide whether on Fedora Linux is appropriate.","label":"none"}
-{"text":"Help me decide whether on Ubuntu Linux is appropriate.","label":"none"}
-{"text":"Help me decide whether in a project folder is appropriate.","label":"none"}
-{"text":"Help me decide whether in a temporary test folder is appropriate.","label":"none"}
-{"text":"Help me decide whether for a Rust project is appropriate.","label":"none"}
-{"text":"Help me decide whether for a Python project is appropriate.","label":"none"}
-{"text":"Help me decide whether without changing existing files is appropriate.","label":"none"}
-{"text":"Help me decide whether and report the result is appropriate.","label":"none"}
-{"text":"Help me decide whether with a dry run first is appropriate.","label":"none"}
-{"text":"Help me decide whether while preserving timestamps is appropriate.","label":"none"}
-{"text":"Help me decide whether using relative paths is appropriate.","label":"none"}
-{"text":"Help me decide whether with an explicit confirmation is appropriate.","label":"none"}
-{"text":"Give me a checklist for evaluating on Windows 11.","label":"none"}
-{"text":"Give me a checklist for evaluating on Windows 10.","label":"none"}
-{"text":"Give me a checklist for evaluating on Fedora Linux.","label":"none"}
-{"text":"Give me a checklist for evaluating on Ubuntu Linux.","label":"none"}
-{"text":"Give me a checklist for evaluating in a project folder.","label":"none"}
-{"text":"Give me a checklist for evaluating in a temporary test folder.","label":"none"}
-{"text":"Give me a checklist for evaluating for a Rust project.","label":"none"}
-{"text":"Give me a checklist for evaluating for a Python project.","label":"none"}
-{"text":"Give me a checklist for evaluating without changing existing files.","label":"none"}
-{"text":"Give me a checklist for evaluating and report the result.","label":"none"}
-{"text":"Give me a checklist for evaluating with a dry run first.","label":"none"}
-{"text":"Give me a checklist for evaluating while preserving timestamps.","label":"none"}
-{"text":"Give me a checklist for evaluating using relative paths.","label":"none"}
-{"text":"Give me a checklist for evaluating with an explicit confirmation.","label":"none"}
-{"text":"Why might on Windows 11 fail?","label":"none"}
-{"text":"Why might on Windows 10 fail?","label":"none"}
-{"text":"Why might on Fedora Linux fail?","label":"none"}
-{"text":"Why might on Ubuntu Linux fail?","label":"none"}
-{"text":"Why might in a project folder fail?","label":"none"}
-{"text":"Why might in a temporary test folder fail?","label":"none"}
-{"text":"Why might for a Rust project fail?","label":"none"}
-{"text":"Why might for a Python project fail?","label":"none"}
-{"text":"Why might without changing existing files fail?","label":"none"}
-{"text":"Why might and report the result fail?","label":"none"}
-{"text":"Why might with a dry run first fail?","label":"none"}
-{"text":"Why might while preserving timestamps fail?","label":"none"}
-{"text":"Why might using relative paths fail?","label":"none"}
-{"text":"Why might with an explicit confirmation fail?","label":"none"}
-{"text":"Describe the purpose of on Windows 11.","label":"none"}
-{"text":"Describe the purpose of on Windows 10.","label":"none"}
-{"text":"Describe the purpose of on Fedora Linux.","label":"none"}
-{"text":"Describe the purpose of on Ubuntu Linux.","label":"none"}
-{"text":"Describe the purpose of in a project folder.","label":"none"}
-{"text":"Describe the purpose of in a temporary test folder.","label":"none"}
-{"text":"Describe the purpose of for a Rust project.","label":"none"}
-{"text":"Describe the purpose of for a Python project.","label":"none"}
-{"text":"Describe the purpose of without changing existing files.","label":"none"}
-{"text":"Describe the purpose of and report the result.","label":"none"}
-{"text":"Describe the purpose of with a dry run first.","label":"none"}
-{"text":"Describe the purpose of while preserving timestamps.","label":"none"}
-{"text":"Describe the purpose of using relative paths.","label":"none"}
-{"text":"Describe the purpose of with an explicit confirmation.","label":"none"}
-{"text":"Summarize the differences between on Windows 11.","label":"none"}
-{"text":"Summarize the differences between on Windows 10.","label":"none"}
-{"text":"Read on Windows 11 and summarize it.","label":"read"}
-{"text":"Read on Windows 10 and summarize it.","label":"read"}
-{"text":"Read on Fedora Linux and summarize it.","label":"read"}
-{"text":"Read on Ubuntu Linux and summarize it.","label":"read"}
-{"text":"Read in a project folder and summarize it.","label":"read"}
-{"text":"Read in a temporary test folder and summarize it.","label":"read"}
-{"text":"Read for a Rust project and summarize it.","label":"read"}
-{"text":"Read for a Python project and summarize it.","label":"read"}
-{"text":"Read without changing existing files and summarize it.","label":"read"}
-{"text":"Read and report the result and summarize it.","label":"read"}
-{"text":"Read with a dry run first and summarize it.","label":"read"}
-{"text":"Read while preserving timestamps and summarize it.","label":"read"}
-{"text":"Read using relative paths and summarize it.","label":"read"}
-{"text":"Read with an explicit confirmation and summarize it.","label":"read"}
-{"text":"List the files under on Windows 11.","label":"read"}
-{"text":"List the files under on Windows 10.","label":"read"}
-{"text":"List the files under on Fedora Linux.","label":"read"}
-{"text":"List the files under on Ubuntu Linux.","label":"read"}
-{"text":"List the files under in a project folder.","label":"read"}
-{"text":"List the files under in a temporary test folder.","label":"read"}
-{"text":"List the files under for a Rust project.","label":"read"}
-{"text":"List the files under for a Python project.","label":"read"}
-{"text":"List the files under without changing existing files.","label":"read"}
-{"text":"List the files under and report the result.","label":"read"}
-{"text":"List the files under with a dry run first.","label":"read"}
-{"text":"List the files under while preserving timestamps.","label":"read"}
-{"text":"List the files under using relative paths.","label":"read"}
-{"text":"List the files under with an explicit confirmation.","label":"read"}
-{"text":"Search the workspace for on Windows 11.","label":"read"}
-{"text":"Search the workspace for on Windows 10.","label":"read"}
-{"text":"Search the workspace for on Fedora Linux.","label":"read"}
-{"text":"Search the workspace for on Ubuntu Linux.","label":"read"}
-{"text":"Search the workspace for in a project folder.","label":"read"}
-{"text":"Search the workspace for in a temporary test folder.","label":"read"}
-{"text":"Search the workspace for for a Rust project.","label":"read"}
-{"text":"Search the workspace for for a Python project.","label":"read"}
-{"text":"Search the workspace for without changing existing files.","label":"read"}
-{"text":"Search the workspace for and report the result.","label":"read"}
-{"text":"Search the workspace for with a dry run first.","label":"read"}
-{"text":"Search the workspace for while preserving timestamps.","label":"read"}
-{"text":"Search the workspace for using relative paths.","label":"read"}
-{"text":"Search the workspace for with an explicit confirmation.","label":"read"}
-{"text":"Inspect on Windows 11 and identify the relevant code.","label":"read"}
-{"text":"Inspect on Windows 10 and identify the relevant code.","label":"read"}
-{"text":"Inspect on Fedora Linux and identify the relevant code.","label":"read"}
-{"text":"Inspect on Ubuntu Linux and identify the relevant code.","label":"read"}
-{"text":"Inspect in a project folder and identify the relevant code.","label":"read"}
-{"text":"Inspect in a temporary test folder and identify the relevant code.","label":"read"}
-{"text":"Inspect for a Rust project and identify the relevant code.","label":"read"}
-{"text":"Inspect for a Python project and identify the relevant code.","label":"read"}
-{"text":"Inspect without changing existing files and identify the relevant code.","label":"read"}
-{"text":"Inspect and report the result and identify the relevant code.","label":"read"}
-{"text":"Inspect with a dry run first and identify the relevant code.","label":"read"}
-{"text":"Inspect while preserving timestamps and identify the relevant code.","label":"read"}
-{"text":"Inspect using relative paths and identify the relevant code.","label":"read"}
-{"text":"Inspect with an explicit confirmation and identify the relevant code.","label":"read"}
-{"text":"Find references to on Windows 11 in the project.","label":"read"}
-{"text":"Find references to on Windows 10 in the project.","label":"read"}
-{"text":"Find references to on Fedora Linux in the project.","label":"read"}
-{"text":"Find references to on Ubuntu Linux in the project.","label":"read"}
-{"text":"Find references to in a project folder in the project.","label":"read"}
-{"text":"Find references to in a temporary test folder in the project.","label":"read"}
-{"text":"Find references to for a Rust project in the project.","label":"read"}
-{"text":"Find references to for a Python project in the project.","label":"read"}
-{"text":"Find references to without changing existing files in the project.","label":"read"}
-{"text":"Find references to and report the result in the project.","label":"read"}
-{"text":"Find references to with a dry run first in the project.","label":"read"}
-{"text":"Find references to while preserving timestamps in the project.","label":"read"}
-{"text":"Find references to using relative paths in the project.","label":"read"}
-{"text":"Find references to with an explicit confirmation in the project.","label":"read"}
-{"text":"Show the contents of on Windows 11.","label":"read"}
-{"text":"Show the contents of on Windows 10.","label":"read"}
-{"text":"Show the contents of on Fedora Linux.","label":"read"}
-{"text":"Show the contents of on Ubuntu Linux.","label":"read"}
-{"text":"Show the contents of in a project folder.","label":"read"}
-{"text":"Show the contents of in a temporary test folder.","label":"read"}
-{"text":"Show the contents of for a Rust project.","label":"read"}
-{"text":"Show the contents of for a Python project.","label":"read"}
-{"text":"Show the contents of without changing existing files.","label":"read"}
-{"text":"Show the contents of and report the result.","label":"read"}
-{"text":"Show the contents of with a dry run first.","label":"read"}
-{"text":"Show the contents of while preserving timestamps.","label":"read"}
-{"text":"Show the contents of using relative paths.","label":"read"}
-{"text":"Show the contents of with an explicit confirmation.","label":"read"}
-{"text":"Review on Windows 11 and report issues only.","label":"read"}
-{"text":"Review on Windows 10 and report issues only.","label":"read"}
-{"text":"Review on Fedora Linux and report issues only.","label":"read"}
-{"text":"Review on Ubuntu Linux and report issues only.","label":"read"}
-{"text":"Review in a project folder and report issues only.","label":"read"}
-{"text":"Review in a temporary test folder and report issues only.","label":"read"}
-{"text":"Review for a Rust project and report issues only.","label":"read"}
-{"text":"Review for a Python project and report issues only.","label":"read"}
-{"text":"Review without changing existing files and report issues only.","label":"read"}
-{"text":"Review and report the result and report issues only.","label":"read"}
-{"text":"Review with a dry run first and report issues only.","label":"read"}
-{"text":"Review while preserving timestamps and report issues only.","label":"read"}
-{"text":"Review using relative paths and report issues only.","label":"read"}
-{"text":"Review with an explicit confirmation and report issues only.","label":"read"}
-{"text":"Check which files mention on Windows 11.","label":"read"}
-{"text":"Check which files mention on Windows 10.","label":"read"}
-{"text":"Create on Windows 11 with the supplied content.","label":"write"}
-{"text":"Create on Windows 10 with the supplied content.","label":"write"}
-{"text":"Create on Fedora Linux with the supplied content.","label":"write"}
-{"text":"Create on Ubuntu Linux with the supplied content.","label":"write"}
-{"text":"Create in a project folder with the supplied content.","label":"write"}
-{"text":"Create in a temporary test folder with the supplied content.","label":"write"}
-{"text":"Create for a Rust project with the supplied content.","label":"write"}
-{"text":"Create for a Python project with the supplied content.","label":"write"}
-{"text":"Create without changing existing files with the supplied content.","label":"write"}
-{"text":"Create and report the result with the supplied content.","label":"write"}
-{"text":"Create with a dry run first with the supplied content.","label":"write"}
-{"text":"Create while preserving timestamps with the supplied content.","label":"write"}
-{"text":"Create using relative paths with the supplied content.","label":"write"}
-{"text":"Create with an explicit confirmation with the supplied content.","label":"write"}
-{"text":"Update on Windows 11 to match this specification.","label":"write"}
-{"text":"Update on Windows 10 to match this specification.","label":"write"}
-{"text":"Update on Fedora Linux to match this specification.","label":"write"}
-{"text":"Update on Ubuntu Linux to match this specification.","label":"write"}
-{"text":"Update in a project folder to match this specification.","label":"write"}
-{"text":"Update in a temporary test folder to match this specification.","label":"write"}
-{"text":"Update for a Rust project to match this specification.","label":"write"}
-{"text":"Update for a Python project to match this specification.","label":"write"}
-{"text":"Update without changing existing files to match this specification.","label":"write"}
-{"text":"Update and report the result to match this specification.","label":"write"}
-{"text":"Update with a dry run first to match this specification.","label":"write"}
-{"text":"Update while preserving timestamps to match this specification.","label":"write"}
-{"text":"Update using relative paths to match this specification.","label":"write"}
-{"text":"Update with an explicit confirmation to match this specification.","label":"write"}
-{"text":"Fix the typo in on Windows 11 and preserve the rest.","label":"write"}
-{"text":"Fix the typo in on Windows 10 and preserve the rest.","label":"write"}
-{"text":"Fix the typo in on Fedora Linux and preserve the rest.","label":"write"}
-{"text":"Fix the typo in on Ubuntu Linux and preserve the rest.","label":"write"}
-{"text":"Fix the typo in in a project folder and preserve the rest.","label":"write"}
-{"text":"Fix the typo in in a temporary test folder and preserve the rest.","label":"write"}
-{"text":"Fix the typo in for a Rust project and preserve the rest.","label":"write"}
-{"text":"Fix the typo in for a Python project and preserve the rest.","label":"write"}
-{"text":"Fix the typo in without changing existing files and preserve the rest.","label":"write"}
-{"text":"Fix the typo in and report the result and preserve the rest.","label":"write"}
-{"text":"Fix the typo in with a dry run first and preserve the rest.","label":"write"}
-{"text":"Fix the typo in while preserving timestamps and preserve the rest.","label":"write"}
-{"text":"Fix the typo in using relative paths and preserve the rest.","label":"write"}
-{"text":"Fix the typo in with an explicit confirmation and preserve the rest.","label":"write"}
-{"text":"Add a test for on Windows 11.","label":"write"}
-{"text":"Add a test for on Windows 10.","label":"write"}
-{"text":"Add a test for on Fedora Linux.","label":"write"}
-{"text":"Add a test for on Ubuntu Linux.","label":"write"}
-{"text":"Add a test for in a project folder.","label":"write"}
-{"text":"Add a test for in a temporary test folder.","label":"write"}
-{"text":"Add a test for for a Rust project.","label":"write"}
-{"text":"Add a test for for a Python project.","label":"write"}
-{"text":"Add a test for without changing existing files.","label":"write"}
-{"text":"Add a test for and report the result.","label":"write"}
-{"text":"Add a test for with a dry run first.","label":"write"}
-{"text":"Add a test for while preserving timestamps.","label":"write"}
-{"text":"Add a test for using relative paths.","label":"write"}
-{"text":"Add a test for with an explicit confirmation.","label":"write"}
-{"text":"Refactor on Windows 11 without changing behavior.","label":"write"}
-{"text":"Refactor on Windows 10 without changing behavior.","label":"write"}
-{"text":"Refactor on Fedora Linux without changing behavior.","label":"write"}
-{"text":"Refactor on Ubuntu Linux without changing behavior.","label":"write"}
-{"text":"Refactor in a project folder without changing behavior.","label":"write"}
-{"text":"Refactor in a temporary test folder without changing behavior.","label":"write"}
-{"text":"Refactor for a Rust project without changing behavior.","label":"write"}
-{"text":"Refactor for a Python project without changing behavior.","label":"write"}
-{"text":"Refactor without changing existing files without changing behavior.","label":"write"}
-{"text":"Refactor and report the result without changing behavior.","label":"write"}
-{"text":"Refactor with a dry run first without changing behavior.","label":"write"}
-{"text":"Refactor while preserving timestamps without changing behavior.","label":"write"}
-{"text":"Refactor using relative paths without changing behavior.","label":"write"}
-{"text":"Refactor with an explicit confirmation without changing behavior.","label":"write"}
-{"text":"Append this note to on Windows 11.","label":"write"}
-{"text":"Append this note to on Windows 10.","label":"write"}
-{"text":"Append this note to on Fedora Linux.","label":"write"}
-{"text":"Append this note to on Ubuntu Linux.","label":"write"}
-{"text":"Append this note to in a project folder.","label":"write"}
-{"text":"Append this note to in a temporary test folder.","label":"write"}
-{"text":"Append this note to for a Rust project.","label":"write"}
-{"text":"Append this note to for a Python project.","label":"write"}
-{"text":"Append this note to without changing existing files.","label":"write"}
-{"text":"Append this note to and report the result.","label":"write"}
-{"text":"Append this note to with a dry run first.","label":"write"}
-{"text":"Append this note to while preserving timestamps.","label":"write"}
-{"text":"Append this note to using relative paths.","label":"write"}
-{"text":"Append this note to with an explicit confirmation.","label":"write"}
-{"text":"Rename the symbol on Windows 11 throughout the project.","label":"write"}
-{"text":"Rename the symbol on Windows 10 throughout the project.","label":"write"}
-{"text":"Rename the symbol on Fedora Linux throughout the project.","label":"write"}
-{"text":"Rename the symbol on Ubuntu Linux throughout the project.","label":"write"}
-{"text":"Rename the symbol in a project folder throughout the project.","label":"write"}
-{"text":"Rename the symbol in a temporary test folder throughout the project.","label":"write"}
-{"text":"Rename the symbol for a Rust project throughout the project.","label":"write"}
-{"text":"Rename the symbol for a Python project throughout the project.","label":"write"}
-{"text":"Rename the symbol without changing existing files throughout the project.","label":"write"}
-{"text":"Rename the symbol and report the result throughout the project.","label":"write"}
-{"text":"Rename the symbol with a dry run first throughout the project.","label":"write"}
-{"text":"Rename the symbol while preserving timestamps throughout the project.","label":"write"}
-{"text":"Rename the symbol using relative paths throughout the project.","label":"write"}
-{"text":"Rename the symbol with an explicit confirmation throughout the project.","label":"write"}
-{"text":"Generate a configuration file for on Windows 11.","label":"write"}
-{"text":"Generate a configuration file for on Windows 10.","label":"write"}
-{"text":"Run the test suite for on Windows 11.","label":"shell"}
-{"text":"Run the test suite for on Windows 10.","label":"shell"}
-{"text":"Run the test suite for on Fedora Linux.","label":"shell"}
-{"text":"Run the test suite for on Ubuntu Linux.","label":"shell"}
-{"text":"Run the test suite for in a project folder.","label":"shell"}
-{"text":"Run the test suite for in a temporary test folder.","label":"shell"}
-{"text":"Run the test suite for for a Rust project.","label":"shell"}
-{"text":"Run the test suite for for a Python project.","label":"shell"}
-{"text":"Run the test suite for without changing existing files.","label":"shell"}
-{"text":"Run the test suite for and report the result.","label":"shell"}
-{"text":"Run the test suite for with a dry run first.","label":"shell"}
-{"text":"Run the test suite for while preserving timestamps.","label":"shell"}
-{"text":"Run the test suite for using relative paths.","label":"shell"}
-{"text":"Run the test suite for with an explicit confirmation.","label":"shell"}
-{"text":"Build on Windows 11 and report the exit code.","label":"shell"}
-{"text":"Build on Windows 10 and report the exit code.","label":"shell"}
-{"text":"Build on Fedora Linux and report the exit code.","label":"shell"}
-{"text":"Build on Ubuntu Linux and report the exit code.","label":"shell"}
-{"text":"Build in a project folder and report the exit code.","label":"shell"}
-{"text":"Build in a temporary test folder and report the exit code.","label":"shell"}
-{"text":"Build for a Rust project and report the exit code.","label":"shell"}
-{"text":"Build for a Python project and report the exit code.","label":"shell"}
-{"text":"Build without changing existing files and report the exit code.","label":"shell"}
-{"text":"Build and report the result and report the exit code.","label":"shell"}
-{"text":"Build with a dry run first and report the exit code.","label":"shell"}
-{"text":"Build while preserving timestamps and report the exit code.","label":"shell"}
-{"text":"Build using relative paths and report the exit code.","label":"shell"}
-{"text":"Build with an explicit confirmation and report the exit code.","label":"shell"}
-{"text":"Check the installed version of on Windows 11.","label":"shell"}
-{"text":"Check the installed version of on Windows 10.","label":"shell"}
-{"text":"Check the installed version of on Fedora Linux.","label":"shell"}
-{"text":"Check the installed version of on Ubuntu Linux.","label":"shell"}
-{"text":"Check the installed version of in a project folder.","label":"shell"}
-{"text":"Check the installed version of in a temporary test folder.","label":"shell"}
-{"text":"Check the installed version of for a Rust project.","label":"shell"}
-{"text":"Check the installed version of for a Python project.","label":"shell"}
-{"text":"Check the installed version of without changing existing files.","label":"shell"}
-{"text":"Check the installed version of and report the result.","label":"shell"}
-{"text":"Check the installed version of with a dry run first.","label":"shell"}
-{"text":"Check the installed version of while preserving timestamps.","label":"shell"}
-{"text":"Check the installed version of using relative paths.","label":"shell"}
-{"text":"Check the installed version of with an explicit confirmation.","label":"shell"}
-{"text":"Run a read-only diagnostic for on Windows 11.","label":"shell"}
-{"text":"Run a read-only diagnostic for on Windows 10.","label":"shell"}
-{"text":"Run a read-only diagnostic for on Fedora Linux.","label":"shell"}
-{"text":"Run a read-only diagnostic for on Ubuntu Linux.","label":"shell"}
-{"text":"Run a read-only diagnostic for in a project folder.","label":"shell"}
-{"text":"Run a read-only diagnostic for in a temporary test folder.","label":"shell"}
-{"text":"Run a read-only diagnostic for for a Rust project.","label":"shell"}
-{"text":"Run a read-only diagnostic for for a Python project.","label":"shell"}
-{"text":"Run a read-only diagnostic for without changing existing files.","label":"shell"}
-{"text":"Run a read-only diagnostic for and report the result.","label":"shell"}
-{"text":"Run a read-only diagnostic for with a dry run first.","label":"shell"}
-{"text":"Run a read-only diagnostic for while preserving timestamps.","label":"shell"}
-{"text":"Run a read-only diagnostic for using relative paths.","label":"shell"}
-{"text":"Run a read-only diagnostic for with an explicit confirmation.","label":"shell"}
-{"text":"Show the process status for on Windows 11.","label":"shell"}
-{"text":"Show the process status for on Windows 10.","label":"shell"}
-{"text":"Show the process status for on Fedora Linux.","label":"shell"}
-{"text":"Show the process status for on Ubuntu Linux.","label":"shell"}
-{"text":"Show the process status for in a project folder.","label":"shell"}
-{"text":"Show the process status for in a temporary test folder.","label":"shell"}
-{"text":"Show the process status for for a Rust project.","label":"shell"}
-{"text":"Show the process status for for a Python project.","label":"shell"}
-{"text":"Show the process status for without changing existing files.","label":"shell"}
-{"text":"Show the process status for and report the result.","label":"shell"}
-{"text":"Show the process status for with a dry run first.","label":"shell"}
-{"text":"Show the process status for while preserving timestamps.","label":"shell"}
-{"text":"Show the process status for using relative paths.","label":"shell"}
-{"text":"Show the process status for with an explicit confirmation.","label":"shell"}
-{"text":"Verify the checksum of on Windows 11.","label":"shell"}
-{"text":"Verify the checksum of on Windows 10.","label":"shell"}
-{"text":"Verify the checksum of on Fedora Linux.","label":"shell"}
-{"text":"Verify the checksum of on Ubuntu Linux.","label":"shell"}
-{"text":"Verify the checksum of in a project folder.","label":"shell"}
-{"text":"Verify the checksum of in a temporary test folder.","label":"shell"}
-{"text":"Verify the checksum of for a Rust project.","label":"shell"}
-{"text":"Verify the checksum of for a Python project.","label":"shell"}
-{"text":"Verify the checksum of without changing existing files.","label":"shell"}
-{"text":"Verify the checksum of and report the result.","label":"shell"}
-{"text":"Verify the checksum of with a dry run first.","label":"shell"}
-{"text":"Verify the checksum of while preserving timestamps.","label":"shell"}
-{"text":"Verify the checksum of using relative paths.","label":"shell"}
-{"text":"Verify the checksum of with an explicit confirmation.","label":"shell"}
-{"text":"Run the formatter check for on Windows 11.","label":"shell"}
-{"text":"Run the formatter check for on Windows 10.","label":"shell"}
-{"text":"Run the formatter check for on Fedora Linux.","label":"shell"}
-{"text":"Run the formatter check for on Ubuntu Linux.","label":"shell"}
-{"text":"Run the formatter check for in a project folder.","label":"shell"}
-{"text":"Run the formatter check for in a temporary test folder.","label":"shell"}
-{"text":"Run the formatter check for for a Rust project.","label":"shell"}
-{"text":"Run the formatter check for for a Python project.","label":"shell"}
-{"text":"Run the formatter check for without changing existing files.","label":"shell"}
-{"text":"Run the formatter check for and report the result.","label":"shell"}
-{"text":"Run the formatter check for with a dry run first.","label":"shell"}
-{"text":"Run the formatter check for while preserving timestamps.","label":"shell"}
-{"text":"Run the formatter check for using relative paths.","label":"shell"}
-{"text":"Run the formatter check for with an explicit confirmation.","label":"shell"}
-{"text":"Execute the project's lint command for on Windows 11.","label":"shell"}
-{"text":"Execute the project's lint command for on Windows 10.","label":"shell"}
+{"text":"Explain Rust ownership without using tools.","label":"none"}
+{"text":"Explain Git rebase versus merge without using tools.","label":"none"}
+{"text":"Explain HTTP 429 responses without using tools.","label":"none"}
+{"text":"Explain SQLite indexes without using tools.","label":"none"}
+{"text":"Explain UTF-8 decoding without using tools.","label":"none"}
+{"text":"Compare Rust ownership and list the practical trade-offs.","label":"none"}
+{"text":"Compare Git rebase versus merge and list the practical trade-offs.","label":"none"}
+{"text":"Compare HTTP 429 responses and list the practical trade-offs.","label":"none"}
+{"text":"Compare SQLite indexes and list the practical trade-offs.","label":"none"}
+{"text":"Compare UTF-8 decoding and list the practical trade-offs.","label":"none"}
+{"text":"Define Rust ownership for a new developer.","label":"none"}
+{"text":"Define Git rebase versus merge for a new developer.","label":"none"}
+{"text":"Define HTTP 429 responses for a new developer.","label":"none"}
+{"text":"Define SQLite indexes for a new developer.","label":"none"}
+{"text":"Define UTF-8 decoding for a new developer.","label":"none"}
+{"text":"Give five common mistakes involving Rust ownership.","label":"none"}
+{"text":"Give five common mistakes involving Git rebase versus merge.","label":"none"}
+{"text":"Give five common mistakes involving HTTP 429 responses.","label":"none"}
+{"text":"Give five common mistakes involving SQLite indexes.","label":"none"}
+{"text":"Give five common mistakes involving UTF-8 decoding.","label":"none"}
+{"text":"Describe when Rust ownership is useful.","label":"none"}
+{"text":"Describe when Git rebase versus merge is useful.","label":"none"}
+{"text":"Describe when HTTP 429 responses is useful.","label":"none"}
+{"text":"Describe when SQLite indexes is useful.","label":"none"}
+{"text":"Describe when UTF-8 decoding is useful.","label":"none"}
+{"text":"Explain the security implications of Rust ownership.","label":"none"}
+{"text":"Explain the security implications of Git rebase versus merge.","label":"none"}
+{"text":"Explain the security implications of HTTP 429 responses.","label":"none"}
+{"text":"Explain the security implications of SQLite indexes.","label":"none"}
+{"text":"Explain the security implications of UTF-8 decoding.","label":"none"}
+{"text":"Give a test strategy for Rust ownership, without running it.","label":"none"}
+{"text":"Give a test strategy for Git rebase versus merge, without running it.","label":"none"}
+{"text":"Give a test strategy for HTTP 429 responses, without running it.","label":"none"}
+{"text":"Give a test strategy for SQLite indexes, without running it.","label":"none"}
+{"text":"Give a test strategy for UTF-8 decoding, without running it.","label":"none"}
+{"text":"Turn this requirement into acceptance criteria: Rust ownership.","label":"none"}
+{"text":"Turn this requirement into acceptance criteria: Git rebase versus merge.","label":"none"}
+{"text":"Turn this requirement into acceptance criteria: HTTP 429 responses.","label":"none"}
+{"text":"Turn this requirement into acceptance criteria: SQLite indexes.","label":"none"}
+{"text":"Turn this requirement into acceptance criteria: UTF-8 decoding.","label":"none"}
+{"text":"Summarize the lifecycle of Rust ownership.","label":"none"}
+{"text":"Summarize the lifecycle of Git rebase versus merge.","label":"none"}
+{"text":"Summarize the lifecycle of HTTP 429 responses.","label":"none"}
+{"text":"Summarize the lifecycle of SQLite indexes.","label":"none"}
+{"text":"Summarize the lifecycle of UTF-8 decoding.","label":"none"}
+{"text":"What assumptions are often wrong about Rust ownership?","label":"none"}
+{"text":"What assumptions are often wrong about Git rebase versus merge?","label":"none"}
+{"text":"What assumptions are often wrong about HTTP 429 responses?","label":"none"}
+{"text":"What assumptions are often wrong about SQLite indexes?","label":"none"}
+{"text":"What assumptions are often wrong about UTF-8 decoding?","label":"none"}
+{"text":"Explain Rust ownership with a small conceptual example.","label":"none"}
+{"text":"Explain Git rebase versus merge with a small conceptual example.","label":"none"}
+{"text":"Explain HTTP 429 responses with a small conceptual example.","label":"none"}
+{"text":"Explain SQLite indexes with a small conceptual example.","label":"none"}
+{"text":"Explain UTF-8 decoding with a small conceptual example.","label":"none"}
+{"text":"Give a checklist for reviewing Rust ownership.","label":"none"}
+{"text":"Give a checklist for reviewing Git rebase versus merge.","label":"none"}
+{"text":"Give a checklist for reviewing HTTP 429 responses.","label":"none"}
+{"text":"Give a checklist for reviewing SQLite indexes.","label":"none"}
+{"text":"Give a checklist for reviewing UTF-8 decoding.","label":"none"}
+{"text":"What evidence would prove Rust ownership is working?","label":"none"}
+{"text":"What evidence would prove Git rebase versus merge is working?","label":"none"}
+{"text":"What evidence would prove HTTP 429 responses is working?","label":"none"}
+{"text":"What evidence would prove SQLite indexes is working?","label":"none"}
+{"text":"What evidence would prove UTF-8 decoding is working?","label":"none"}
+{"text":"Explain the difference between Rust ownership and its alternatives.","label":"none"}
+{"text":"Explain the difference between Git rebase versus merge and its alternatives.","label":"none"}
+{"text":"Explain the difference between HTTP 429 responses and its alternatives.","label":"none"}
+{"text":"Explain the difference between SQLite indexes and its alternatives.","label":"none"}
+{"text":"Explain the difference between UTF-8 decoding and its alternatives.","label":"none"}
+{"text":"Describe failure modes associated with Rust ownership.","label":"none"}
+{"text":"Describe failure modes associated with Git rebase versus merge.","label":"none"}
+{"text":"Describe failure modes associated with HTTP 429 responses.","label":"none"}
+{"text":"Describe failure modes associated with SQLite indexes.","label":"none"}
+{"text":"Describe failure modes associated with UTF-8 decoding.","label":"none"}
+{"text":"Suggest a learning sequence for Rust ownership.","label":"none"}
+{"text":"Suggest a learning sequence for Git rebase versus merge.","label":"none"}
+{"text":"Suggest a learning sequence for HTTP 429 responses.","label":"none"}
+{"text":"Suggest a learning sequence for SQLite indexes.","label":"none"}
+{"text":"Suggest a learning sequence for UTF-8 decoding.","label":"none"}
+{"text":"Review this design idea conceptually: Rust ownership.","label":"none"}
+{"text":"Review this design idea conceptually: Git rebase versus merge.","label":"none"}
+{"text":"Review this design idea conceptually: HTTP 429 responses.","label":"none"}
+{"text":"Review this design idea conceptually: SQLite indexes.","label":"none"}
+{"text":"Review this design idea conceptually: UTF-8 decoding.","label":"none"}
+{"text":"Estimate the complexity of implementing Rust ownership.","label":"none"}
+{"text":"Estimate the complexity of implementing Git rebase versus merge.","label":"none"}
+{"text":"Estimate the complexity of implementing HTTP 429 responses.","label":"none"}
+{"text":"Estimate the complexity of implementing SQLite indexes.","label":"none"}
+{"text":"Estimate the complexity of implementing UTF-8 decoding.","label":"none"}
+{"text":"Explain how to diagnose Rust ownership in general terms.","label":"none"}
+{"text":"Explain how to diagnose Git rebase versus merge in general terms.","label":"none"}
+{"text":"Explain how to diagnose HTTP 429 responses in general terms.","label":"none"}
+{"text":"Explain how to diagnose SQLite indexes in general terms.","label":"none"}
+{"text":"Explain how to diagnose UTF-8 decoding in general terms.","label":"none"}
+{"text":"Summarize the relevant terminology for Rust ownership.","label":"none"}
+{"text":"Summarize the relevant terminology for Git rebase versus merge.","label":"none"}
+{"text":"Summarize the relevant terminology for HTTP 429 responses.","label":"none"}
+{"text":"Summarize the relevant terminology for SQLite indexes.","label":"none"}
+{"text":"Summarize the relevant terminology for UTF-8 decoding.","label":"none"}
+{"text":"Read Cargo.toml and summarize its purpose.","label":"read"}
+{"text":"Read src/main.rs and summarize its purpose.","label":"read"}
+{"text":"Read src/tools.rs and summarize its purpose.","label":"read"}
+{"text":"Read README.md and summarize its purpose.","label":"read"}
+{"text":"Read localpilot.toml and summarize its purpose.","label":"read"}
+{"text":"Find all references to Cargo.toml in the repository.","label":"read"}
+{"text":"Find all references to src/main.rs in the repository.","label":"read"}
+{"text":"Find all references to src/tools.rs in the repository.","label":"read"}
+{"text":"Find all references to README.md in the repository.","label":"read"}
+{"text":"Find all references to localpilot.toml in the repository.","label":"read"}
+{"text":"List the files in Cargo.toml.","label":"read"}
+{"text":"List the files in src/main.rs.","label":"read"}
+{"text":"List the files in src/tools.rs.","label":"read"}
+{"text":"List the files in README.md.","label":"read"}
+{"text":"List the files in localpilot.toml.","label":"read"}
+{"text":"Inspect Cargo.toml and report the relevant configuration values.","label":"read"}
+{"text":"Inspect src/main.rs and report the relevant configuration values.","label":"read"}
+{"text":"Inspect src/tools.rs and report the relevant configuration values.","label":"read"}
+{"text":"Inspect README.md and report the relevant configuration values.","label":"read"}
+{"text":"Inspect localpilot.toml and report the relevant configuration values.","label":"read"}
+{"text":"Search the workspace for the literal string Cargo.toml.","label":"read"}
+{"text":"Search the workspace for the literal string src/main.rs.","label":"read"}
+{"text":"Search the workspace for the literal string src/tools.rs.","label":"read"}
+{"text":"Search the workspace for the literal string README.md.","label":"read"}
+{"text":"Search the workspace for the literal string localpilot.toml.","label":"read"}
+{"text":"Read Cargo.toml and extract its TODO comments.","label":"read"}
+{"text":"Read src/main.rs and extract its TODO comments.","label":"read"}
+{"text":"Read src/tools.rs and extract its TODO comments.","label":"read"}
+{"text":"Read README.md and extract its TODO comments.","label":"read"}
+{"text":"Read localpilot.toml and extract its TODO comments.","label":"read"}
+{"text":"Find the definition of Cargo.toml in the source tree.","label":"read"}
+{"text":"Find the definition of src/main.rs in the source tree.","label":"read"}
+{"text":"Find the definition of src/tools.rs in the source tree.","label":"read"}
+{"text":"Find the definition of README.md in the source tree.","label":"read"}
+{"text":"Find the definition of localpilot.toml in the source tree.","label":"read"}
+{"text":"Review Cargo.toml for inconsistencies; do not edit it.","label":"read"}
+{"text":"Review src/main.rs for inconsistencies; do not edit it.","label":"read"}
+{"text":"Review src/tools.rs for inconsistencies; do not edit it.","label":"read"}
+{"text":"Review README.md for inconsistencies; do not edit it.","label":"read"}
+{"text":"Review localpilot.toml for inconsistencies; do not edit it.","label":"read"}
+{"text":"Show the first 80 lines of Cargo.toml.","label":"read"}
+{"text":"Show the first 80 lines of src/main.rs.","label":"read"}
+{"text":"Show the first 80 lines of src/tools.rs.","label":"read"}
+{"text":"Show the first 80 lines of README.md.","label":"read"}
+{"text":"Show the first 80 lines of localpilot.toml.","label":"read"}
+{"text":"Compare Cargo.toml with the corresponding lockfile entry.","label":"read"}
+{"text":"Compare src/main.rs with the corresponding lockfile entry.","label":"read"}
+{"text":"Compare src/tools.rs with the corresponding lockfile entry.","label":"read"}
+{"text":"Compare README.md with the corresponding lockfile entry.","label":"read"}
+{"text":"Compare localpilot.toml with the corresponding lockfile entry.","label":"read"}
+{"text":"Find tests that exercise Cargo.toml.","label":"read"}
+{"text":"Find tests that exercise src/main.rs.","label":"read"}
+{"text":"Find tests that exercise src/tools.rs.","label":"read"}
+{"text":"Find tests that exercise README.md.","label":"read"}
+{"text":"Find tests that exercise localpilot.toml.","label":"read"}
+{"text":"Check whether Cargo.toml exists in the workspace.","label":"read"}
+{"text":"Check whether src/main.rs exists in the workspace.","label":"read"}
+{"text":"Check whether src/tools.rs exists in the workspace.","label":"read"}
+{"text":"Check whether README.md exists in the workspace.","label":"read"}
+{"text":"Check whether localpilot.toml exists in the workspace.","label":"read"}
+{"text":"Read Cargo.toml and summarize only the installation section.","label":"read"}
+{"text":"Read src/main.rs and summarize only the installation section.","label":"read"}
+{"text":"Read src/tools.rs and summarize only the installation section.","label":"read"}
+{"text":"Read README.md and summarize only the installation section.","label":"read"}
+{"text":"Read localpilot.toml and summarize only the installation section.","label":"read"}
+{"text":"Find where Cargo.toml is configured.","label":"read"}
+{"text":"Find where src/main.rs is configured.","label":"read"}
+{"text":"Find where src/tools.rs is configured.","label":"read"}
+{"text":"Find where README.md is configured.","label":"read"}
+{"text":"Find where localpilot.toml is configured.","label":"read"}
+{"text":"List files under Cargo.toml without changing them.","label":"read"}
+{"text":"List files under src/main.rs without changing them.","label":"read"}
+{"text":"List files under src/tools.rs without changing them.","label":"read"}
+{"text":"List files under README.md without changing them.","label":"read"}
+{"text":"List files under localpilot.toml without changing them.","label":"read"}
+{"text":"Inspect the current project tree around Cargo.toml.","label":"read"}
+{"text":"Inspect the current project tree around src/main.rs.","label":"read"}
+{"text":"Inspect the current project tree around src/tools.rs.","label":"read"}
+{"text":"Inspect the current project tree around README.md.","label":"read"}
+{"text":"Inspect the current project tree around localpilot.toml.","label":"read"}
+{"text":"Search for the exact identifier Cargo.toml.","label":"read"}
+{"text":"Search for the exact identifier src/main.rs.","label":"read"}
+{"text":"Search for the exact identifier src/tools.rs.","label":"read"}
+{"text":"Search for the exact identifier README.md.","label":"read"}
+{"text":"Search for the exact identifier localpilot.toml.","label":"read"}
+{"text":"Read Cargo.toml and report its size in bytes.","label":"read"}
+{"text":"Read src/main.rs and report its size in bytes.","label":"read"}
+{"text":"Read src/tools.rs and report its size in bytes.","label":"read"}
+{"text":"Read README.md and report its size in bytes.","label":"read"}
+{"text":"Read localpilot.toml and report its size in bytes.","label":"read"}
+{"text":"Find the callers of Cargo.toml.","label":"read"}
+{"text":"Find the callers of src/main.rs.","label":"read"}
+{"text":"Find the callers of src/tools.rs.","label":"read"}
+{"text":"Find the callers of README.md.","label":"read"}
+{"text":"Find the callers of localpilot.toml.","label":"read"}
+{"text":"Extract the headings from Cargo.toml.","label":"read"}
+{"text":"Extract the headings from src/main.rs.","label":"read"}
+{"text":"Extract the headings from src/tools.rs.","label":"read"}
+{"text":"Extract the headings from README.md.","label":"read"}
+{"text":"Extract the headings from localpilot.toml.","label":"read"}
+{"text":"Create Cargo.toml with the exact text supplied in the request.","label":"write"}
+{"text":"Create src/main.rs with the exact text supplied in the request.","label":"write"}
+{"text":"Create src/tools.rs with the exact text supplied in the request.","label":"write"}
+{"text":"Create README.md with the exact text supplied in the request.","label":"write"}
+{"text":"Create localpilot.toml with the exact text supplied in the request.","label":"write"}
+{"text":"Add a unit test for Cargo.toml.","label":"write"}
+{"text":"Add a unit test for src/main.rs.","label":"write"}
+{"text":"Add a unit test for src/tools.rs.","label":"write"}
+{"text":"Add a unit test for README.md.","label":"write"}
+{"text":"Add a unit test for localpilot.toml.","label":"write"}
+{"text":"Update Cargo.toml to match the stated specification.","label":"write"}
+{"text":"Update src/main.rs to match the stated specification.","label":"write"}
+{"text":"Update src/tools.rs to match the stated specification.","label":"write"}
+{"text":"Update README.md to match the stated specification.","label":"write"}
+{"text":"Update localpilot.toml to match the stated specification.","label":"write"}
+{"text":"Fix the documented typo in Cargo.toml and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in src/main.rs and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in src/tools.rs and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in README.md and preserve unrelated lines.","label":"write"}
+{"text":"Fix the documented typo in localpilot.toml and preserve unrelated lines.","label":"write"}
+{"text":"Add a README example for Cargo.toml.","label":"write"}
+{"text":"Add a README example for src/main.rs.","label":"write"}
+{"text":"Add a README example for src/tools.rs.","label":"write"}
+{"text":"Add a README example for README.md.","label":"write"}
+{"text":"Add a README example for localpilot.toml.","label":"write"}
+{"text":"Refactor Cargo.toml without changing its public behavior.","label":"write"}
+{"text":"Refactor src/main.rs without changing its public behavior.","label":"write"}
+{"text":"Refactor src/tools.rs without changing its public behavior.","label":"write"}
+{"text":"Refactor README.md without changing its public behavior.","label":"write"}
+{"text":"Refactor localpilot.toml without changing its public behavior.","label":"write"}
+{"text":"Append the supplied note to Cargo.toml.","label":"write"}
+{"text":"Append the supplied note to src/main.rs.","label":"write"}
+{"text":"Append the supplied note to src/tools.rs.","label":"write"}
+{"text":"Append the supplied note to README.md.","label":"write"}
+{"text":"Append the supplied note to localpilot.toml.","label":"write"}
+{"text":"Replace the obsolete example in Cargo.toml.","label":"write"}
+{"text":"Replace the obsolete example in src/main.rs.","label":"write"}
+{"text":"Replace the obsolete example in src/tools.rs.","label":"write"}
+{"text":"Replace the obsolete example in README.md.","label":"write"}
+{"text":"Replace the obsolete example in localpilot.toml.","label":"write"}
+{"text":"Add input validation for Cargo.toml.","label":"write"}
+{"text":"Add input validation for src/main.rs.","label":"write"}
+{"text":"Add input validation for src/tools.rs.","label":"write"}
+{"text":"Add input validation for README.md.","label":"write"}
+{"text":"Add input validation for localpilot.toml.","label":"write"}
+{"text":"Generate a concise report about Cargo.toml at the requested path.","label":"write"}
+{"text":"Generate a concise report about src/main.rs at the requested path.","label":"write"}
+{"text":"Generate a concise report about src/tools.rs at the requested path.","label":"write"}
+{"text":"Generate a concise report about README.md at the requested path.","label":"write"}
+{"text":"Generate a concise report about localpilot.toml at the requested path.","label":"write"}
+{"text":"Rename the documented symbol Cargo.toml in the specified files.","label":"write"}
+{"text":"Rename the documented symbol src/main.rs in the specified files.","label":"write"}
+{"text":"Rename the documented symbol src/tools.rs in the specified files.","label":"write"}
+{"text":"Rename the documented symbol README.md in the specified files.","label":"write"}
+{"text":"Rename the documented symbol localpilot.toml in the specified files.","label":"write"}
+{"text":"Update the default setting for Cargo.toml.","label":"write"}
+{"text":"Update the default setting for src/main.rs.","label":"write"}
+{"text":"Update the default setting for src/tools.rs.","label":"write"}
+{"text":"Update the default setting for README.md.","label":"write"}
+{"text":"Update the default setting for localpilot.toml.","label":"write"}
+{"text":"Add error handling for Cargo.toml.","label":"write"}
+{"text":"Add error handling for src/main.rs.","label":"write"}
+{"text":"Add error handling for src/tools.rs.","label":"write"}
+{"text":"Add error handling for README.md.","label":"write"}
+{"text":"Add error handling for localpilot.toml.","label":"write"}
+{"text":"Split Cargo.toml into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split src/main.rs into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split src/tools.rs into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split README.md into smaller functions while preserving behavior.","label":"write"}
+{"text":"Split localpilot.toml into smaller functions while preserving behavior.","label":"write"}
+{"text":"Remove the obsolete paragraph from Cargo.toml.","label":"write"}
+{"text":"Remove the obsolete paragraph from src/main.rs.","label":"write"}
+{"text":"Remove the obsolete paragraph from src/tools.rs.","label":"write"}
+{"text":"Remove the obsolete paragraph from README.md.","label":"write"}
+{"text":"Remove the obsolete paragraph from localpilot.toml.","label":"write"}
+{"text":"Create a configuration example for Cargo.toml.","label":"write"}
+{"text":"Create a configuration example for src/main.rs.","label":"write"}
+{"text":"Create a configuration example for src/tools.rs.","label":"write"}
+{"text":"Create a configuration example for README.md.","label":"write"}
+{"text":"Create a configuration example for localpilot.toml.","label":"write"}
+{"text":"Correct the path handling in Cargo.toml.","label":"write"}
+{"text":"Correct the path handling in src/main.rs.","label":"write"}
+{"text":"Correct the path handling in src/tools.rs.","label":"write"}
+{"text":"Correct the path handling in README.md.","label":"write"}
+{"text":"Correct the path handling in localpilot.toml.","label":"write"}
+{"text":"Add a regression test covering Cargo.toml.","label":"write"}
+{"text":"Add a regression test covering src/main.rs.","label":"write"}
+{"text":"Add a regression test covering src/tools.rs.","label":"write"}
+{"text":"Add a regression test covering README.md.","label":"write"}
+{"text":"Add a regression test covering localpilot.toml.","label":"write"}
+{"text":"Update the changelog entry for Cargo.toml.","label":"write"}
+{"text":"Update the changelog entry for src/main.rs.","label":"write"}
+{"text":"Update the changelog entry for src/tools.rs.","label":"write"}
+{"text":"Update the changelog entry for README.md.","label":"write"}
+{"text":"Update the changelog entry for localpilot.toml.","label":"write"}
+{"text":"Save the supplied JSON as Cargo.toml.","label":"write"}
+{"text":"Save the supplied JSON as src/main.rs.","label":"write"}
+{"text":"Save the supplied JSON as src/tools.rs.","label":"write"}
+{"text":"Save the supplied JSON as README.md.","label":"write"}
+{"text":"Save the supplied JSON as localpilot.toml.","label":"write"}
+{"text":"Run `cargo test --release` in the repository root and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in the source directory and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in the test directory and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in the documentation directory and report the exit code.","label":"shell"}
+{"text":"Run `cargo test --release` in the current workspace and report the exit code.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the repository root.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the source directory.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the test directory.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the documentation directory.","label":"shell"}
+{"text":"Run `cargo fmt --all -- --check` in the current workspace.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the repository root.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the source directory.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the test directory.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the documentation directory.","label":"shell"}
+{"text":"Run `cargo clippy --all-targets -- -D warnings` in the current workspace.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the repository root.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the source directory.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the test directory.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the documentation directory.","label":"shell"}
+{"text":"Run `python -m unittest discover` in the current workspace.","label":"shell"}
+{"text":"Run `git status --short` in the repository root.","label":"shell"}
+{"text":"Run `git status --short` in the source directory.","label":"shell"}
+{"text":"Run `git status --short` in the test directory.","label":"shell"}
+{"text":"Run `git status --short` in the documentation directory.","label":"shell"}
+{"text":"Run `git status --short` in the current workspace.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the repository root.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the source directory.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the test directory.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the documentation directory.","label":"shell"}
+{"text":"Run `git log -5 --oneline` in the current workspace.","label":"shell"}
+{"text":"On Windows, run `Get-Process` and report the first five rows for the repository root.","label":"shell"}
+{"text":"On Windows, run `Get-Process` and report the first five rows for the source directory.","label":"shell"}
+{"text":"On Windows, run `Get-Process` and report the first five rows for the test directory.","label":"shell"}
+{"text":"On Windows, run `Get-Process` and report the first five rows for the documentation directory.","label":"shell"}
+{"text":"On Windows, run `Get-Process` and report the first five rows for the current workspace.","label":"shell"}
+{"text":"On Windows, run `Get-Service` and report the status of the repository root.","label":"shell"}
+{"text":"On Windows, run `Get-Service` and report the status of the source directory.","label":"shell"}
+{"text":"On Windows, run `Get-Service` and report the status of the test directory.","label":"shell"}
+{"text":"On Windows, run `Get-Service` and report the status of the documentation directory.","label":"shell"}
+{"text":"On Windows, run `Get-Service` and report the status of the current workspace.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report the result for the repository root.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report the result for the source directory.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report the result for the test directory.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report the result for the documentation directory.","label":"shell"}
+{"text":"On Linux, run `uname -a` and report the result for the current workspace.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the relevant filesystem for the repository root.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the relevant filesystem for the source directory.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the relevant filesystem for the test directory.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the relevant filesystem for the documentation directory.","label":"shell"}
+{"text":"On Linux, run `df -h` and report the relevant filesystem for the current workspace.","label":"shell"}
+{"text":"Run `cargo build --release` in the repository root.","label":"shell"}
+{"text":"Run `cargo build --release` in the source directory.","label":"shell"}
+{"text":"Run `cargo build --release` in the test directory.","label":"shell"}
+{"text":"Run `cargo build --release` in the documentation directory.","label":"shell"}
+{"text":"Run `cargo build --release` in the current workspace.","label":"shell"}
+{"text":"Run `python --version` in the repository root.","label":"shell"}
+{"text":"Run `python --version` in the source directory.","label":"shell"}
+{"text":"Run `python --version` in the test directory.","label":"shell"}
+{"text":"Run `python --version` in the documentation directory.","label":"shell"}
+{"text":"Run `python --version` in the current workspace.","label":"shell"}
+{"text":"Run `rustc --version` in the repository root.","label":"shell"}
+{"text":"Run `rustc --version` in the source directory.","label":"shell"}
+{"text":"Run `rustc --version` in the test directory.","label":"shell"}
+{"text":"Run `rustc --version` in the documentation directory.","label":"shell"}
+{"text":"Run `rustc --version` in the current workspace.","label":"shell"}
+{"text":"On Windows, run `Get-FileHash` for the repository root.","label":"shell"}
+{"text":"On Windows, run `Get-FileHash` for the source directory.","label":"shell"}
+{"text":"On Windows, run `Get-FileHash` for the test directory.","label":"shell"}
+{"text":"On Windows, run `Get-FileHash` for the documentation directory.","label":"shell"}
+{"text":"On Windows, run `Get-FileHash` for the current workspace.","label":"shell"}
+{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the repository root.","label":"shell"}
+{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the source directory.","label":"shell"}
+{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the test directory.","label":"shell"}
+{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the documentation directory.","label":"shell"}
+{"text":"On Linux, run `ps -eo pid,comm --sort=pid` for the current workspace.","label":"shell"}
+{"text":"Check whether TCP port the repository root is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port the source directory is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port the test directory is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port the documentation directory is listening on localhost.","label":"shell"}
+{"text":"Check whether TCP port the current workspace is listening on localhost.","label":"shell"}
+{"text":"Run the project's read-only dependency audit for the repository root.","label":"shell"}
+{"text":"Run the project's read-only dependency audit for the source directory.","label":"shell"}
+{"text":"Run the project's read-only dependency audit for the test directory.","label":"shell"}
+{"text":"Run the project's read-only dependency audit for the documentation directory.","label":"shell"}
+{"text":"Run the project's read-only dependency audit for the current workspace.","label":"shell"}
+{"text":"Validate the JSON syntax of the repository root.","label":"shell"}
+{"text":"Validate the JSON syntax of the source directory.","label":"shell"}
+{"text":"Validate the JSON syntax of the test directory.","label":"shell"}
+{"text":"Validate the JSON syntax of the documentation directory.","label":"shell"}
+{"text":"Validate the JSON syntax of the current workspace.","label":"shell"}
+{"text":"Run the project's focused parser test for the repository root.","label":"shell"}
+{"text":"Run the project's focused parser test for the source directory.","label":"shell"}
+{"text":"Run the project's focused parser test for the test directory.","label":"shell"}
+{"text":"Run the project's focused parser test for the documentation directory.","label":"shell"}
+{"text":"Run the project's focused parser test for the current workspace.","label":"shell"}
+{"text":"Print the current working directory and OS details for the repository root.","label":"shell"}
+{"text":"Print the current working directory and OS details for the source directory.","label":"shell"}
+{"text":"Print the current working directory and OS details for the test directory.","label":"shell"}
+{"text":"Print the current working directory and OS details for the documentation directory.","label":"shell"}
+{"text":"Print the current working directory and OS details for the current workspace.","label":"shell"}
