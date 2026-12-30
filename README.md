@@ -40,16 +40,6 @@ server_args = ["-m", "C:\\models\\your-model.gguf", "-c", "4096", "-t", "4", "--
 
 Keep the server port consistent with `endpoint`. Leave `server_command` unset when starting the server yourself.
 
-## Optional embedding picker
-
-The picker uses an embedding model to suggest skills; it does not generate or execute tool calls.
-
-1. Download one GGUF quantization of [all-MiniLM-L6-v2](https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF). Q4_K_M is about 21 MB; the cited GGUF repository declares Apache-2.0.
-2. Put the GGUF file in `models/picker/` under the LocalPilot folder.
-3. Run `/pick on`.
-
-The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers there and a `.gguf` file is present, LocalPilot starts `llama-server` with `--embeddings`. It uses `server_command`, an executable in `engine/`, or `llama-server` on `PATH`. You can override the endpoint with `picker_endpoint` in `localpilot.toml`. Picker suggestions are advisory; you decide whether to load a skill.
-
 ## Commands
 
 | Command | Purpose |
@@ -88,13 +78,23 @@ The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers 
 
 Keyboard: **Alt+Enter** inserts a new line; **Tab** completes slash commands.
 
+## Optional embedding picker
+
+The picker uses an embedding model to suggest skills; it does not generate or execute tool calls.
+
+1. Download one GGUF quantization of [all-MiniLM-L6-v2](https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF). Q4_K_M is about 21 MB; the cited GGUF repository declares Apache-2.0.
+2. Put the GGUF file in `models/picker/` under the LocalPilot folder.
+3. Run `/pick on`.
+
+The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers there and a `.gguf` file is present, LocalPilot starts `llama-server` with `--embeddings`. It uses `server_command`, an executable in `engine/`, or `llama-server` on `PATH`. You can override the endpoint with `picker_endpoint` in `localpilot.toml`. Picker suggestions are advisory; you decide whether to load a skill.
+
 ## Data and privacy
 
 - Sessions, messages, memory, and notes are stored in the local SQLite database at `localpilot-data/localpilot.sqlite3`.
 - Decision records are stored locally in `localpilot-data/decisions.jsonl`; `/record off` stops this logging. Recorded text is redacted and clipped.
 - The default endpoint is localhost. If you configure a remote endpoint, conversation and tool context is sent to that endpoint. Switching to a non-local named profile asks for confirmation and sends the whole conversation, memory, skills, file contents, and command output to that provider. API keys are read from environment variables.
 
-## Build and test
+## Build from source
 
 Install a stable Rust toolchain. From the repository root:
 
