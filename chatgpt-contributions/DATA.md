@@ -88,7 +88,7 @@ The examples are template-derived. Do not randomly split individual rows: that w
 
 - Source: [Berkeley leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html), [Gorilla repository](https://github.com/ShishirPatil/gorilla), and [BFCL v4 dataset inventory](https://github.com/google-deepmind/gbench/blob/main/docs/evals/bfcl.md).
 - License: Apache 2.0 in the upstream repository.
-- Size: BFCL v4 is reported as 5,106 evaluation entries in benchmark documentation; a stable raw-file byte-size was not stated in the upstream README.
+- Size: BFCL v4 is reported as 5,106 evaluation entries in benchmark documentation; a stable raw-file byte-size was not stated in the upstream README. LocalPilot's calibration script downloads only selected BFCL fixture subsets, not the full v4 inventory.
 - Construction/checking: benchmark-maintained function-call tasks cover multiple calling patterns, including multi-turn and multi-step cases; evaluation uses expected tool-call structure/results.
 - Fit: **strong for held-out evaluation**, not training. Keep it separate from fine-tuning data to avoid benchmark leakage.
 
