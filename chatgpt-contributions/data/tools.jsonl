@@ -208,3 +208,33 @@
 {"text":"Explain this PC maintenance question without using tools (case 58): Why should I keep backups?","tool":"none","arguments":{}}
 {"text":"Explain this PC maintenance question without using tools (case 59): What is a symbolic link?","tool":"none","arguments":{}}
 {"text":"Explain this PC maintenance question without using tools (case 60): How does a local model server work?","tool":"none","arguments":{}}
+{"text":"Enable the read tools so you can inspect the configuration before answering.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write tools so you can create the requested documentation file.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the shell tools so you can run the test suite after the code change.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Please request access to the read group before searching the repository.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Request the write group; the next step is to update the changelog.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Request the shell group; I explicitly asked you to run cargo test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable read access to list and inspect the project files.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable write access to save the generated report.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable shell access to check the installed Rust toolchain.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Before inspecting source files, enable the read group.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Before creating the requested file, enable the write group.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Before running the formatter, enable the shell group.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Ask for the read group to locate the configuration key.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Ask for the write group to patch the README.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Ask for the shell group to run a read-only system diagnostic.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Turn on the read tool group for this message.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Turn on the write tool group for this message.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Turn on the shell tool group for this message.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make the read group available so you can find the failing test.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make the write group available so you can add a unit test.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make the shell group available so you can execute the focused test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Request read tools to inspect Cargo.toml and Cargo.lock.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Request write tools to update docs/setup.md.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Request shell tools to run cargo fmt --check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable the read group to search for the deprecated function.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write group to replace the obsolete example.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the shell group to check the Git working tree.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Ask for read access before reviewing the project tree.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Ask for write access before saving the audit summary.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Ask for shell access before invoking the compiler.","tool":"enable_tools","arguments":{"groups":["shell"]}}
