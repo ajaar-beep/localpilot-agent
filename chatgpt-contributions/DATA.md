@@ -129,7 +129,7 @@ The original starter examples were template-derived. The revised `tools.jsonl` n
 ```bash
 python -m pip install datasets
 python chatgpt-contributions/data/fetch_public.py --self-test
-python chatgpt-contributions/fetch_public.py --source shell-safety --limit 100
+python chatgpt-contributions/data/fetch_public.py --source shell-safety --limit 100
 python chatgpt-contributions/fetch_public.py --source all --tool-map tool-map.json
 ```
 
