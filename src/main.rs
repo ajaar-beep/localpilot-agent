@@ -278,3 +278,4 @@ include!("tests.rs");
 include!("tests08.rs");
 include!("tests09.rs");
 include!("tests10.rs");
+include!("tests11.rs");

@@ -5,6 +5,23 @@ trait Host {
     fn tick(&mut self) -> Result<bool>;
 }
 struct RunOut { stdout: Vec<u8>, stderr: Vec<u8>, code: Option<i32>, ms: u128, status: &'static str, truncated: bool, leftover_killed: bool }
+/// The first and last part of one output stream. Errors are usually at the end.
+#[derive(Default)]
+struct Capture { head: Vec<u8>, tail: std::collections::VecDeque<u8>, omitted: usize }
+impl Capture {
+    fn push(&mut self, bytes: &[u8]) {
+        let n = bytes.len().min((MAX_TOOL_OUTPUT / 2).saturating_sub(self.head.len()));
+        self.head.extend_from_slice(&bytes[..n]);
+        self.tail.extend(&bytes[n..]);
+        let extra = self.tail.len().saturating_sub(MAX_TOOL_OUTPUT / 2);
+        self.tail.drain(..extra); self.omitted += extra;
+    }
+    fn finish(self) -> Vec<u8> {
+        let mut out = self.head;
+        if self.omitted > 0 { out.extend_from_slice(format!("\n...[{} bytes left out]...\n", self.omitted).as_bytes()); }
+        out.extend(self.tail); out
+    }
+}
 enum PipeEvent { Data(&'static str, Vec<u8>), Closed }
 fn spawn_reader<R: Read + Send + 'static>(mut reader: R, stream: &'static str, tx: mpsc::Sender<PipeEvent>) {
     thread::spawn(move || { let mut buf = [0u8; 4096]; loop { match reader.read(&mut buf) { Ok(0) | Err(_) => break, Ok(n) => { if tx.send(PipeEvent::Data(stream, buf[..n].to_vec())).is_err() { return; } } } } let _ = tx.send(PipeEvent::Closed); });
@@ -18,18 +35,19 @@ fn run_group(mut cmd: Command, timeout: Duration, host: &mut dyn Host) -> Result
     let se = child.inner().stderr.take().ok_or_else(|| anyhow!("Missing stderr pipe"))?;
     let (tx, rx) = mpsc::channel(); spawn_reader(so, "stdout", tx.clone()); spawn_reader(se, "stderr", tx);
     let start = Instant::now();
-    let (mut stdout, mut stderr, mut kept, mut closed, mut truncated) = (Vec::new(), Vec::new(), 0usize, 0u8, false);
+    let (mut stdout, mut stderr, mut shown, mut closed) = (Capture::default(), Capture::default(), 0usize, 0u8);
     let mut outcome = "completed"; let mut exit: Option<Option<i32>> = None; let mut exited_at = start; let mut leftover_killed = false;
-    let absorb = |ev: PipeEvent, host: &mut dyn Host, stdout: &mut Vec<u8>, stderr: &mut Vec<u8>, kept: &mut usize, closed: &mut u8, truncated: &mut bool| match ev {
+    let absorb = |ev: PipeEvent, host: &mut dyn Host, stdout: &mut Capture, stderr: &mut Capture, shown: &mut usize, closed: &mut u8| match ev {
         PipeEvent::Closed => *closed += 1,
         PipeEvent::Data(s, b) => {
-            let n = b.len().min(MAX_TOOL_OUTPUT.saturating_sub(*kept)); *kept += n;
-            if n < b.len() { *truncated = true; }
-            if n > 0 { if s == "stdout" { stdout.extend_from_slice(&b[..n]); } else { stderr.extend_from_slice(&b[..n]); } host.data(s, &b[..n]); }
+            if s == "stdout" { stdout.push(&b); } else { stderr.push(&b); }
+            // The live view stops after a while; the capture goes on.
+            let n = b.len().min(MAX_TOOL_OUTPUT.saturating_sub(*shown)); *shown += n;
+            if n > 0 { host.data(s, &b[..n]); }
         }
     };
     loop {
-        while let Ok(ev) = rx.try_recv() { absorb(ev, host, &mut stdout, &mut stderr, &mut kept, &mut closed, &mut truncated); }
+        while let Ok(ev) = rx.try_recv() { absorb(ev, host, &mut stdout, &mut stderr, &mut shown, &mut closed); }
         if outcome == "completed" {
             if host.tick()? { outcome = "cancelled"; let _ = child.kill(); }
             else if start.elapsed() > timeout { outcome = "timed_out"; let _ = child.kill(); }
@@ -41,8 +59,9 @@ fn run_group(mut cmd: Command, timeout: Duration, host: &mut dyn Host) -> Result
         thread::sleep(Duration::from_millis(15));
     }
     thread::sleep(Duration::from_millis(30));
-    while let Ok(ev) = rx.try_recv() { absorb(ev, host, &mut stdout, &mut stderr, &mut kept, &mut closed, &mut truncated); }
-    Ok(RunOut { stdout, stderr, code: exit.flatten(), ms: start.elapsed().as_millis(), status: outcome, truncated, leftover_killed })
+    while let Ok(ev) = rx.try_recv() { absorb(ev, host, &mut stdout, &mut stderr, &mut shown, &mut closed); }
+    let truncated = stdout.omitted + stderr.omitted > 0;
+    Ok(RunOut { stdout: stdout.finish(), stderr: stderr.finish(), code: exit.flatten(), ms: start.elapsed().as_millis(), status: outcome, truncated, leftover_killed })
 }
 fn powershell_command(command: &str) -> Result<Command> {
     #[cfg(windows)] { let mut c = Command::new("powershell.exe"); c.args(["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", command]); Ok(c) }
