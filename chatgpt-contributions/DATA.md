@@ -195,14 +195,14 @@ PowerShell-specific candidates not imported:
 
 - Licence: CC BY 4.0 on the card; the dataset is gated and requires accepting the upstream access conditions.
 - Size: 60,000 samples.
-- Construction: APIGen automated data-generation pipeline; the card describes verifiable function-calling data.
-- Fit: **moderate** for structured calls after explicit mapping. Not fetched or inspected at row level because access returned HTTP 401 without acceptance/authentication. The script supports an opt-in attempt, but conversion remains unverified until a user with access runs it.
+- Construction: APIGen automated data-generation pipeline; the card describes three-stage verification (format, function execution, semantic verification). The dataset stores `query`, `tools`, and `answers` as JSON-encoded strings.
+- Fit: **moderate** for structured calls after explicit mapping. This is a general APIGen function-calling dataset, not a FunctionGemma-specific training set; check template and tool-schema compatibility separately. Not fetched or inspected at row level because access returned HTTP 401 without acceptance/authentication. The script supports an opt-in attempt, but conversion remains unverified until a user with access runs it.
 
 ### Clarification and "ask first"
 
 **NoisyToolBench / Learning to Ask** — [paper](https://arxiv.org/abs/2409.00557), [source repository](https://github.com/Mysterchan/learning_to_ask), [data directory](https://github.com/Mysterchan/learning_to_ask/tree/main/data/test%20instruction).
 
-- Licence: Apache 2.0 for the repository.
+- Licence: Apache 2.0 for the repository; the examples derive from ToolBench, so check its upstream terms before redistribution.
 - Size: 200 modified ToolBench instructions; the repository contains four test-instruction JSON files and model evaluation outputs.
 - Construction: intentionally ambiguous instructions paired with expected clarifying questions, user responses, and correct API calls.
 - Fit: **strong for held-out clarification evaluation**, but it is benchmark test material. It is not imported or used for training. Its API schemas are not LocalPilot's.
