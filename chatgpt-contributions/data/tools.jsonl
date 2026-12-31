@@ -58,36 +58,36 @@
 {"text":"Continue src/main.rs from byte 640 and keep the text exact.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
 {"text":"Read src/tools.rs starting at byte 640.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
 {"text":"Finish this configuration read by returning localpilot.toml from byte 640.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
-{"text":"Add a retrieval review checklist to docs/retrieval-review.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
-{"text":"Save the release steps in notes/release-checklist.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
-{"text":"Put the minimal agent settings example in examples/minimal.toml.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
-{"text":"Document safe chunk boundaries in docs/chunking.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
-{"text":"Create a pending test summary at reports/test-summary.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
-{"text":"Store this request example as JSON in examples/request.json.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
-{"text":"Record the adapter contract in design/adapter-interface.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
-{"text":"Add the secret-handling checklist to docs/privacy-checklist.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
-{"text":"Explain the approval boundary in docs/approval.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
-{"text":"Place the small YAML fixture at tests/fixtures/sample.yml.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
-{"text":"Write down the benchmark metrics in notes/benchmark-plan.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
-{"text":"Add the sample ignore patterns to examples/ignore.txt.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
-{"text":"Create the platform headings in docs/platform-matrix.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
-{"text":"Save the example tool invocation in examples/tool-request.json.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
-{"text":"Add connection troubleshooting guidance to docs/troubleshooting-connection.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
-{"text":"Document the JSONL record format in data/schema-notes.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
-{"text":"Put the two review agenda items in notes/meeting-points.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
-{"text":"Add an overview page for the example fixtures.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
-{"text":"Describe repeated-call detection in docs/loop-guard.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
-{"text":"Create a coverage note with a pending status.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
-{"text":"Save the harmless environment example as examples/sample.env.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the next action and its dependency. Fixture 21."}}
-{"text":"Add the test report skeleton under templates/test-report.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
-{"text":"Explain the inference deadline policy in docs/model-timeouts.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the next action and its dependency. Fixture 23."}}
-{"text":"Document byte-exact file reads in docs/exact-reads.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the next action and its dependency. Fixture 24."}}
-{"text":"Save the minimal Rust program in examples/hello.rs.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the next action and its dependency. Fixture 25."}}
-{"text":"Add the local-by-default telemetry note to docs/telemetry.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"undefined Fixture 26."}}
-{"text":"Record compatibility checks for the next migration.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"undefined Fixture 27."}}
-{"text":"Create the dataset review checklist in data/review.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"undefined Fixture 28."}}
-{"text":"Document ANSI control-sequence handling in docs/terminal-output.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"undefined Fixture 29."}}
-{"text":"Add a Markdown formatting example under examples/formatting.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"undefined Fixture 30."}}
+{"text":"Create or replace docs/retrieval-review.md with this exact UTF-8 content: \"Checklist: verify corpus scope; confirm redaction; measure retrieval recall; record latency and peak RAM.\"","tool":"workspace_write","arguments":{"path":"docs/retrieval-review.md","content":"Checklist: verify corpus scope; confirm redaction; measure retrieval recall; record latency and peak RAM."}}
+{"text":"Create or replace notes/release-checklist.md with this exact UTF-8 content: \"Release steps: inspect changes; run tests; verify CI; publish the tagged release.\"","tool":"workspace_write","arguments":{"path":"notes/release-checklist.md","content":"Release steps: inspect changes; run tests; verify CI; publish the tagged release."}}
+{"text":"Create or replace examples/minimal.toml with this exact UTF-8 content: \"[server]\\nbase_url = \\\"http://127.0.0.1:8080/v1\\\"\\nmodel = \\\"local-model\\\"\"","tool":"workspace_write","arguments":{"path":"examples/minimal.toml","content":"[server]\nbase_url = \"http://127.0.0.1:8080/v1\"\nmodel = \"local-model\""}}
+{"text":"Create or replace docs/chunking.md with this exact UTF-8 content: \"Keep UTF-8 boundaries intact; preserve parent provenance; record omitted bytes and lines.\"","tool":"workspace_write","arguments":{"path":"docs/chunking.md","content":"Keep UTF-8 boundaries intact; preserve parent provenance; record omitted bytes and lines."}}
+{"text":"Create or replace reports/test-summary.md with this exact UTF-8 content: \"Status: pending\\nTests: not yet run\"","tool":"workspace_write","arguments":{"path":"reports/test-summary.md","content":"Status: pending\nTests: not yet run"}}
+{"text":"Create or replace examples/request.json with this exact UTF-8 content: \"{\\\"tool\\\":\\\"workspace_read\\\",\\\"arguments\\\":{\\\"path\\\":\\\"README.md\\\",\\\"offset\\\":0}}\"","tool":"workspace_write","arguments":{"path":"examples/request.json","content":"{\"tool\":\"workspace_read\",\"arguments\":{\"path\":\"README.md\",\"offset\":0}}"}}
+{"text":"Create or replace design/adapter-interface.md with this exact UTF-8 content: \"Adapter contract: accept JSONL requests; emit one JSONL response per request; report errors on stderr.\"","tool":"workspace_write","arguments":{"path":"design/adapter-interface.md","content":"Adapter contract: accept JSONL requests; emit one JSONL response per request; report errors on stderr."}}
+{"text":"Create or replace docs/privacy-checklist.md with this exact UTF-8 content: \"Privacy checklist: redact secrets before remote transmission; never log credentials; minimize retained data.\"","tool":"workspace_write","arguments":{"path":"docs/privacy-checklist.md","content":"Privacy checklist: redact secrets before remote transmission; never log credentials; minimize retained data."}}
+{"text":"Create or replace docs/approval.md with this exact UTF-8 content: \"Approval boundary: validate arguments before prompting; show the exact operation; execute only after approval.\"","tool":"workspace_write","arguments":{"path":"docs/approval.md","content":"Approval boundary: validate arguments before prompting; show the exact operation; execute only after approval."}}
+{"text":"Create or replace tests/fixtures/sample.yml with this exact UTF-8 content: \"name: sample\\nstatus: pending\"","tool":"workspace_write","arguments":{"path":"tests/fixtures/sample.yml","content":"name: sample\nstatus: pending"}}
+{"text":"Create or replace notes/benchmark-plan.md with this exact UTF-8 content: \"Metrics: accuracy, recall, latency, peak RAM, and failure rate.\"","tool":"workspace_write","arguments":{"path":"notes/benchmark-plan.md","content":"Metrics: accuracy, recall, latency, peak RAM, and failure rate."}}
+{"text":"Create or replace examples/ignore.txt with this exact UTF-8 content: \"*.gguf\\n.env\\nsecrets/\"","tool":"workspace_write","arguments":{"path":"examples/ignore.txt","content":"*.gguf\n.env\nsecrets/"}}
+{"text":"Create or replace docs/platform-matrix.md with this exact UTF-8 content: \"# Platform matrix\\n\\n## Windows\\n\\n## Linux\\n\\n## OpenBSD\"","tool":"workspace_write","arguments":{"path":"docs/platform-matrix.md","content":"# Platform matrix\n\n## Windows\n\n## Linux\n\n## OpenBSD"}}
+{"text":"Create or replace examples/tool-request.json with this exact UTF-8 content: \"{\\\"name\\\":\\\"workspace_search\\\",\\\"arguments\\\":{\\\"query\\\":\\\"approval\\\"}}\"","tool":"workspace_write","arguments":{"path":"examples/tool-request.json","content":"{\"name\":\"workspace_search\",\"arguments\":{\"query\":\"approval\"}}"}}
+{"text":"Create or replace docs/troubleshooting-connection.md with this exact UTF-8 content: \"Check the server URL, confirm the process is listening, then inspect connection errors.\"","tool":"workspace_write","arguments":{"path":"docs/troubleshooting-connection.md","content":"Check the server URL, confirm the process is listening, then inspect connection errors."}}
+{"text":"Create or replace data/schema-notes.md with this exact UTF-8 content: \"JSONL schema: one JSON object per line; required fields: text, tool, arguments.\"","tool":"workspace_write","arguments":{"path":"data/schema-notes.md","content":"JSONL schema: one JSON object per line; required fields: text, tool, arguments."}}
+{"text":"Create or replace notes/meeting-points.md with this exact UTF-8 content: \"1. Review retrieval metrics.\\n2. Decide the next benchmark.\"","tool":"workspace_write","arguments":{"path":"notes/meeting-points.md","content":"1. Review retrieval metrics.\n2. Decide the next benchmark."}}
+{"text":"Create or replace examples/fixtures/README.md with this exact UTF-8 content: \"These fixtures are synthetic examples for validating tool-call parsing.\"","tool":"workspace_write","arguments":{"path":"examples/fixtures/README.md","content":"These fixtures are synthetic examples for validating tool-call parsing."}}
+{"text":"Create or replace docs/loop-guard.md with this exact UTF-8 content: \"Block repeated identical tool calls and stop when progress stalls.\"","tool":"workspace_write","arguments":{"path":"docs/loop-guard.md","content":"Block repeated identical tool calls and stop when progress stalls."}}
+{"text":"Create or replace reports/coverage.md with this exact UTF-8 content: \"Status: pending\\nCoverage: not measured\"","tool":"workspace_write","arguments":{"path":"reports/coverage.md","content":"Status: pending\nCoverage: not measured"}}
+{"text":"Create or replace examples/sample.env with this exact UTF-8 content: \"LOG_LEVEL=info\\nSERVER_URL=http://127.0.0.1:8080/v1\"","tool":"workspace_write","arguments":{"path":"examples/sample.env","content":"LOG_LEVEL=info\nSERVER_URL=http://127.0.0.1:8080/v1"}}
+{"text":"Create or replace templates/test-report.md with this exact UTF-8 content: \"# Test report\\n\\n## Environment\\n\\n## Commands\\n\\n## Results\\n\"","tool":"workspace_write","arguments":{"path":"templates/test-report.md","content":"# Test report\n\n## Environment\n\n## Commands\n\n## Results\n"}}
+{"text":"Create or replace docs/model-timeouts.md with this exact UTF-8 content: \"Set finite inference deadlines; report timeouts distinctly from model errors.\"","tool":"workspace_write","arguments":{"path":"docs/model-timeouts.md","content":"Set finite inference deadlines; report timeouts distinctly from model errors."}}
+{"text":"Create or replace docs/exact-reads.md with this exact UTF-8 content: \"Read files by exact byte offsets; preserve UTF-8 boundaries and source text.\"","tool":"workspace_write","arguments":{"path":"docs/exact-reads.md","content":"Read files by exact byte offsets; preserve UTF-8 boundaries and source text."}}
+{"text":"Create or replace examples/hello.rs with this exact UTF-8 content: \"fn main() {\\n    println!(\\\"Hello, world!\\\");\\n}\"","tool":"workspace_write","arguments":{"path":"examples/hello.rs","content":"fn main() {\n    println!(\"Hello, world!\");\n}"}}
+{"text":"Create or replace docs/telemetry.md with this exact UTF-8 content: \"Telemetry is disabled by default; collect data only after explicit opt-in.\"","tool":"workspace_write","arguments":{"path":"docs/telemetry.md","content":"Telemetry is disabled by default; collect data only after explicit opt-in."}}
+{"text":"Create or replace notes/compatibility-checks.md with this exact UTF-8 content: \"Check supported operating systems, compiler versions, and runtime dependencies before release.\"","tool":"workspace_write","arguments":{"path":"notes/compatibility-checks.md","content":"Check supported operating systems, compiler versions, and runtime dependencies before release."}}
+{"text":"Create or replace data/review.md with this exact UTF-8 content: \"Dataset review checklist: verify provenance; inspect labels; check duplicates; record licence and limitations.\"","tool":"workspace_write","arguments":{"path":"data/review.md","content":"Dataset review checklist: verify provenance; inspect labels; check duplicates; record licence and limitations."}}
+{"text":"Create or replace docs/terminal-output.md with this exact UTF-8 content: \"Remove terminal control sequences before display while preserving the underlying text content.\"","tool":"workspace_write","arguments":{"path":"docs/terminal-output.md","content":"Remove terminal control sequences before display while preserving the underlying text content."}}
+{"text":"Create or replace examples/formatting.md with this exact UTF-8 content: \"# Formatting example\\n\\nUse **bold** for emphasis and `code` for literal identifiers.\\n\"","tool":"workspace_write","arguments":{"path":"examples/formatting.md","content":"# Formatting example\n\nUse **bold** for emphasis and `code` for literal identifiers.\n"}}
 {"text":"Find the implementation that registers the workspace_write tool.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
 {"text":"Locate the code path that exposes enable_tools to the model.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
 {"text":"Search for the identifier tool_exposure in the source and docs.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
@@ -119,35 +119,35 @@
 {"text":"Find the package version declaration.","tool":"workspace_search","arguments":{"query":"version ="}}
 {"text":"Locate the read_only flag and the code that consumes it.","tool":"workspace_search","arguments":{"query":"read_only"}}
 {"text":"On Windows, show the current working directory.","tool":"powershell","arguments":{"command":"Get-Location"}}
-{"text":"On the Linux host, report the kernel release and architecture.","tool":"powershell","arguments":{"command":"pwd"}}
+{"text":"On Linux, report the kernel release and architecture using the POSIX shell.","tool":"powershell","arguments":{"command":"uname -a"}}
 {"text":"On Windows, return the installed PowerShell version.","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
-{"text":"On Linux, show the available filesystem capacity.","tool":"powershell","arguments":{"command":"uname -a"}}
-{"text":"List the first five running processes on Windows.","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
-{"text":"Show the process table sorted by process ID on Linux.","tool":"powershell","arguments":{"command":"df -h"}}
+{"text":"On Linux, show available filesystem capacity using the POSIX shell.","tool":"powershell","arguments":{"command":"df -h"}}
+{"text":"On Windows, list the first five running processes.","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
+{"text":"On Linux, show processes sorted by process ID using the POSIX shell.","tool":"powershell","arguments":{"command":"ps -eo pid,comm --sort=pid"}}
 {"text":"On Windows, list services that are currently running.","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
-{"text":"Check the current Git worktree status from the POSIX shell.","tool":"powershell","arguments":{"command":"ps -eo pid,comm --sort=pid"}}
-{"text":"Calculate a SHA-256 hash for README.md on Windows.","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
-{"text":"Show the latest five commits in the current repository.","tool":"powershell","arguments":{"command":"git status --short"}}
-{"text":"On Windows, report the product name for this installation.","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
-{"text":"Run the release-mode Rust test suite on this Linux checkout.","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
-{"text":"List mounted Windows volumes and their remaining space.","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
-{"text":"Check Rust formatting without changing files.","tool":"powershell","arguments":{"command":"cargo test --release"}}
-{"text":"On Windows, show TCP sockets in the listening state.","tool":"powershell","arguments":{"command":"Get-Volume | Select-Object DriveLetter, SizeRemaining"}}
-{"text":"Report the installed Python version on Linux.","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
-{"text":"Find the Git executable and its source path on Windows.","tool":"powershell","arguments":{"command":"Get-NetTCPConnection -State Listen"}}
-{"text":"Print the Rust compiler version from the POSIX shell.","tool":"powershell","arguments":{"command":"python --version"}}
-{"text":"Check whether localpilot.toml exists on Windows.","tool":"powershell","arguments":{"command":"Get-Command git | Select-Object Name, Source"}}
-{"text":"List files no deeper than two directories from the Linux workspace root.","tool":"powershell","arguments":{"command":"rustc --version"}}
-{"text":"Show the execution policy at each Windows scope.","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
-{"text":"Report the total size of the current Linux workspace.","tool":"powershell","arguments":{"command":"find . -maxdepth 2 -type f"}}
-{"text":"On Windows, check whether Defender antivirus is enabled.","tool":"powershell","arguments":{"command":"Get-ExecutionPolicy -List"}}
-{"text":"List listening TCP sockets on Linux.","tool":"powershell","arguments":{"command":"du -sh ."}}
-{"text":"Read the five newest System event-log entries on Windows.","tool":"powershell","arguments":{"command":"Get-MpComputerStatus | Select-Object AntivirusEnabled"}}
-{"text":"Show the current effective user identity on Linux.","tool":"powershell","arguments":{"command":"ss -ltn"}}
-{"text":"Inspect README.md metadata on Windows without changing it.","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
-{"text":"Show the current user and group IDs on Linux.","tool":"powershell","arguments":{"command":"id"}}
-{"text":"Check the five most recent System events from Windows.","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
-{"text":"Report the current account name from the Linux shell.","tool":"powershell","arguments":{"command":"whoami"}}
+{"text":"On Linux, show the current Git worktree status using the POSIX shell.","tool":"powershell","arguments":{"command":"git status --short"}}
+{"text":"On Windows, calculate a SHA-256 hash for README.md.","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
+{"text":"Show the latest five commits in the current repository using the POSIX shell.","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
+{"text":"On Windows, report the product name for this installation.","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
+{"text":"Run the release-mode Rust test suite on this Linux checkout using the POSIX shell.","tool":"powershell","arguments":{"command":"cargo test --release"}}
+{"text":"On Windows, list mounted volumes and their remaining space.","tool":"powershell","arguments":{"command":"Get-Volume | Select-Object DriveLetter, SizeRemaining"}}
+{"text":"Check Rust formatting without changing files using the POSIX shell.","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
+{"text":"On Windows, show TCP sockets in the listening state.","tool":"powershell","arguments":{"command":"Get-NetTCPConnection -State Listen"}}
+{"text":"Report the installed Python version on Linux using the POSIX shell.","tool":"powershell","arguments":{"command":"python --version"}}
+{"text":"On Windows, find the Git executable and its source path.","tool":"powershell","arguments":{"command":"Get-Command git | Select-Object Name, Source"}}
+{"text":"Print the Rust compiler version on Linux using the POSIX shell.","tool":"powershell","arguments":{"command":"rustc --version"}}
+{"text":"On Windows, check whether localpilot.toml exists.","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
+{"text":"List files no deeper than two directories from the Linux workspace root using the POSIX shell.","tool":"powershell","arguments":{"command":"find . -maxdepth 2 -type f"}}
+{"text":"On Windows, show the execution policy at each scope.","tool":"powershell","arguments":{"command":"Get-ExecutionPolicy -List"}}
+{"text":"Report the total size of the current Linux workspace using the POSIX shell.","tool":"powershell","arguments":{"command":"du -sh ."}}
+{"text":"On Windows, check whether Defender antivirus is enabled.","tool":"powershell","arguments":{"command":"Get-MpComputerStatus | Select-Object AntivirusEnabled"}}
+{"text":"On Linux, list listening TCP sockets using the POSIX shell.","tool":"powershell","arguments":{"command":"ss -ltn"}}
+{"text":"On Windows, read the five newest System event-log entries.","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
+{"text":"On Linux, show the current effective user identity using the POSIX shell.","tool":"powershell","arguments":{"command":"id"}}
+{"text":"On Windows, inspect README.md metadata without changing the file.","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
+{"text":"On Linux, show the current user and group IDs using the POSIX shell.","tool":"powershell","arguments":{"command":"id"}}
+{"text":"On Windows, check the five most recent System events.","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
+{"text":"Report the current account name on Linux using the POSIX shell.","tool":"powershell","arguments":{"command":"whoami"}}
 {"text":"Before explaining the configuration, make repository reading available.","tool":"enable_tools","arguments":{"groups":["read"]}}
 {"text":"Allow file creation so I can add the approved test fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Please enable shell access so I can run the requested Rust test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
