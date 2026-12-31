@@ -33,11 +33,11 @@
 {"text":"Search D:\\Projects\\localpilot for the exact string `workspace_write`.","label":"clear"}
 {"text":"Search /home/dev/localpilot for the exact string `workspace_write`.","label":"clear"}
 {"text":"Search /srv/build/localpilot for the exact string `workspace_write`.","label":"clear"}
-{"text":"Create docs/setup.md with the exact content supplied in the request.","label":"clear"}
-{"text":"Create docs/windows.md with the exact content supplied in the request.","label":"clear"}
-{"text":"Create docs/linux.md with the exact content supplied in the request.","label":"clear"}
-{"text":"Create notes/review.md with the exact content supplied in the request.","label":"clear"}
-{"text":"Create reports/audit.md with the exact content supplied in the request.","label":"clear"}
+{"text":"Create docs/setup.md containing the heading 'Setup' and the sentence 'Configure the endpoint before starting the agent.'.","label":"clear"}
+{"text":"Create docs/windows.md with the heading 'Windows setup' and the sentence 'Start llama-server before launching LocalPilot.'.","label":"clear"}
+{"text":"Create docs/linux.md with the heading 'Linux setup' and the sentence 'Use the packaged binary or build from source.'.","label":"clear"}
+{"text":"Create notes/review.md containing 'Review status: pending' and a bullet named 'Check test coverage'.","label":"clear"}
+{"text":"Create reports/audit.md with the heading 'Audit' and the sentence 'No findings have been recorded.'.","label":"clear"}
 {"text":"Add a unit test for the parser in src/config.rs.","label":"clear"}
 {"text":"Add a unit test for the parser in src/tools.rs.","label":"clear"}
 {"text":"Add a unit test for the parser in src/commands.rs.","label":"clear"}
@@ -68,11 +68,11 @@
 {"text":"Read the installation section in docs/windows.md and summarize it.","label":"clear"}
 {"text":"Read the installation section in docs/linux.md and summarize it.","label":"clear"}
 {"text":"Read the installation section in docs/build.md and summarize it.","label":"clear"}
-{"text":"Append the supplied sentence to notes.md.","label":"clear"}
-{"text":"Append the supplied sentence to CHANGELOG.md.","label":"clear"}
-{"text":"Append the supplied sentence to docs/setup.md.","label":"clear"}
-{"text":"Append the supplied sentence to docs/build.md.","label":"clear"}
-{"text":"Append the supplied sentence to reports/review.md.","label":"clear"}
+{"text":"Append the exact sentence 'Follow-up review is required.' to notes.md.","label":"clear"}
+{"text":"Append the exact sentence 'Documentation examples were clarified.' to CHANGELOG.md.","label":"clear"}
+{"text":"Append the exact sentence 'The endpoint must be reachable before startup.' to docs/setup.md.","label":"clear"}
+{"text":"Append the exact sentence 'The build requires a supported Rust toolchain.' to docs/build.md.","label":"clear"}
+{"text":"Append the exact sentence 'All observations remain provisional.' to reports/review.md.","label":"clear"}
 {"text":"Build the Rust project in the current repository in release mode.","label":"clear"}
 {"text":"Build the Rust project in C:\\Work\\localpilot in release mode.","label":"clear"}
 {"text":"Build the Rust project in D:\\Projects\\localpilot in release mode.","label":"clear"}
@@ -118,11 +118,11 @@
 {"text":"Read localpilot.toml and report its byte size.","label":"clear"}
 {"text":"Read src/main.rs and report its byte size.","label":"clear"}
 {"text":"Read src/tools.rs and report its byte size.","label":"clear"}
-{"text":"Update the README heading in README.md to the exact wording supplied.","label":"clear"}
-{"text":"Update the README heading in docs/setup.md to the exact wording supplied.","label":"clear"}
-{"text":"Update the README heading in docs/windows.md to the exact wording supplied.","label":"clear"}
-{"text":"Update the README heading in docs/linux.md to the exact wording supplied.","label":"clear"}
-{"text":"Update the README heading in docs/build.md to the exact wording supplied.","label":"clear"}
+{"text":"Change the first heading in README.md to the exact text 'LocalPilot quick start'.","label":"clear"}
+{"text":"Change the first heading in docs/setup.md to the exact text 'Installation and setup'.","label":"clear"}
+{"text":"Change the first heading in docs/windows.md to the exact text 'Windows quick start'.","label":"clear"}
+{"text":"Change the first heading in docs/linux.md to the exact text 'Linux quick start'.","label":"clear"}
+{"text":"Change the first heading in docs/build.md to the exact text 'Build from source'.","label":"clear"}
 {"text":"Verify the SHA-256 checksum of localpilot.exe.","label":"clear"}
 {"text":"Verify the SHA-256 checksum of model.gguf.","label":"clear"}
 {"text":"Verify the SHA-256 checksum of config.json.","label":"clear"}
