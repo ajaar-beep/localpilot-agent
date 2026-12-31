@@ -159,7 +159,7 @@ It does not manufacture `route.jsonl`, `ask.jsonl`, or `plans.jsonl`: no reviewe
 
 - Licence: MIT.
 - Size: about 34k rows overall; approximately 30,000 train, 3,000 validation, and 1,000 test. The card describes it as synthetic and exposes `command`, `session_context`, `label`, `category`, `shell`, and `reason`. The upstream labels are `allow`, `ask`, and `deny`.
-- Fit: **strongest available direct seed** for contextual shell-risk classification. The importer uses only the train split and filters to `shell == "powershell"`; it does not relabel or execute commands. The actual PowerShell subset count is computed by the script, not assumed.
+- Fit: **strongest available direct seed** for contextual shell-risk classification. The importer uses only the train split and filters to `shell == "powershell"`; it does not relabel or execute commands. The actual PowerShell subset count is computed by the script, not assumed. No reviewed public source found here combines real PowerShell commands, task/session context, three-way `allow/ask/deny` labels, and a clear redistributable licence.
 - Limitation: synthetic data; not independent validation and not a substitute for LocalPilot's static policy checks.
 
 **ShellRisk-Bench** — [dataset card](https://huggingface.co/datasets/kontext-security/ShellRisk-Bench), [source repository](https://github.com/kontext-security/shellrisk-bench).
@@ -236,6 +236,6 @@ No inspected public dataset maps cleanly to LocalPilot's `none/read/write/shell`
 ### Import status and constraints
 
 - The five starter JSONL files committed in `data/` remain synthetic and unchanged by public imports.
-- `fetch_public.py` was added, but **not executed in this environment**: the optional `datasets` package is not installed and outbound access from the available Python/container runtime is unavailable. The script's `--self-test` and dataset download remain to be run in a networked Python environment.
+- `fetch_public.py` was added, but **not executed in this environment**: the optional `datasets` package is not installed and outbound access from the available Python/container runtime is unavailable. The dependency-free `--self-test` remains unrun. Dataset imports require a networked Python environment with `datasets` installed; the available runtime lacked that package and could not fetch the committed script.
 - The script pins the inspected dataset revisions and only requests `train` splits. It does not access benchmark test splits; it excludes SWE-derived KRLabs rows explicitly.
 - Licence declarations are upstream metadata summaries, not legal advice. Keep third-party raw and converted data outside the repository unless redistribution rights, attribution, and downstream terms are reviewed.
