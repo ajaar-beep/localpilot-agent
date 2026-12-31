@@ -18,7 +18,7 @@ jobs:
       - run: cargo build --release
       - run: |
           mkdir dist
-          cp target/release/localpilot.exe, localpilot.toml, README.md dist
+          cp target/release/localpilot.exe, localpilot.toml, README.md, LICENSE dist
           cp -r skills dist
           cp -r benchmarks dist
       - uses: actions/upload-artifact@v4
@@ -34,7 +34,7 @@ jobs:
       - run: sh scripts/get-benchmarks.sh benchmarks
       - run: cargo test --release --target x86_64-unknown-linux-musl
       - run: cargo build --release --target x86_64-unknown-linux-musl
-      - run: tar -czf LocalPilot-linux-x64.tar.gz localpilot.toml README.md skills benchmarks -C target/x86_64-unknown-linux-musl/release localpilot
+      - run: tar -czf LocalPilot-linux-x64.tar.gz localpilot.toml README.md LICENSE skills benchmarks -C target/x86_64-unknown-linux-musl/release localpilot
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-linux-x64
@@ -51,7 +51,7 @@ jobs:
           run: |
             cargo test --release
             cargo build --release
-            tar -czf LocalPilot-openbsd-x64.tar.gz localpilot.toml README.md skills benchmarks -C target/release localpilot
+            tar -czf LocalPilot-openbsd-x64.tar.gz localpilot.toml README.md LICENSE skills benchmarks -C target/release localpilot
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-openbsd-x64
