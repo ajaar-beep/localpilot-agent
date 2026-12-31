@@ -306,7 +306,18 @@ def process_source(
 
         elif source == "xlam":
             text = row.get("query") or row.get("instruction") or row.get("prompt")
-            call = find_call(row.get("answers", row.get("answer", row.get("tool_calls"))))
+            answers = row.get("answers", row.get("answer", row.get("tool_calls")))
+            if isinstance(answers, str):
+                try:
+                    answers = json.loads(answers)
+                except json.JSONDecodeError:
+                    answers = None
+            # LocalPilot's tools.jsonl is single-call. Do not mislabel a
+            # multi-call query as if its first call completed the request.
+            if isinstance(answers, list) and len(answers) != 1:
+                skipped += 1
+                continue
+            call = find_call(answers)
             out = None
             if isinstance(text, str) and call is not None:
                 out = tool_row(text, call, tool_map)
