@@ -418,15 +418,24 @@ def main() -> int:
         if not isinstance(tool_map, dict):
             parser.error("--tool-map must contain a JSON object")
 
-    output_dir = args.output_dir.expanduser().resolve()
     repo_root = Path(__file__).resolve().parents[2]
+    for cache_var in ("HF_HOME", "HF_HUB_CACHE", "HF_DATASETS_CACHE"):
+        cache_value = os.environ.get(cache_var)
+        if cache_value:
+            cache_path = Path(cache_value).expanduser().resolve()
+            if cache_path == repo_root or repo_root in cache_path.parents:
+                parser.error(f"{cache_var} must point outside the repository")
+            if any(part.lower() == "benchmarks" for part in cache_path.parts):
+                parser.error(f"{cache_var} must not point inside a benchmarks/ directory")
+
+    output_dir = args.output_dir.expanduser().resolve()
     if output_dir == repo_root or repo_root in output_dir.parents:
         parser.error("output directory must be outside the repository; downloaded data are not committed")
     if any(part.lower() == "benchmarks" for part in output_dir.parts):
         parser.error("output directory must not be inside a benchmarks/ directory")
     output_dir.mkdir(parents=True, exist_ok=True)
     names = ["risk-powershell.jsonl", "tools.jsonl", "trim.jsonl"]
-    existing = [name for name in names if (output_dir / name).exists()]
+    existing = [name for name in names + ["manifest.json"] if (output_dir / name).exists()]
     if existing and not args.force:
         parser.error(f"output exists ({', '.join(existing)}); use --force to replace it")
 
