@@ -124,11 +124,11 @@ The original starter examples were template-derived. The revised `tools.jsonl` n
 
 ### Fetcher
 
-[`fetch_public.py`](fetch_public.py) is a standard-library importer with the optional Hugging Face `datasets` package. It streams pinned revisions and writes converted JSONL plus a `manifest.json` to `~/.cache/localpilot-agent/public-data` by default. It refuses to write inside the repository or a `benchmarks/` directory. Downloaded raw data are never committed.
+[`fetch_public.py`](data/fetch_public.py) is a standard-library importer with the optional Hugging Face `datasets` package. It streams pinned revisions and writes converted JSONL plus a `manifest.json` to `~/.cache/localpilot-agent/public-data` by default. It refuses to write inside the repository or a `benchmarks/` directory. Downloaded raw data are never committed.
 
 ```bash
 python -m pip install datasets
-python chatgpt-contributions/fetch_public.py --self-test
+python chatgpt-contributions/data/fetch_public.py --self-test
 python chatgpt-contributions/fetch_public.py --source shell-safety --limit 100
 python chatgpt-contributions/fetch_public.py --source all --tool-map tool-map.json
 ```
@@ -155,10 +155,10 @@ It does not manufacture `route.jsonl`, `ask.jsonl`, or `plans.jsonl`: no reviewe
 
 ### PowerShell risk
 
-**Shell Safety v1.1** — [dataset card](https://huggingface.co/datasets/tomngdev/shell-safety-v1.1) and [pinned revision](https://huggingface.co/datasets/tomngdev/shell-safety-v1.1/tree/fee89770c315d525ef2ee42adee6ef9725a7621e).
+**Shell Safety v1.1** — the requested [`tomngdev/shell-safety-v2`](https://huggingface.co/datasets/tomngdev/shell-safety-v2) identifier resolves to the canonical [dataset card](https://huggingface.co/datasets/tomngdev/shell-safety-v1.1) and [pinned revision](https://huggingface.co/datasets/tomngdev/shell-safety-v1.1/tree/fee89770c315d525ef2ee42adee6ef9725a7621e).
 
 - Licence: MIT.
-- Size: 34,007 rows overall; approximately 30,000 train, 3,000 validation, and 1,000 test. The card describes it as synthetic and exposes `command`, `session_context`, `label`, `category`, `shell`, and `reason`. The upstream labels are `allow`, `ask`, and `deny`.
+- Size: about 34k rows overall; approximately 30,000 train, 3,000 validation, and 1,000 test. The card describes it as synthetic and exposes `command`, `session_context`, `label`, `category`, `shell`, and `reason`. The upstream labels are `allow`, `ask`, and `deny`.
 - Fit: **strongest available direct seed** for contextual shell-risk classification. The importer uses only the train split and filters to `shell == "powershell"`; it does not relabel or execute commands. The actual PowerShell subset count is computed by the script, not assumed.
 - Limitation: synthetic data; not independent validation and not a substitute for LocalPilot's static policy checks.
 
