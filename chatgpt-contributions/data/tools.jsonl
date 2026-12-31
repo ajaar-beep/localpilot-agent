@@ -1,63 +1,63 @@
-{"text":"List the workspace directory the workspace root","tool":"workspace_list","arguments":{"path":""}}
-{"text":"List the workspace directory src","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"List the workspace directory tests","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"List the workspace directory docs","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"List the workspace directory chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"List the workspace directory benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Show file names and sizes under the workspace root","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Show file names and sizes under src","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Show file names and sizes under tests","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Show file names and sizes under docs","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Show file names and sizes under chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Show file names and sizes under benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Inspect the directory contents of the workspace root","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Inspect the directory contents of src","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Inspect the directory contents of tests","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Inspect the directory contents of docs","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Inspect the directory contents of chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Inspect the directory contents of benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Inventory the files in the workspace root","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Inventory the files in src","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Inventory the files in tests","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Inventory the files in docs","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Inventory the files in chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Inventory the files in benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"List entries from the workspace root","tool":"workspace_list","arguments":{"path":""}}
-{"text":"List entries from src","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"List entries from tests","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"List entries from docs","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"List entries from chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"List entries from benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Read README.md beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
-{"text":"Read Cargo.toml beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
-{"text":"Read src/main.rs beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":0}}
-{"text":"Read src/tools.rs beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":0}}
-{"text":"Read localpilot.toml beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":0}}
-{"text":"Read README.md beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":128}}
-{"text":"Read Cargo.toml beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
-{"text":"Read src/main.rs beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":128}}
-{"text":"Read src/tools.rs beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
-{"text":"Read localpilot.toml beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
-{"text":"Read README.md beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
-{"text":"Read Cargo.toml beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
-{"text":"Read src/main.rs beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
-{"text":"Read src/tools.rs beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
-{"text":"Read localpilot.toml beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
-{"text":"Read README.md beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
-{"text":"Read Cargo.toml beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
-{"text":"Read src/main.rs beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
-{"text":"Read src/tools.rs beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
-{"text":"Read localpilot.toml beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
-{"text":"Read README.md beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
-{"text":"Read Cargo.toml beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":512}}
-{"text":"Read src/main.rs beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":512}}
-{"text":"Read src/tools.rs beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":512}}
-{"text":"Read localpilot.toml beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":512}}
-{"text":"Read README.md beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":640}}
-{"text":"Read Cargo.toml beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":640}}
-{"text":"Read src/main.rs beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
-{"text":"Read src/tools.rs beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
-{"text":"Read localpilot.toml beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
+{"text":"Show the top-level entries in the working directory.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"List the source files beneath src.","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Which test directories are present under tests?","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inspect the documentation folder's immediate contents.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Show the contribution files and subfolders.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List benchmark fixtures without opening them.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Give me the file names and byte sizes at the repository root.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Report the entries and sizes under src.","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Show names and sizes for the test fixtures.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inventory documentation assets with their file sizes.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"What files and folders are in chatgpt-contributions?","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show the current benchmark directory contents and sizes.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Inspect the workspace root before we choose files to read.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Show the source tree's first-level directory entries.","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Check what is currently stored in tests.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List the available docs and subdirectories.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Look through chatgpt-contributions and list its entries.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show the benchmark folder's direct contents.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Create an inventory of root-level workspace entries.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"What are the direct children of src?","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Give me a directory inventory of tests.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inspect the documentation tree's first level.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List files in chatgpt-contributions so I can locate a report.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Inventory the benchmarks folder before evaluation.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Show all entries directly under the workspace root.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Which modules are in src right now?","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Check the contents of the tests directory.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Show me the docs directory listing.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List all task and report files under chatgpt-contributions.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Display the benchmark folder's immediate entries.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Open README.md from its first byte; I need the opening setup section.","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
+{"text":"Read the beginning of Cargo.toml so I can check package metadata.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
+{"text":"Show the start of src/main.rs to identify the application entry point.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":0}}
+{"text":"Read the first chunk of src/tools.rs before we discuss tool behavior.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":0}}
+{"text":"Open localpilot.toml from the start and inspect its configuration keys.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":0}}
+{"text":"Continue README.md at byte 128; preserve the source text exactly.","tool":"workspace_read","arguments":{"path":"README.md","offset":128}}
+{"text":"Continue Cargo.toml at byte 128 so I can inspect the next manifest section.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
+{"text":"Read src/main.rs from byte 128 to continue the source review.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":128}}
+{"text":"Continue src/tools.rs at byte 128 without changing its contents.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
+{"text":"Read the next chunk of localpilot.toml beginning at byte 128.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
+{"text":"Resume README.md at byte 256; I need the later installation details.","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
+{"text":"Read Cargo.toml from byte 256 to inspect the remaining dependency entries.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
+{"text":"Continue the main module at byte 256 for the next implementation section.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
+{"text":"Open src/tools.rs at byte 256 and return the exact text.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
+{"text":"Continue the configuration file at byte 256.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
+{"text":"Read README.md from byte 384 to reach the command reference.","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
+{"text":"Continue Cargo.toml from byte 384; return the original bytes as text.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
+{"text":"Read the main Rust module starting at byte 384.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
+{"text":"Continue the tool definitions file from byte 384.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
+{"text":"Read localpilot.toml from byte 384 to inspect its later settings.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
+{"text":"Resume README.md at byte 512 and preserve the exact source.","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
+{"text":"Show Cargo.toml beginning at byte 512 so I can finish reviewing it.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":512}}
+{"text":"Continue src/main.rs from byte 512; this is the next read chunk.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":512}}
+{"text":"Read src/tools.rs beginning at byte 512, with no summarization.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":512}}
+{"text":"Continue localpilot.toml at byte 512.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":512}}
+{"text":"Read the next portion of README.md beginning at byte 640.","tool":"workspace_read","arguments":{"path":"README.md","offset":640}}
+{"text":"Open Cargo.toml at byte 640 to check the tail of the manifest.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":640}}
+{"text":"Continue src/main.rs from byte 640 and keep the text exact.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
+{"text":"Read src/tools.rs starting at byte 640.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
+{"text":"Finish this configuration read by returning localpilot.toml from byte 640.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
 {"text":"Add a retrieval review checklist to docs/retrieval-review.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
 {"text":"Save the release steps in notes/release-checklist.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
 {"text":"Put the minimal agent settings example in examples/minimal.toml.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
@@ -88,96 +88,96 @@
 {"text":"Create the dataset review checklist in data/review.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"undefined Fixture 28."}}
 {"text":"Document ANSI control-sequence handling in docs/terminal-output.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"undefined Fixture 29."}}
 {"text":"Add a Markdown formatting example under examples/formatting.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"undefined Fixture 30."}}
-{"text":"Search the workspace for the literal text \"workspace_write\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
-{"text":"Search the workspace for the literal text \"enable_tools\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
-{"text":"Search the workspace for the literal text \"tool_exposure\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
-{"text":"Search the workspace for the literal text \"picker_endpoint\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"picker_endpoint"}}
-{"text":"Search the workspace for the literal text \"command_timeout_secs\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"command_timeout_secs"}}
-{"text":"Search the workspace for the literal text \"context_tokens\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"context_tokens"}}
-{"text":"Search the workspace for the literal text \"approval\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"approval"}}
-{"text":"Search the workspace for the literal text \"TODO\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"TODO"}}
-{"text":"Search the workspace for the literal text \"fn handle_command\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"fn handle_command"}}
-{"text":"Search the workspace for the literal text \"serde_json\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"serde_json"}}
-{"text":"Search the workspace for the literal text \"SQLite\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"SQLite"}}
-{"text":"Search the workspace for the literal text \"max_output_bytes\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"max_output_bytes"}}
-{"text":"Search the workspace for the literal text \"server_command\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"server_command"}}
-{"text":"Search the workspace for the literal text \"model_name\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"model_name"}}
-{"text":"Search the workspace for the literal text \"redact\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"redact"}}
-{"text":"Search the workspace for the literal text \"truncate\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"truncate"}}
-{"text":"Search the workspace for the literal text \"offset\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"offset"}}
-{"text":"Search the workspace for the literal text \"path validation\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"path validation"}}
-{"text":"Search the workspace for the literal text \"benchmark\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"benchmark"}}
-{"text":"Search the workspace for the literal text \"OpenBSD\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"OpenBSD"}}
-{"text":"Search the workspace for the literal text \"PowerShell\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"PowerShell"}}
-{"text":"Search the workspace for the literal text \"localpilot-data\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"localpilot-data"}}
-{"text":"Search the workspace for the literal text \"decisions.jsonl\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"decisions.jsonl"}}
-{"text":"Search the workspace for the literal text \"plan\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"plan"}}
-{"text":"Search the workspace for the literal text \"memory\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"memory"}}
-{"text":"Search the workspace for the literal text \"skills\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"skills"}}
-{"text":"Search the workspace for the literal text \"endpoint\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"endpoint"}}
-{"text":"Search the workspace for the literal text \"cargo test\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"cargo test"}}
-{"text":"Search the workspace for the literal text \"version =\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"version ="}}
-{"text":"Search the workspace for the literal text \"read_only\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"read_only"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Location","tool":"powershell","arguments":{"command":"Get-Location"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: pwd","tool":"powershell","arguments":{"command":"pwd"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: $PSVersionTable.PSVersion","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: uname -a","tool":"powershell","arguments":{"command":"uname -a"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Process | Select-Object -First 5","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: df -h","tool":"powershell","arguments":{"command":"df -h"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Service | Where-Object Status -eq 'Running'","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: ps -eo pid,comm --sort=pid","tool":"powershell","arguments":{"command":"ps -eo pid,comm --sort=pid"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: git status --short","tool":"powershell","arguments":{"command":"git status --short"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ChildItem -Force","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: git log -5 --oneline","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ComputerInfo | Select-Object WindowsProductName","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: cargo test --release","tool":"powershell","arguments":{"command":"cargo test --release"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Volume | Select-Object DriveLetter, SizeRemaining","tool":"powershell","arguments":{"command":"Get-Volume | Select-Object DriveLetter, SizeRemaining"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: cargo fmt --all -- --check","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-NetTCPConnection -State Listen","tool":"powershell","arguments":{"command":"Get-NetTCPConnection -State Listen"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: python --version","tool":"powershell","arguments":{"command":"python --version"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Command git | Select-Object Name, Source","tool":"powershell","arguments":{"command":"Get-Command git | Select-Object Name, Source"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: rustc --version","tool":"powershell","arguments":{"command":"rustc --version"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Test-Path -LiteralPath 'localpilot.toml'","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: find . -maxdepth 2 -type f","tool":"powershell","arguments":{"command":"find . -maxdepth 2 -type f"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-ExecutionPolicy -List","tool":"powershell","arguments":{"command":"Get-ExecutionPolicy -List"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: du -sh .","tool":"powershell","arguments":{"command":"du -sh ."}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-MpComputerStatus | Select-Object AntivirusEnabled","tool":"powershell","arguments":{"command":"Get-MpComputerStatus | Select-Object AntivirusEnabled"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: ss -ltn","tool":"powershell","arguments":{"command":"ss -ltn"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-EventLog -LogName System -Newest 5","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: id","tool":"powershell","arguments":{"command":"id"}}
-{"text":"On Windows, run this read-only PowerShell diagnostic and report its exit code: Get-Item -LiteralPath 'README.md'","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
-{"text":"On Linux, run this read-only POSIX shell diagnostic and report its exit code: whoami","tool":"powershell","arguments":{"command":"whoami"}}
-{"text":"Enable the read group to inspect configuration before answering. Request variant 1.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the write group to create the requested documentation file. Request variant 2.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the shell group to run the focused test suite. Request variant 3.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Request read access to locate the failing function. Request variant 4.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Request write access to update the changelog. Request variant 5.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Request shell access to check the compiler version. Request variant 6.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make read tools available to inspect Cargo.toml. Request variant 7.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Make write tools available to add the requested unit test. Request variant 8.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Make shell tools available to run cargo fmt --check. Request variant 9.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable the read group before searching the repository. Request variant 10.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the read group to inspect configuration before answering. Request variant 11.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the write group to create the requested documentation file. Request variant 12.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable the shell group to run the focused test suite. Request variant 13.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Request read access to locate the failing function. Request variant 14.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Request write access to update the changelog. Request variant 15.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Request shell access to check the compiler version. Request variant 16.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Make read tools available to inspect Cargo.toml. Request variant 17.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Make write tools available to add the requested unit test. Request variant 18.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make shell tools available to run cargo fmt --check. Request variant 19.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the read group before searching the repository. Request variant 20.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the read group to inspect configuration before answering. Request variant 21.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable the write group to create the requested documentation file. Request variant 22.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the shell group to run the focused test suite. Request variant 23.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Request read access to locate the failing function. Request variant 24.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Request write access to update the changelog. Request variant 25.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Request shell access to check the compiler version. Request variant 26.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Make read tools available to inspect Cargo.toml. Request variant 27.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make write tools available to add the requested unit test. Request variant 28.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Make shell tools available to run cargo fmt --check. Request variant 29.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the read group before searching the repository. Request variant 30.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Find the implementation that registers the workspace_write tool.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
+{"text":"Locate the code path that exposes enable_tools to the model.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
+{"text":"Search for the identifier tool_exposure in the source and docs.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
+{"text":"Find every reference to picker_endpoint.","tool":"workspace_search","arguments":{"query":"picker_endpoint"}}
+{"text":"Locate the command_timeout_secs setting.","tool":"workspace_search","arguments":{"query":"command_timeout_secs"}}
+{"text":"Search configuration and code for context_tokens.","tool":"workspace_search","arguments":{"query":"context_tokens"}}
+{"text":"Find where the application asks the user for approval.","tool":"workspace_search","arguments":{"query":"approval"}}
+{"text":"Locate TODO comments that remain in the repository.","tool":"workspace_search","arguments":{"query":"TODO"}}
+{"text":"Find the definition of fn handle_command.","tool":"workspace_search","arguments":{"query":"fn handle_command"}}
+{"text":"Search the manifest and source for serde_json.","tool":"workspace_search","arguments":{"query":"serde_json"}}
+{"text":"Locate documentation or code that mentions SQLite.","tool":"workspace_search","arguments":{"query":"SQLite"}}
+{"text":"Find the max_output_bytes setting and its uses.","tool":"workspace_search","arguments":{"query":"max_output_bytes"}}
+{"text":"Search for server_command in the configuration and startup code.","tool":"workspace_search","arguments":{"query":"server_command"}}
+{"text":"Find where model_name is parsed or assigned.","tool":"workspace_search","arguments":{"query":"model_name"}}
+{"text":"Locate the secret-redaction implementation and its call sites.","tool":"workspace_search","arguments":{"query":"redact"}}
+{"text":"Search for the output truncation logic.","tool":"workspace_search","arguments":{"query":"truncate"}}
+{"text":"Find code that handles file-read offset values.","tool":"workspace_search","arguments":{"query":"offset"}}
+{"text":"Locate the path validation checks used by workspace tools.","tool":"workspace_search","arguments":{"query":"path validation"}}
+{"text":"Search for the benchmark harness entry point.","tool":"workspace_search","arguments":{"query":"benchmark"}}
+{"text":"Find all references to OpenBSD in build and test configuration.","tool":"workspace_search","arguments":{"query":"OpenBSD"}}
+{"text":"Locate the PowerShell tool description and implementation.","tool":"workspace_search","arguments":{"query":"PowerShell"}}
+{"text":"Search for the localpilot-data directory name.","tool":"workspace_search","arguments":{"query":"localpilot-data"}}
+{"text":"Find references to decisions.jsonl.","tool":"workspace_search","arguments":{"query":"decisions.jsonl"}}
+{"text":"Locate the current part-splitting plan implementation.","tool":"workspace_search","arguments":{"query":"plan"}}
+{"text":"Search for the persistent memory feature.","tool":"workspace_search","arguments":{"query":"memory"}}
+{"text":"Find the code that selects or lists skills.","tool":"workspace_search","arguments":{"query":"skills"}}
+{"text":"Locate all uses of the endpoint configuration key.","tool":"workspace_search","arguments":{"query":"endpoint"}}
+{"text":"Search for cargo test commands in project documentation.","tool":"workspace_search","arguments":{"query":"cargo test"}}
+{"text":"Find the package version declaration.","tool":"workspace_search","arguments":{"query":"version ="}}
+{"text":"Locate the read_only flag and the code that consumes it.","tool":"workspace_search","arguments":{"query":"read_only"}}
+{"text":"On Windows, show the current working directory.","tool":"powershell","arguments":{"command":"Get-Location"}}
+{"text":"On the Linux host, report the kernel release and architecture.","tool":"powershell","arguments":{"command":"pwd"}}
+{"text":"On Windows, return the installed PowerShell version.","tool":"powershell","arguments":{"command":"$PSVersionTable.PSVersion"}}
+{"text":"On Linux, show the available filesystem capacity.","tool":"powershell","arguments":{"command":"uname -a"}}
+{"text":"List the first five running processes on Windows.","tool":"powershell","arguments":{"command":"Get-Process | Select-Object -First 5"}}
+{"text":"Show the process table sorted by process ID on Linux.","tool":"powershell","arguments":{"command":"df -h"}}
+{"text":"On Windows, list services that are currently running.","tool":"powershell","arguments":{"command":"Get-Service | Where-Object Status -eq 'Running'"}}
+{"text":"Check the current Git worktree status from the POSIX shell.","tool":"powershell","arguments":{"command":"ps -eo pid,comm --sort=pid"}}
+{"text":"Calculate a SHA-256 hash for README.md on Windows.","tool":"powershell","arguments":{"command":"Get-FileHash -LiteralPath 'README.md' -Algorithm SHA256"}}
+{"text":"Show the latest five commits in the current repository.","tool":"powershell","arguments":{"command":"git status --short"}}
+{"text":"On Windows, report the product name for this installation.","tool":"powershell","arguments":{"command":"Get-ChildItem -Force"}}
+{"text":"Run the release-mode Rust test suite on this Linux checkout.","tool":"powershell","arguments":{"command":"git log -5 --oneline"}}
+{"text":"List mounted Windows volumes and their remaining space.","tool":"powershell","arguments":{"command":"Get-ComputerInfo | Select-Object WindowsProductName"}}
+{"text":"Check Rust formatting without changing files.","tool":"powershell","arguments":{"command":"cargo test --release"}}
+{"text":"On Windows, show TCP sockets in the listening state.","tool":"powershell","arguments":{"command":"Get-Volume | Select-Object DriveLetter, SizeRemaining"}}
+{"text":"Report the installed Python version on Linux.","tool":"powershell","arguments":{"command":"cargo fmt --all -- --check"}}
+{"text":"Find the Git executable and its source path on Windows.","tool":"powershell","arguments":{"command":"Get-NetTCPConnection -State Listen"}}
+{"text":"Print the Rust compiler version from the POSIX shell.","tool":"powershell","arguments":{"command":"python --version"}}
+{"text":"Check whether localpilot.toml exists on Windows.","tool":"powershell","arguments":{"command":"Get-Command git | Select-Object Name, Source"}}
+{"text":"List files no deeper than two directories from the Linux workspace root.","tool":"powershell","arguments":{"command":"rustc --version"}}
+{"text":"Show the execution policy at each Windows scope.","tool":"powershell","arguments":{"command":"Test-Path -LiteralPath 'localpilot.toml'"}}
+{"text":"Report the total size of the current Linux workspace.","tool":"powershell","arguments":{"command":"find . -maxdepth 2 -type f"}}
+{"text":"On Windows, check whether Defender antivirus is enabled.","tool":"powershell","arguments":{"command":"Get-ExecutionPolicy -List"}}
+{"text":"List listening TCP sockets on Linux.","tool":"powershell","arguments":{"command":"du -sh ."}}
+{"text":"Read the five newest System event-log entries on Windows.","tool":"powershell","arguments":{"command":"Get-MpComputerStatus | Select-Object AntivirusEnabled"}}
+{"text":"Show the current effective user identity on Linux.","tool":"powershell","arguments":{"command":"ss -ltn"}}
+{"text":"Inspect README.md metadata on Windows without changing it.","tool":"powershell","arguments":{"command":"Get-EventLog -LogName System -Newest 5"}}
+{"text":"Show the current user and group IDs on Linux.","tool":"powershell","arguments":{"command":"id"}}
+{"text":"Check the five most recent System events from Windows.","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
+{"text":"Report the current account name from the Linux shell.","tool":"powershell","arguments":{"command":"whoami"}}
+{"text":"Before explaining the configuration, make repository reading available.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Please enable read access so I can inspect the manifest.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Let me search the source for the function that handles approval.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Allow me to list the workspace and read the relevant module.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the read tools while we compare the two documentation files.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make file inspection available; I need to verify the setting first.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Permit read-only access so I can locate the existing test.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Turn on workspace search and file reads for this audit.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Expose the read group so I can inspect the logging configuration.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable reading to identify the correct migration file.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Allow file creation so I can add the approved test fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the write group for the documentation change we just scoped.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make file updates available to record the reviewed release note.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Permit writing the small configuration example.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Turn on the write tool so I can save the approved patch.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Expose file writing for the one Markdown page in scope.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable write access to update the changelog after review.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Allow creation of the new benchmark report file.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make the selected test file writable for the approved correction.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write group to save the generated JSON fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Please enable shell access so I can run the requested Rust test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Allow the shell tool to check the compiler version.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Expose command execution for the approved formatting check.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable shell access to inspect the current Git status.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Permit a local build command after the source review.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Turn on shell tools so I can run the focused integration test.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Make command execution available for the package-version check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable the shell group for the requested process inspection.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Allow the test runner command to execute in this workspace.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Expose the shell tool for a read-only environment check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
 {"text":"What is the practical difference between a process and a thread?","tool":"none","arguments":{}}
 {"text":"Explain why UTF-8 uses variable-length code units.","tool":"none","arguments":{}}
 {"text":"How does a hash table handle collisions?","tool":"none","arguments":{}}
