@@ -26,6 +26,7 @@ SOURCES = {
         "config": None,
         "split": "train",
         "license": "MIT",
+        "label_method": "upstream synthetic contextual allow/ask/deny labels; filter shell=powershell without relabeling",
     },
     "glaive": {
         "repo": "glaiveai/glaive-function-calling",
@@ -33,6 +34,7 @@ SOURCES = {
         "config": None,
         "split": "train",
         "license": "Apache-2.0",
+        "label_method": "upstream function-call/no-call markup; external tools require explicit user-supplied mapping",
     },
     "hermes": {
         "repo": "NousResearch/hermes-function-calling-v1",
@@ -40,6 +42,7 @@ SOURCES = {
         "config": "func_calling_singleturn",
         "split": "train",
         "license": "Apache-2.0",
+        "label_method": "upstream structured tool-call markup; external tools require explicit user-supplied mapping",
     },
     "krlabs": {
         "repo": "KRLabsOrg/tool-output-extraction-swebench",
@@ -47,6 +50,7 @@ SOURCES = {
         "config": "default",
         "split": "train",
         "license": "Apache-2.0",
+        "label_method": "upstream synthetic relevant-lines targets; retain synthetic source only and exclude SWE-derived records",
     },
     "xlam": {
         "repo": "Salesforce/xlam-function-calling-60k",
@@ -54,6 +58,7 @@ SOURCES = {
         "config": "dataset",
         "split": "train",
         "license": "CC-BY-4.0; gated access requires accepting upstream conditions",
+        "label_method": "upstream APIGen function-call records; explicit mapping only, no inferred local tool labels",
     },
 }
 
@@ -105,10 +110,11 @@ def parse_glaive(sample: str) -> tuple[str | None, dict[str, Any] | None]:
     text = turn[:next_role.start()] if next_role else turn
     markers = list(re.finditer(r"<functioncall>\\s*", turn))
     if len(markers) > 1:
-        return text.strip(), None
+        return None, None
     if not markers:
         return text.strip(), None
-    return text.strip(), first_json_after(turn, markers[0].end())
+    call = first_json_after(turn, markers[0].end())
+    return (text.strip(), call) if call is not None else (None, None)
 
 
 def parse_hermes(row: dict[str, Any]) -> tuple[str | None, dict[str, Any] | None]:
@@ -134,9 +140,10 @@ def parse_hermes(row: dict[str, Any]) -> tuple[str | None, dict[str, Any] | None
             text = reply["value"]
             markers = list(re.finditer(r"<tool_call>\\s*", text))
             if len(markers) > 1:
-                return user_text, None
+                return None, None
             if markers:
-                return user_text, first_json_after(text, markers[0].end())
+                call = first_json_after(text, markers[0].end())
+                return (user_text, call) if call is not None else (None, None)
         return user_text, None
     return None, None
 
@@ -300,7 +307,9 @@ def process_source(
         elif source == "xlam":
             text = row.get("query") or row.get("instruction") or row.get("prompt")
             call = find_call(row.get("answers", row.get("answer", row.get("tool_calls"))))
-            out = tool_row(text if isinstance(text, str) else "", call, tool_map)
+            out = None
+            if isinstance(text, str) and call is not None:
+                out = tool_row(text, call, tool_map)
             if out and add_unique(rows["tools.jsonl"], seen["tools.jsonl"], out):
                 kept += 1
             else:
@@ -340,6 +349,7 @@ def process_source(
         "config": meta["config"],
         "split": meta["split"],
         "declared_license": meta["license"],
+        "label_method": meta["label_method"],
         "raw_rows_seen": raw,
         "converted_rows": kept,
         "skipped_or_duplicate_rows": skipped,
