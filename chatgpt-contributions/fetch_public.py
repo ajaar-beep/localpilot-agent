@@ -58,7 +58,7 @@ SOURCES = {
 }
 
 LOCAL_TOOLS = {
-    "workspace_list": ({"path"}, set(), {"path": str}),
+    "workspace_list": (set(), {"path"}, {"path": str}),
     "workspace_read": ({"path"}, {"offset"}, {"path": str, "offset": int}),
     "workspace_write": ({"path", "content"}, set(), {"path": str, "content": str}),
     "workspace_search": ({"query"}, set(), {"query": str}),
@@ -95,45 +95,50 @@ def first_json_after(text: str, position: int) -> dict[str, Any] | None:
 
 
 def parse_glaive(sample: str) -> tuple[str | None, dict[str, Any] | None]:
-    user = re.search(
-        r"\bUSER:\s*(.*?)(?=\n(?:ASSISTANT|FUNCTION RESPONSE|USER):|$)",
-        sample,
-        flags=re.DOTALL,
-    )
-    marker = re.search(r"<functioncall>\s*", sample)
+    user = re.search(r"\\bUSER:\\s*", sample)
     if not user:
         return None, None
-    if not marker:
-        return user.group(1).strip(), None
-    return user.group(1).strip(), first_json_after(sample, marker.end())
+    next_user = re.search(r"\\nUSER:\\s*", sample[user.end():])
+    end = user.end() + next_user.start() if next_user else len(sample)
+    turn = sample[user.end():end]
+    next_role = re.search(r"\\n(?:ASSISTANT|FUNCTION RESPONSE):", turn)
+    text = turn[:next_role.start()] if next_role else turn
+    markers = list(re.finditer(r"<functioncall>\\s*", turn))
+    if len(markers) > 1:
+        return text.strip(), None
+    if not markers:
+        return text.strip(), None
+    return text.strip(), first_json_after(turn, markers[0].end())
 
 
 def parse_hermes(row: dict[str, Any]) -> tuple[str | None, dict[str, Any] | None]:
     conversations = row.get("conversations")
     if not isinstance(conversations, list):
         return None, None
-    user_text = next(
-        (
-            item.get("value")
-            for item in conversations
-            if isinstance(item, dict)
-            and str(item.get("from", "")).lower() in {"human", "user"}
-            and isinstance(item.get("value"), str)
-        ),
-        None,
-    )
-    assistant_texts = [
-        item.get("value")
-        for item in conversations
-        if isinstance(item, dict)
-        and str(item.get("from", "")).lower() in {"gpt", "assistant"}
-        and isinstance(item.get("value"), str)
-    ]
-    for text in assistant_texts:
-        marker = re.search(r"<tool_call>\s*", text)
-        if marker:
-            return user_text, first_json_after(text, marker.end())
-    return user_text, None
+    for index, item in enumerate(conversations):
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("from", "")).lower() not in {"human", "user"}:
+            continue
+        user_text = item.get("value")
+        if not isinstance(user_text, str):
+            continue
+        for reply in conversations[index + 1:]:
+            if not isinstance(reply, dict):
+                continue
+            role = str(reply.get("from", "")).lower()
+            if role in {"human", "user"}:
+                break
+            if role not in {"gpt", "assistant"} or not isinstance(reply.get("value"), str):
+                continue
+            text = reply["value"]
+            markers = list(re.finditer(r"<tool_call>\\s*", text))
+            if len(markers) > 1:
+                return user_text, None
+            if markers:
+                return user_text, first_json_after(text, markers[0].end())
+        return user_text, None
+    return None, None
 
 
 def find_call(value: Any) -> dict[str, Any] | None:
@@ -396,6 +401,9 @@ def main() -> int:
             parser.error("--tool-map must contain a JSON object")
 
     output_dir = args.output_dir.expanduser().resolve()
+    repo_root = Path(__file__).resolve().parents[1]
+    if output_dir == repo_root or repo_root in output_dir.parents:
+        parser.error("output directory must be outside the repository; downloaded data are not committed")
     output_dir.mkdir(parents=True, exist_ok=True)
     names = ["risk-powershell.jsonl", "tools.jsonl", "trim.jsonl"]
     existing = [name for name in names if (output_dir / name).exists()]
