@@ -401,9 +401,6 @@ def main() -> int:
         return 0
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
-    if any(part.lower() == "benchmarks" for part in args.output_dir.parts):
-        parser.error("output directory must not be inside a benchmarks/ directory")
-
     tool_map: dict[str, Any] = {}
     if args.tool_map:
         tool_map = json.loads(args.tool_map.read_text(encoding="utf-8"))
@@ -411,9 +408,11 @@ def main() -> int:
             parser.error("--tool-map must contain a JSON object")
 
     output_dir = args.output_dir.expanduser().resolve()
-    repo_root = Path(__file__).resolve().parents[1]
+    repo_root = Path(__file__).resolve().parents[2]
     if output_dir == repo_root or repo_root in output_dir.parents:
         parser.error("output directory must be outside the repository; downloaded data are not committed")
+    if any(part.lower() == "benchmarks" for part in output_dir.parts):
+        parser.error("output directory must not be inside a benchmarks/ directory")
     output_dir.mkdir(parents=True, exist_ok=True)
     names = ["risk-powershell.jsonl", "tools.jsonl", "trim.jsonl"]
     existing = [name for name in names if (output_dir / name).exists()]
