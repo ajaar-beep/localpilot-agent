@@ -463,7 +463,26 @@ def main() -> int:
         path = output_dir / name
         data = "".join(canonical_json(row) + "\n" for row in rows).encode("utf-8")
         path.write_bytes(data)
-        files[name] = {"rows": len(rows), "sha256": hashlib.sha256(data).hexdigest()}
+        file_info: dict[str, Any] = {
+            "rows": len(rows),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+        if name == "risk-powershell.jsonl":
+            file_info["label_counts"] = {
+                label: sum(1 for row in rows if row.get("label") == label)
+                for label in ("allow", "ask", "deny")
+            }
+        elif name == "tools.jsonl":
+            file_info["tool_counts"] = {
+                tool: sum(1 for row in rows if row.get("tool") == tool)
+                for tool in sorted({str(row.get("tool")) for row in rows})
+            }
+        elif name == "trim.jsonl":
+            file_info["tool_type_counts"] = {
+                tool_type: sum(1 for row in rows if row.get("tool_type") == tool_type)
+                for tool_type in sorted({str(row.get("tool_type")) for row in rows})
+            }
+        files[name] = file_info
 
     manifest = {
         "script_version": VERSION,
