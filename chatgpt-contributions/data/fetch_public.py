@@ -386,9 +386,23 @@ def self_test() -> None:
         "tool": "workspace_read", "arguments": {"path": "src/main.rs"}
     }
     assert extract_tag("<query>look here</query>", "query") == "look here"
+    no_call_text, no_call = parse_glaive("USER: Explain this.\\nASSISTANT: It is a concept.")
+    assert tool_row(no_call_text or "", no_call, {}) == {
+        "text": "Explain this.", "tool": "none", "arguments": {}
+    }
+    multi_text, multi_call = parse_glaive(
+        'USER: Do two things.\\nASSISTANT: <functioncall> {"name":"workspace_list","arguments":{}} '
+        '<functioncall> {"name":"workspace_search","arguments":{"query":"x"}}'
+    )
+    assert multi_text is None and multi_call is None
     assert map_tool_call(
         {"name": "workspace_read", "arguments": {"path": "../escape", "unexpected": 1}}, {}
     ) is None
+    assert map_tool_call(
+        {"name": "enable_tools", "arguments": {"groups": ["root"]}}, {}
+    ) is None
+    xlam = find_call('[{"name":"workspace_search","arguments":{"query":"needle"}}]')
+    assert xlam == {"name": "workspace_search", "arguments": {"query": "needle"}}
     print("self-test: PASS")
 
 
