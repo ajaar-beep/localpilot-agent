@@ -21,7 +21,7 @@ Upstream sizes documented in `DATA.md` are source-card counts, not actual conver
 
 - TASK-007 datasets were revalidated: `tools.jsonl` 240/240 unique with 30 per six tools and 60 distinct `none` rows; `ask.jsonl` 300/300 unique with 150/150 labels and no remaining identified underspecified clear rows; `risk-powershell.jsonl` 450/450 unique with 150 new argument-sensitive examples. All 16 checked command/alias patterns cover `allow`, `ask`, and `deny`.
 - No PowerShell command or imported dataset was executed.
-- `fetch_public.py` was not run. The available Python environment lacks the optional `datasets` package; the container could not retrieve the committed script from GitHub. Its dependency-free `--self-test` therefore remains unrun, as do all downloads and actual converted-row counts.
+- `fetch_public.py` was not run. The available Python environment lacks the optional `datasets` package; the committed script could not be staged into the available container for execution. Its dependency-free `--self-test` therefore remains unrun, as do all downloads and actual converted-row counts.
 - All external performance numbers are explicitly labelled author-reported or independent in `RESEARCH-2.md`; no external project was executed and no benchmark result is claimed as independently reproduced.
 - No files outside `chatgpt-contributions/` were changed. Commits use `[skip ci]`.
 
