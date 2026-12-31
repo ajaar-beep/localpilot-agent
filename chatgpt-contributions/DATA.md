@@ -130,7 +130,7 @@ The original starter examples were template-derived. The revised `tools.jsonl` n
 python -m pip install datasets
 python chatgpt-contributions/data/fetch_public.py --self-test
 python chatgpt-contributions/data/fetch_public.py --source shell-safety --limit 100
-python chatgpt-contributions/fetch_public.py --source all --tool-map tool-map.json
+python chatgpt-contributions/data/fetch_public.py --source all --tool-map tool-map.json
 ```
 
 `all` imports only training splits from Shell Safety, Glaive, Hermes, and KRLabs. xLAM is deliberately opt-in because Hugging Face marks it gated; accept the upstream conditions and authenticate first, then run `--source xlam`. Set `HF_TOKEN` in the environment if required. The tool map is an explicit JSON object mapping external function names to LocalPilot tool names and optional argument renames, for example:
