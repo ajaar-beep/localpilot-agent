@@ -102,7 +102,9 @@ fn edit_text(text: &str, old: &str, new: &str) -> Result<String> {
         let crlf = |s: &str| s.replace("\r\n", "\n").replace('\n', "\r\n");
         old = crlf(&old); new = crlf(&new);
     }
-    match text.match_indices(&old).count() {
+    if old == new { return Err(anyhow!("old_text and new_text are the same, so nothing would change.")); }
+    // Counts overlapping matches too.
+    match text.char_indices().filter(|(i, _)| text[*i..].starts_with(&old)).count() {
         1 => Ok(text.replacen(&old, &new, 1)),
         0 => Err(anyhow!("old_text was not found. Read the file and copy the text exactly, including spaces.")),
         n => Err(anyhow!("old_text appears {} times. Add surrounding lines so it appears once.", n)),

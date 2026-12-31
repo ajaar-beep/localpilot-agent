@@ -7,6 +7,8 @@ mod tests11 {
         assert!(edit_text("a a", "a", "b").unwrap_err().to_string().contains("2 times"));
         assert!(edit_text("abc", "z", "b").unwrap_err().to_string().contains("not found"));
         assert!(edit_text("abc", "", "b").is_err());
+        assert!(edit_text("abc", "b", "b").is_err());
+        assert!(edit_text("aaa", "aa", "b").unwrap_err().to_string().contains("2 times"));
     }
     #[test] fn no_blind_overwrite() {
         let d = std::env::temp_dir().join(format!("lp11-{}", std::process::id())); let _ = fs::remove_dir_all(&d);
