@@ -135,102 +135,65 @@ The licence of a third-party conversion must be checked at that conversion repos
 
 ## 5. Proposed main-model plan → user approval → tiny-model tool-call flow
 
-The intended separation is:
+The plan is a short, human-readable numbered list. It describes work and expected evidence, not tool names, schemas, or arguments. The main model does not receive tool schemas and does not author tool-call JSON.
 
-1. **Main model plans.** It decomposes the user's request into a small, explicit sequence of steps. Each step states its purpose, required tool group, exact argument requirements, expected result, and stop conditions.
-2. **User approves the plan.** Approval authorizes the proposed scope only; it does not grant blanket permission to execute future operations.
-3. **Main model specifies the current tool request.** It supplies the tiny model with one approved step, the allowed tool names, exact argument requirements, and only the evidence needed for that step.
-4. **Tiny DG formats one call.** It selects one allowed tool and returns strict JSON. It does not re-plan, expand scope, execute tools, or answer the user.
-5. **Static Gatekeeper validates and asks.** SG checks the actual tool name, argument schema, tool group, path/command policy, output budget, and redaction. It still obtains the exact per-operation user approval required by policy.
-6. **Execution returns evidence.** SG cleans and bounds the result. The main model uses that result to advance or revise the plan. A material scope change returns to the user for approval.
+### 1. Plan and approval
 
-### Main-model plan format
+The main model proposes a small sequence such as:
 
-Use versioned JSON, not free-form prose. Example:
+1. Find the configuration file that defines the picker endpoint.
+2. Read the relevant setting and its surrounding lines.
+3. Report the value and cite the file and line range; do not edit anything.
 
-```json
-{
-  "schema_version": 1,
-  "goal": "Find the configured picker endpoint and report its source.",
-  "steps": [
-    {
-      "id": "s1",
-      "depends_on": [],
-      "tool_group": "read",
-      "instruction": "Search the workspace for the literal key picker_endpoint.",
-      "allowed_tools": ["workspace_search"],
-      "tool_request": {
-        "tool": "workspace_search",
-        "arguments": {"query": "picker_endpoint"}
-      },
-      "expected_result": "Matching file path and line, or an explicit no-match result.",
-      "stop_if": ["No match", "Workspace path validation fails"]
-    },
-    {
-      "id": "s2",
-      "depends_on": ["s1"],
-      "tool_group": "read",
-      "instruction": "Read the exact file found in s1 and return the relevant surrounding lines.",
-      "allowed_tools": ["workspace_read"],
-      "tool_request": {
-        "tool": "workspace_read",
-        "arguments": {"path": "<exact path from s1>", "offset": 0}
-      },
-      "expected_result": "The setting declaration and its surrounding context.",
-      "stop_if": ["The path is missing", "The path is outside the workspace"]
-    }
-  ],
-  "completion_check": "Report the setting, source path, and evidence. Do not edit files."
-}
-```
+The UI displays the list and asks the user to approve, reject, or request changes. Approval authorizes only the plan's stated scope. It is not blanket permission to run tools or bypass per-operation approval. The plan is versioned and stored with status and evidence so it can be resumed; its human-readable step descriptions are the authoritative scope.
 
-The main model must produce exact arguments wherever it can. Placeholders such as `<exact path from s1>` are resolved only from validated prior evidence, never guessed by the DG. The plan's `tool_group` is descriptive; SG derives the real group from the actual tool and does not trust the model's label.
+### 2. Plain-language request for one step
 
-### Tiny-model input and output contract
+For each approved step, the main model receives the shared constraints and relevant validated evidence, then states in plain words what it needs done. It must not name a tool or provide a schema-shaped argument object. For example:
 
-Prompt:
+> Search the current workspace for the exact text 'picker_endpoint'. Return matching file paths and line numbers. Do not modify anything.
 
-```text
-SYSTEM
-You are a tool-call formatter, not a planner or executor.
-Use only the single approved step and the supplied tool schemas.
-Do not add steps, change the goal, broaden paths, invent arguments, or choose
-a tool outside allowed_tools. Do not execute tools or write an explanation.
-Return exactly one JSON object matching the output schema.
+The request is limited to the current approved step. The Static Gatekeeper (SG) supplies the tiny model (Dynamic Gatekeeper, DG) with the available tool definitions that SG has already enabled for that step. These schemas come from the application, not from the main model.
 
-INPUT
-{
-  "step": { ...one approved step... },
-  "allowed_tools": [ ... ],
-  "tool_schemas": { ...only the allowed schemas... },
-  "validated_evidence": [ ...minimum prior evidence... ]
-}
+### 3. Tiny model proposes one call
 
-OUTPUT
-Either:
-{"status":"call","tool":"<allowed tool name>","arguments":{...}}
-or:
-{"status":"clarify","question":"<one missing material detail>"}
-or:
-{"status":"no_tool"}
-No Markdown, prose, or additional keys.
-```
+The DG translates the plain-language request into one candidate tool name and argument object. It may return a structured 'no_call' or 'uncertain' result instead of guessing. The DG cannot execute tools, alter the approved plan, grant permissions, or expand paths and command scope.
 
-Example DG output:
+### 4. Deterministic validation and exact approval
 
-```json
-{"status":"call","tool":"workspace_search","arguments":{"query":"picker_endpoint"}}
-```
+SG parses the candidate strictly and validates:
 
-If the main model has not supplied enough information to make a safe call, DG returns `clarify`; it must not guess. SG then validates the JSON against the real schema and policy. Even after plan approval, SG still asks for the exact operation approval; approval of a plan is not a permission bypass.
+- exact tool name against the application's current registry;
+- required keys, types, bounds, and rejection of unexpected fields;
+- the tool group and the current approved step's scope;
+- path containment, command policy, and other existing static checks;
+- output and token budgets, secret redaction, and result-envelope requirements.
+
+Only after validation does SG show the exact operation and arguments to the user when policy requires approval. The user approves or rejects that operation. Plan approval never replaces this check. SG is the authority; DG output is untrusted input.
+
+### 5. Wrong, malformed, or uncertain DG output
+
+Fail closed. A malformed JSON object, unknown tool, invalid arguments, scope mismatch, or ambiguous request is not executed and is not silently repaired into a different operation.
+
+- **Malformed or schema-invalid output:** SG rejects it and may give the DG one bounded format-correction attempt using the same request and same allowed schemas. The retry budget is fixed; exhaustion stops the step.
+- **Unknown tool or scope mismatch:** reject without execution. Do not widen the allowed tools or rewrite the plan to fit the candidate.
+- **DG says uncertain / no call:** return control to the main model with the reason. The main model may restate the plain-language need from existing evidence or ask the user for a missing material detail.
+- **Material ambiguity or missing target:** ask the user. Never infer a destructive target, path, command, or permission.
+- **Repeated failure:** stop the step and report the failure. Do not loop indefinitely or fall back to direct model-authored tool calls.
+
+A corrected request must still be validated from the beginning. A user-approved change to the plan is required before expanding the work.
+
+### 6. Evidence and continuation
+
+After a validated, approved operation runs, SG cleans and bounds the result and returns a versioned evidence envelope with the exact tool identity, validated arguments, status, source/path provenance where applicable, truncation metadata, and output. The main model uses that evidence to complete the step or formulate the next step's plain-language request. A new scope or dependency not covered by the approved plan returns to the user.
 
 ### Implementation order
 
-1. Define and version the plan schema; validate it deterministically.
-2. Add plan display and explicit user approval before any step runs.
-3. Feed one approved step at a time to the tiny DG with only its allowed tool schemas.
-4. Validate DG output through SG; keep all existing path, command, budget, redaction, and approval controls.
-5. Store step status and evidence envelopes so plans can resume safely.
-6. Benchmark plan correctness, tool-call exact match, false-allow/false-deny rates, latency, and peak memory before choosing a DG model or adding another runtime.
+1. Define a versioned plan record containing numbered descriptions, dependencies, status, and evidence references; keep tool schemas and arguments out of the plan.
+2. Add a review screen for approve/reject/edit and persist the approved scope.
+3. Have the main model emit one plain-language step request at a time, without tool schemas.
+4. Have DG return exactly one candidate call or an explicit uncertain/no-call result.
+5. Validate through SG, apply a bounded correction policy, and require exact-operation approval before execution.
+6. Store resumable step state and versioned evidence envelopes.
+7. Evaluate plan adherence, call exact match, invalid-call rejection, false-allow rate, clarification quality, latency, and peak memory. DG remains optional and must demonstrate a measurable gain over SG-only behavior.
 
-**Do not let the tiny model become the permission authority.** It is a constrained formatter/selector; SG remains the security boundary and the main model remains responsible for planning and interpreting results.
