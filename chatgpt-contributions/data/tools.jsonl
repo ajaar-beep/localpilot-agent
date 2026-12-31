@@ -1,24 +1,24 @@
 {"text":"Show the top-level entries in the working directory.","tool":"workspace_list","arguments":{"path":""}}
 {"text":"List the source files beneath src.","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Which test directories are present under tests?","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Inspect the documentation folder's immediate contents.","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Show the contribution files and subfolders.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List the immediate contents of the `docs` directory.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List files and subfolders under `chatgpt-contributions`.","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List benchmark fixtures in `benchmarks` without opening them.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
 {"text":"List benchmark fixtures without opening them.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
 {"text":"Give me the file names and byte sizes at the repository root.","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Report the entries and sizes under src.","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Show names and sizes for the test fixtures.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Show names and sizes of entries under `tests`.","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Inventory documentation files and folders under `docs`.","tool":"workspace_list","arguments":{"path":"tests"}}
 {"text":"Inventory documentation assets with their file sizes.","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"What files and folders are in chatgpt-contributions?","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show the current contents and sizes of entries in `benchmarks`.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
 {"text":"Show the current benchmark directory contents and sizes.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Inspect the workspace root before we choose files to read.","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Show the first-level directory entries under `src`.","tool":"workspace_list","arguments":{"path":""}}
 {"text":"Show the source tree's first-level directory entries.","tool":"workspace_list","arguments":{"path":"src"}}
 {"text":"Check what is currently stored in tests.","tool":"workspace_list","arguments":{"path":"tests"}}
 {"text":"List the available docs and subdirectories.","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Look through chatgpt-contributions and list its entries.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show the direct contents of the `benchmarks` directory.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
 {"text":"Show the benchmark folder's direct contents.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
 {"text":"Create an inventory of root-level workspace entries.","tool":"workspace_list","arguments":{"path":""}}
 {"text":"What are the direct children of src?","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Give me a directory inventory of tests.","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inspect the first-level contents of the `docs` directory.","tool":"workspace_list","arguments":{"path":"tests"}}
 {"text":"Inspect the documentation tree's first level.","tool":"workspace_list","arguments":{"path":"docs"}}
 {"text":"List files in chatgpt-contributions so I can locate a report.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
 {"text":"Inventory the benchmarks folder before evaluation.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
@@ -26,7 +26,7 @@
 {"text":"Which modules are in src right now?","tool":"workspace_list","arguments":{"path":"src"}}
 {"text":"Check the contents of the tests directory.","tool":"workspace_list","arguments":{"path":"tests"}}
 {"text":"Show me the docs directory listing.","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"List all task and report files under chatgpt-contributions.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Display the immediate entries under `benchmarks`.","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
 {"text":"Display the benchmark folder's immediate entries.","tool":"workspace_list","arguments":{"path":"benchmarks"}}
 {"text":"Open README.md from its first byte; I need the opening setup section.","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
 {"text":"Read the beginning of Cargo.toml so I can check package metadata.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
@@ -39,13 +39,13 @@
 {"text":"Continue src/tools.rs at byte 128 without changing its contents.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
 {"text":"Read the next chunk of localpilot.toml beginning at byte 128.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
 {"text":"Resume README.md at byte 256; I need the later installation details.","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
-{"text":"Read Cargo.toml from byte 256 to inspect the remaining dependency entries.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
+{"text":"Continue reading `src/main.rs` at byte 256 for the next implementation section.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
 {"text":"Continue the main module at byte 256 for the next implementation section.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
-{"text":"Open src/tools.rs at byte 256 and return the exact text.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
+{"text":"Continue reading `localpilot.toml` at byte 256.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
 {"text":"Continue the configuration file at byte 256.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
 {"text":"Read README.md from byte 384 to reach the command reference.","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
-{"text":"Continue Cargo.toml from byte 384; return the original bytes as text.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
-{"text":"Read the main Rust module starting at byte 384.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
+{"text":"Read `src/main.rs` starting at byte 384.","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
+{"text":"Continue reading `src/tools.rs` from byte 384.","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
 {"text":"Continue the tool definitions file from byte 384.","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
 {"text":"Read localpilot.toml from byte 384 to inspect its later settings.","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
 {"text":"Resume README.md at byte 512 and preserve the exact source.","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
@@ -102,7 +102,7 @@
 {"text":"Find the max_output_bytes setting and its uses.","tool":"workspace_search","arguments":{"query":"max_output_bytes"}}
 {"text":"Search for server_command in the configuration and startup code.","tool":"workspace_search","arguments":{"query":"server_command"}}
 {"text":"Find where model_name is parsed or assigned.","tool":"workspace_search","arguments":{"query":"model_name"}}
-{"text":"Locate the secret-redaction implementation and its call sites.","tool":"workspace_search","arguments":{"query":"redact"}}
+{"text":"Search workspace files for the literal string `truncate`.","tool":"workspace_search","arguments":{"query":"redact"}}
 {"text":"Search for the output truncation logic.","tool":"workspace_search","arguments":{"query":"truncate"}}
 {"text":"Find code that handles file-read offset values.","tool":"workspace_search","arguments":{"query":"offset"}}
 {"text":"Locate the path validation checks used by workspace tools.","tool":"workspace_search","arguments":{"query":"path validation"}}
@@ -115,7 +115,7 @@
 {"text":"Search for the persistent memory feature.","tool":"workspace_search","arguments":{"query":"memory"}}
 {"text":"Find the code that selects or lists skills.","tool":"workspace_search","arguments":{"query":"skills"}}
 {"text":"Locate all uses of the endpoint configuration key.","tool":"workspace_search","arguments":{"query":"endpoint"}}
-{"text":"Search for cargo test commands in project documentation.","tool":"workspace_search","arguments":{"query":"cargo test"}}
+{"text":"Search workspace files for the literal string `version =`.","tool":"workspace_search","arguments":{"query":"cargo test"}}
 {"text":"Find the package version declaration.","tool":"workspace_search","arguments":{"query":"version ="}}
 {"text":"Locate the read_only flag and the code that consumes it.","tool":"workspace_search","arguments":{"query":"read_only"}}
 {"text":"On Windows, show the current working directory.","tool":"powershell","arguments":{"command":"Get-Location"}}
