@@ -100,15 +100,15 @@ def first_json_after(text: str, position: int) -> dict[str, Any] | None:
 
 
 def parse_glaive(sample: str) -> tuple[str | None, dict[str, Any] | None]:
-    user = re.search(r"\\bUSER:\\s*", sample)
+    user = re.search(r"\bUSER:\s*", sample)
     if not user:
         return None, None
-    next_user = re.search(r"\\nUSER:\\s*", sample[user.end():])
+    next_user = re.search(r"\nUSER:\s*", sample[user.end():])
     end = user.end() + next_user.start() if next_user else len(sample)
     turn = sample[user.end():end]
-    next_role = re.search(r"\\n(?:ASSISTANT|FUNCTION RESPONSE):", turn)
+    next_role = re.search(r"\n(?:ASSISTANT|FUNCTION RESPONSE):", turn)
     text = turn[:next_role.start()] if next_role else turn
-    markers = list(re.finditer(r"<functioncall>\\s*", turn))
+    markers = list(re.finditer(r"<functioncall>\s*", turn))
     if len(markers) > 1:
         return None, None
     if not markers:
@@ -138,7 +138,7 @@ def parse_hermes(row: dict[str, Any]) -> tuple[str | None, dict[str, Any] | None
             if role not in {"gpt", "assistant"} or not isinstance(reply.get("value"), str):
                 continue
             text = reply["value"]
-            markers = list(re.finditer(r"<tool_call>\\s*", text))
+            markers = list(re.finditer(r"<tool_call>\s*", text))
             if len(markers) > 1:
                 return None, None
             if markers:
