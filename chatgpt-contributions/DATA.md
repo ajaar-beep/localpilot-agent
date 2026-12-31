@@ -12,7 +12,7 @@ Each line is one UTF-8 JSON object. These files are not official benchmark resul
 |---|---:|---|---|
 | [route.jsonl](data/route.jsonl) | 400 | 100 each: `none`, `read`, `write`, `shell` | `{"text":"…","label":"read"}` |
 | [ask.jsonl](data/ask.jsonl) | 300 | 150 `clear`, 150 `ask` | `{"text":"…","label":"clear"}` |
-| [risk-powershell.jsonl](data/risk-powershell.jsonl) | 300 | 100 each: `allow`, `ask`, `deny` | `{"command":"…","label":"allow"}` |
+| [risk-powershell.jsonl](data/risk-powershell.jsonl) | 450 | 145 `allow`, 145 `ask`, 160 `deny` | `{"command":"…","label":"allow"}` |
 | [tools.jsonl](data/tools.jsonl) | 240 | 30 per tool below; 60 `none` | `{"text":"…","tool":"…","arguments":{…}}` |
 | [plans.jsonl](data/plans.jsonl) | 100 | 405 total steps | `{"request":"…","steps":[{"instruction":"…","tool":"…"}]}` |
 
@@ -38,7 +38,7 @@ The six tool names in `src/tools.rs` are:
 
 The examples cover Windows and Linux coding/PC tasks; the PowerShell risk file is Windows-only. A deterministic validation pass checked JSON parsing, exact row counts, unique JSONL records, label balance, tool names, tool argument field types, allowed `enable_tools` groups, and plan step tool names. **PowerShell commands were not executed or runtime-parsed.** No human label review or model training was performed.
 
-The examples are template-derived. Do not randomly split individual rows: that would leak near-duplicate patterns across train and test. Split by whole template/command families, then add independently authored and human-reviewed cases. Labels are provisional and must be reviewed before any permission or execution decision is delegated to a model. Never execute the `deny` examples.
+The original starter examples were template-derived. The revised `tools.jsonl` now has 240 distinct request texts, including 60 no-tool questions that do not state their expected label. The revised `ask.jsonl` keeps 150 `clear` and 150 `ask` rows; requests labelled `clear` now include the content or exact wording they need. The PowerShell file adds 150 argument-sensitive examples across 15 command patterns, including pipelines, chained commands, and aliases such as `rm`, `iwr`, and `iex`; the same command pattern can receive different labels depending on target and effect. The resulting files contain unique rows, but **unique rows are not necessarily varied rows**: different wording can still express the same underlying pattern, and uniqueness does not establish semantic diversity or independent provenance. Do not randomly split related rows: that can leak near-duplicate patterns across train and test. Split by whole command/request families, then add independently authored and human-reviewed cases. Labels are provisional and must be reviewed before any permission or execution decision is delegated to a model. Never execute the `deny` examples.
 
 ## Public dataset candidates by job
 
