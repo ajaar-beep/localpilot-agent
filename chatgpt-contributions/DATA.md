@@ -144,7 +144,7 @@ python chatgpt-contributions/data/fetch_public.py --source all --tool-map tool-m
 }
 ```
 
-Mappings are accepted only if the resulting tool name, argument keys, and value types match LocalPilot's current tool schema. Unmapped or incompatible calls are skipped, not guessed. Glaive/Hermes no-call examples may be imported as `tool: "none"`. The manifest records pinned revision, declared licence, raw rows seen, converted rows, skipped rows, label method, output SHA-256, and errors.
+Mappings are accepted only if the resulting tool name, argument keys, and value types match LocalPilot's current tool schema. Unmapped or incompatible calls are skipped, not guessed. Glaive/Hermes no-call examples may be imported as `tool: "none"`. The manifest records pinned revision, declared licence, raw rows seen, converted rows, skipped rows, label method, per-file label/tool distributions, output SHA-256, and errors.
 
 The importer creates:
 - `risk-powershell.jsonl`: only Shell Safety training rows where `shell == "powershell"`; preserves the upstream `allow/ask/deny` label and session context.
@@ -236,6 +236,6 @@ No inspected public dataset maps cleanly to LocalPilot's `none/read/write/shell`
 ### Import status and constraints
 
 - The five starter JSONL files committed in `data/` remain synthetic and unchanged by public imports.
-- `fetch_public.py` was added, but **not executed in this environment**: the optional `datasets` package is not installed and outbound access from the available Python/container runtime is unavailable. The dependency-free `--self-test` remains unrun. Dataset imports require a networked Python environment with `datasets` installed; the available runtime lacked that package and could not fetch the committed script.
+- `fetch_public.py` was added, but **not executed in this environment**: the optional `datasets` package is not installed and outbound access from the available Python/container runtime is unavailable. The dependency-free `--self-test` remains unrun. Dataset imports require a Python environment with `datasets` installed and access to Hugging Face; the available Python environment lacked that package, and the committed script could not be staged into the available container for execution.
 - The script pins the inspected dataset revisions and only requests `train` splits. It does not access benchmark test splits; it excludes SWE-derived KRLabs rows explicitly.
 - Licence declarations are upstream metadata summaries, not legal advice. Keep third-party raw and converted data outside the repository unless redistribution rights, attribution, and downstream terms are reviewed.
