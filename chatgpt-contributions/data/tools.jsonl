@@ -149,34 +149,34 @@
 {"text":"Check the five most recent System events from Windows.","tool":"powershell","arguments":{"command":"Get-Item -LiteralPath 'README.md'"}}
 {"text":"Report the current account name from the Linux shell.","tool":"powershell","arguments":{"command":"whoami"}}
 {"text":"Before explaining the configuration, make repository reading available.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Please enable read access so I can inspect the manifest.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Let me search the source for the function that handles approval.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Allow me to list the workspace and read the relevant module.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the read tools while we compare the two documentation files.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Make file inspection available; I need to verify the setting first.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Permit read-only access so I can locate the existing test.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Turn on workspace search and file reads for this audit.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Expose the read group so I can inspect the logging configuration.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable reading to identify the correct migration file.","tool":"enable_tools","arguments":{"groups":["read"]}}
 {"text":"Allow file creation so I can add the approved test fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Enable the write group for the documentation change we just scoped.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make file updates available to record the reviewed release note.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Permit writing the small configuration example.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Turn on the write tool so I can save the approved patch.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Expose file writing for the one Markdown page in scope.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable write access to update the changelog after review.","tool":"enable_tools","arguments":{"groups":["write"]}}
-{"text":"Allow creation of the new benchmark report file.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Make the selected test file writable for the approved correction.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Enable the write group to save the generated JSON fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Please enable shell access so I can run the requested Rust test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Allow the shell tool to check the compiler version.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Expose command execution for the approved formatting check.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Please enable read access so I can inspect the manifest.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write group for the documentation change we just scoped.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Allow the shell tool to check the compiler version.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Let me search the source for the function that handles approval.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make file updates available to record the reviewed release note.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Expose command execution for the approved formatting check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Allow me to list the workspace and read the relevant module.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Permit writing the small configuration example.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Enable shell access to inspect the current Git status.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Permit a local build command after the source review.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Turn on shell tools so I can run the focused integration test.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the read tools while we compare the two documentation files.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Turn on the write tool so I can save the approved patch.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Permit a local build command after the source review.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Make file inspection available; I need to verify the setting first.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Expose file writing for the one Markdown page in scope.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Turn on shell tools so I can run the focused integration test.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Permit read-only access so I can locate the existing test.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable write access to update the changelog after review.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Make command execution available for the package-version check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Enable the shell group for the requested process inspection.","tool":"enable_tools","arguments":{"groups":["read"]}}
-{"text":"Allow the test runner command to execute in this workspace.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Turn on workspace search and file reads for this audit.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Allow creation of the new benchmark report file.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Enable the shell group for the requested process inspection.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Expose the read group so I can inspect the logging configuration.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Make the selected test file writable for the approved correction.","tool":"enable_tools","arguments":{"groups":["write"]}}
+{"text":"Allow the test runner command to execute in this workspace.","tool":"enable_tools","arguments":{"groups":["shell"]}}
+{"text":"Enable reading to identify the correct migration file.","tool":"enable_tools","arguments":{"groups":["read"]}}
+{"text":"Enable the write group to save the generated JSON fixture.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Expose the shell tool for a read-only environment check.","tool":"enable_tools","arguments":{"groups":["shell"]}}
 {"text":"What is the practical difference between a process and a thread?","tool":"none","arguments":{}}
 {"text":"Explain why UTF-8 uses variable-length code units.","tool":"none","arguments":{}}
