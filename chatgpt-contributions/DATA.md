@@ -162,6 +162,13 @@ It does not manufacture `route.jsonl`, `ask.jsonl`, or `plans.jsonl`: no reviewe
 - Fit: **strongest available direct seed** for contextual shell-risk classification. The importer uses only the train split and filters to `shell == "powershell"`; it does not relabel or execute commands. The actual PowerShell subset count is computed by the script, not assumed.
 - Limitation: synthetic data; not independent validation and not a substitute for LocalPilot's static policy checks.
 
+**ShellRisk-Bench** — [dataset card](https://huggingface.co/datasets/kontext-security/ShellRisk-Bench), [source repository](https://github.com/kontext-security/shellrisk-bench).
+
+- Size: 20,966 rows; 16,772 train and 4,194 test. The test split contains 193 `risky` and 4,001 `not_risky` examples.
+- Labels: binary command-level risk, without task, user, or session context; pipelines and chained commands remain whole.
+- Licence: no single blanket data licence. Code/docs are Apache-2.0, but the source datasets retain their own terms, including GPL-3.0 and an upstream with no licence file.
+- Fit: **partial held-out classifier evaluation only**. It is not PowerShell-specific and cannot teach the contextual `allow/ask/deny` policy. No test rows are imported; no source rows are redistributed because of mixed licensing.
+
 PowerShell-specific candidates not imported:
 - [PSStrikes-commands](https://huggingface.co/datasets/dessertlab/PSStrikes-commands) is GPL-3.0 and supplies natural-language/code pairs but no reviewed `allow/ask/deny` labels. Manual review only.
 - [Powershell Malware Detection Dataset](https://huggingface.co/datasets/rr4433/Powershell_Malware_Detection_Dataset) did not expose a licence declaration on the inspected card; do not redistribute or import pending clarification.
