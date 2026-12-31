@@ -33,3 +33,18 @@ No application code, configuration, workflow, or dataset files changed. Commits 
 
 ## Main conclusion
 Keep one coordinator and a bounded, typed task/evidence ledger. Decompose only at independently verifiable boundaries. Use deterministic SG validation and postcondition checks regardless of model output format. Start serialized; add a tiny model, memory retrieval, protocol adapter or speculative decoding only after a paired experiment shows a net gain under the actual Windows/llama.cpp resource budget.
+
+
+## Follow-up: when multi-agent systems can outperform
+Added an evidence-backed section to RESEARCH-3.md after the initial TASK-010 completion, addressing the user's follow-up question. It covers:
+- Breadth-first research with distinct source assignments (Anthropic internal evaluation; caveats on matched budget and missing absolute scores).
+- Tasks with genuinely different local observations (MAC Bench; independent attempts versus communication ablation).
+- Inputs beyond one context window (Chain of Agents; chained evidence versus naive parallel summaries).
+- Heterogeneous planner/executor/verifier roles (AgentCARD; role-order sensitivity and hardware caveats).
+- Independent candidate diversity versus debate (Beyond Symmetric Agents; voting, cost and correlation caveats).
+- Worker failure tolerance (ScaleMAS; injected failures, with limits on corrupt plausible outputs).
+- Competing hypotheses for software debugging (SWE-Debate; ablation, token/cost and contamination caveats).
+
+The added section explicitly distinguishes parallelism from communication, Pass@N from selectable deployed accuracy, and equal-cost from equal-deadline comparisons. It recommends a bounded first LocalPilot experiment using independent read-only evidence tasks or isolated hypotheses, while preserving one SG-owned coordinator.
+
+No application code or runtime behavior changed. No LocalPilot benchmark was run. The added results are literature/benchmark findings, not claims about performance on the user's hardware.
