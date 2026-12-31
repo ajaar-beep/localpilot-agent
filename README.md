@@ -108,7 +108,7 @@ On Windows, run the benchmark script from Git Bash, then run the Cargo commands 
 
 ## Licence and benchmark credits
 
-The package manifest declares **MIT**. The repository currently has no root `LICENSE` file; add the license text before treating a source archive as a complete legal distribution.
+LocalPilot is released under the [MIT licence](LICENSE).
 
 The calibration fixtures are sourced unmodified under Apache-2.0:
 
