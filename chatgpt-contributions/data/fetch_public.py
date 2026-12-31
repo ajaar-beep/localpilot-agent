@@ -452,6 +452,9 @@ def main() -> int:
     existing = [name for name in names + ["manifest.json"] if (output_dir / name).exists()]
     if existing and not args.force:
         parser.error(f"output exists ({', '.join(existing)}); use --force to replace it")
+    if args.force:
+        for name in existing:
+            (output_dir / name).unlink()
 
     selected = list(SOURCES) if args.source == "all" else [args.source]
     if args.source == "all":
