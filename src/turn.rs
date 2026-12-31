@@ -57,7 +57,7 @@ fn outgoing_message(message: &ChatMessage, redact_secrets: bool) -> Value {
 }
 fn tool_schema(name: &str) -> Option<Value> {
     match name {
-        "workspace_list" | "workspace_read" | "workspace_write" | "workspace_search"
+        "workspace_list" | "workspace_read" | "workspace_write" | "workspace_edit" | "workspace_search"
         | "powershell" | "enable_tools" => Some(tool_def(name)["function"]["parameters"].clone()),
         "recall" => Some(recall_def()["function"]["parameters"].clone()),
         "skill_load" => Some(json!({"type":"object","properties":{"name":{"type":"string"}},"required":["name"]})),
@@ -287,7 +287,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                     Ok(r) => {
                         let (out, err) = (clean_tool_bytes(&r.stdout), clean_tool_bytes(&r.stderr));
                         let (stored_out, stored_err) = (String::from_utf8_lossy(&r.stdout).to_string(), String::from_utf8_lossy(&r.stderr).to_string());
-                        if r.truncated { app.log("[output capture limit reached; remaining process output was discarded]"); }
+                        if r.truncated { app.log("[output was long: the start and the end were kept, the middle was left out]"); }
                         if r.leftover_killed { app.log("[background processes still attached to the command were terminated]"); }
                         app.log(format!("[process status: {}; exit code: {}; duration: {} ms]", r.status, r.code.map(|v| v.to_string()).unwrap_or_else(|| "unavailable".into()), r.ms));
                         app.store.finish_tool(rid, &stored_out, &stored_err, r.code, r.ms, r.status)?;
@@ -298,9 +298,13 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                 }
             } else {
                 app.log(format!("[tool request] {} {}", name, head(&args.to_string(), 300)));
+                // Do not ask the user to approve a write that will be refused.
+                if name == "workspace_write" && resolve(&app.config, args["path"].as_str().unwrap_or("")).is_ok_and(|p| !app.read_log.may_overwrite(&p)) {
+                    app.log(format!("[tool blocked: {}]", UNREAD)); app.store.begin_tool(&id, &name, None, None, "unread")?; app.push_message(ChatMessage::tool(id, UNREAD.into()))?; continue;
+                }
                 if app.perm(&name) == "ask" {
                     let target = resolve(&app.config, args["path"].as_str().unwrap_or("")).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string());
-                    let preview = head(args["content"].as_str().unwrap_or(""), 600).to_string();
+                    let preview = if name == "workspace_edit" { format!("--- replace\n{}\n+++ with\n{}", head(args["old_text"].as_str().unwrap_or(""), 600), head(args["new_text"].as_str().unwrap_or(""), 600)) } else { head(args["content"].as_str().unwrap_or(""), 600).to_string() };
                     app.log(format!("[APPROVAL NEEDED] {} → {}\n{}", name, target, preview));
                     app.approval = Some(target); app.status = "Review the request".into(); app.scroll = 0;
                     let ok = wait_for_approval(terminal, app)?; app.approval = None; app.busy_since = Instant::now();
@@ -308,13 +312,13 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
                 }
                 let start = Instant::now();
                 let rid = app.store.begin_tool(&id, &name, None, None, "running")?;
-                let undo = (name == "workspace_write").then(|| snapshot(&app.config, args["path"].as_str().unwrap_or("")));
-                let output = match execute_non_shell(&app.config, &name, &args) {
+                let undo = (name == "workspace_write" || name == "workspace_edit").then(|| snapshot(&app.config, args["path"].as_str().unwrap_or("")));
+                let output = match execute_non_shell(&app.config, &name, &args, &mut app.read_log) {
                     Ok(s) => { app.log(format!("[tool result: {}]\n{}", name, s)); app.store.finish_tool(rid, &s, "", Some(0), start.elapsed().as_millis(), "completed")?; s }
                     Err(e) => { let msg = e.to_string(); app.log(format!("[tool error: {}] {}", name, msg)); app.store.finish_tool(rid, "", &msg, None, start.elapsed().as_millis(), "failed")?; format!("Tool error: {}", clean_tool_text(&msg)) }
                 };
                 match undo {
-                    Some(Ok((path, before))) if !output.starts_with("Tool error") => app.store.add_backup(&plain(&path), before.as_deref(), args["content"].as_str().unwrap_or("").as_bytes())?,
+                    Some(Ok((path, before))) if !output.starts_with("Tool error") => app.store.add_backup(&plain(&path), before.as_deref(), &fs::read(&path)?)?,
                     Some(Err(e)) if !output.starts_with("Tool error") => app.log(format!("[warning: no rollback copy kept: {}]", e)),
                     _ => {}
                 }
