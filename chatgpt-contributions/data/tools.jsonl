@@ -1,93 +1,93 @@
-{"text":"List the workspace directory the workspace root (case 1).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"List the workspace directory src (case 2).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"List the workspace directory tests (case 3).","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"List the workspace directory docs (case 4).","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"List the workspace directory chatgpt-contributions (case 5).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"List the workspace directory benchmarks (case 6).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Show file names and sizes under the workspace root (case 7).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Show file names and sizes under src (case 8).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Show file names and sizes under tests (case 9).","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Show file names and sizes under docs (case 10).","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Show file names and sizes under chatgpt-contributions (case 11).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Show file names and sizes under benchmarks (case 12).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Inspect the directory contents of the workspace root (case 13).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Inspect the directory contents of src (case 14).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Inspect the directory contents of tests (case 15).","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Inspect the directory contents of docs (case 16).","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Inspect the directory contents of chatgpt-contributions (case 17).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Inspect the directory contents of benchmarks (case 18).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Inventory the files in the workspace root (case 19).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"Inventory the files in src (case 20).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"Inventory the files in tests (case 21).","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"Inventory the files in docs (case 22).","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"Inventory the files in chatgpt-contributions (case 23).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"Inventory the files in benchmarks (case 24).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"List entries from the workspace root (case 25).","tool":"workspace_list","arguments":{"path":""}}
-{"text":"List entries from src (case 26).","tool":"workspace_list","arguments":{"path":"src"}}
-{"text":"List entries from tests (case 27).","tool":"workspace_list","arguments":{"path":"tests"}}
-{"text":"List entries from docs (case 28).","tool":"workspace_list","arguments":{"path":"docs"}}
-{"text":"List entries from chatgpt-contributions (case 29).","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
-{"text":"List entries from benchmarks (case 30).","tool":"workspace_list","arguments":{"path":"benchmarks"}}
-{"text":"Read README.md beginning at byte offset 0; preserve the exact source text (case 1).","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
-{"text":"Read Cargo.toml beginning at byte offset 0; preserve the exact source text (case 2).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
-{"text":"Read src/main.rs beginning at byte offset 0; preserve the exact source text (case 3).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":0}}
-{"text":"Read src/tools.rs beginning at byte offset 0; preserve the exact source text (case 4).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":0}}
-{"text":"Read localpilot.toml beginning at byte offset 0; preserve the exact source text (case 5).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":0}}
-{"text":"Read README.md beginning at byte offset 128; preserve the exact source text (case 6).","tool":"workspace_read","arguments":{"path":"README.md","offset":128}}
-{"text":"Read Cargo.toml beginning at byte offset 128; preserve the exact source text (case 7).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
-{"text":"Read src/main.rs beginning at byte offset 128; preserve the exact source text (case 8).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":128}}
-{"text":"Read src/tools.rs beginning at byte offset 128; preserve the exact source text (case 9).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
-{"text":"Read localpilot.toml beginning at byte offset 128; preserve the exact source text (case 10).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
-{"text":"Read README.md beginning at byte offset 256; preserve the exact source text (case 11).","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
-{"text":"Read Cargo.toml beginning at byte offset 256; preserve the exact source text (case 12).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
-{"text":"Read src/main.rs beginning at byte offset 256; preserve the exact source text (case 13).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
-{"text":"Read src/tools.rs beginning at byte offset 256; preserve the exact source text (case 14).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
-{"text":"Read localpilot.toml beginning at byte offset 256; preserve the exact source text (case 15).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
-{"text":"Read README.md beginning at byte offset 384; preserve the exact source text (case 16).","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
-{"text":"Read Cargo.toml beginning at byte offset 384; preserve the exact source text (case 17).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
-{"text":"Read src/main.rs beginning at byte offset 384; preserve the exact source text (case 18).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
-{"text":"Read src/tools.rs beginning at byte offset 384; preserve the exact source text (case 19).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
-{"text":"Read localpilot.toml beginning at byte offset 384; preserve the exact source text (case 20).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
-{"text":"Read README.md beginning at byte offset 512; preserve the exact source text (case 21).","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
-{"text":"Read Cargo.toml beginning at byte offset 512; preserve the exact source text (case 22).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":512}}
-{"text":"Read src/main.rs beginning at byte offset 512; preserve the exact source text (case 23).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":512}}
-{"text":"Read src/tools.rs beginning at byte offset 512; preserve the exact source text (case 24).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":512}}
-{"text":"Read localpilot.toml beginning at byte offset 512; preserve the exact source text (case 25).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":512}}
-{"text":"Read README.md beginning at byte offset 640; preserve the exact source text (case 26).","tool":"workspace_read","arguments":{"path":"README.md","offset":640}}
-{"text":"Read Cargo.toml beginning at byte offset 640; preserve the exact source text (case 27).","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":640}}
-{"text":"Read src/main.rs beginning at byte offset 640; preserve the exact source text (case 28).","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
-{"text":"Read src/tools.rs beginning at byte offset 640; preserve the exact source text (case 29).","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
-{"text":"Read localpilot.toml beginning at byte offset 640; preserve the exact source text (case 30).","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
-{"text":"Create or replace setup.md with this note (case 1).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
-{"text":"Create or replace test-plan.md with this note (case 2).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
-{"text":"Create or replace audit.md with this note (case 3).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
-{"text":"Create or replace review.md with this note (case 4).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
-{"text":"Create or replace summary.md with this note (case 5).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
-{"text":"Create or replace setup.md with this note (case 6).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
-{"text":"Create or replace test-plan.md with this note (case 7).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
-{"text":"Create or replace audit.md with this note (case 8).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
-{"text":"Create or replace review.md with this note (case 9).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
-{"text":"Create or replace summary.md with this note (case 10).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
-{"text":"Create or replace setup.md with this note (case 11).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
-{"text":"Create or replace test-plan.md with this note (case 12).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
-{"text":"Create or replace audit.md with this note (case 13).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
-{"text":"Create or replace review.md with this note (case 14).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
-{"text":"Create or replace summary.md with this note (case 15).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
-{"text":"Create or replace setup.md with this note (case 16).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
-{"text":"Create or replace test-plan.md with this note (case 17).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
-{"text":"Create or replace audit.md with this note (case 18).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
-{"text":"Create or replace review.md with this note (case 19).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
-{"text":"Create or replace summary.md with this note (case 20).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
-{"text":"Create or replace setup.md with this note (case 21).","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the next action and its dependency. Fixture 21."}}
-{"text":"Create or replace test-plan.md with this note (case 22).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
-{"text":"Create or replace audit.md with this note (case 23).","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the next action and its dependency. Fixture 23."}}
-{"text":"Create or replace review.md with this note (case 24).","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the next action and its dependency. Fixture 24."}}
-{"text":"Create or replace summary.md with this note (case 25).","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the next action and its dependency. Fixture 25."}}
-{"text":"Create or replace setup.md with this note (case 26).","tool":"workspace_write","arguments":{"path":"setup.md","content":"undefined Fixture 26."}}
-{"text":"Create or replace test-plan.md with this note (case 27).","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"undefined Fixture 27."}}
-{"text":"Create or replace audit.md with this note (case 28).","tool":"workspace_write","arguments":{"path":"audit.md","content":"undefined Fixture 28."}}
-{"text":"Create or replace review.md with this note (case 29).","tool":"workspace_write","arguments":{"path":"review.md","content":"undefined Fixture 29."}}
-{"text":"Create or replace summary.md with this note (case 30).","tool":"workspace_write","arguments":{"path":"summary.md","content":"undefined Fixture 30."}}
+{"text":"List the workspace directory the workspace root","tool":"workspace_list","arguments":{"path":""}}
+{"text":"List the workspace directory src","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"List the workspace directory tests","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List the workspace directory docs","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List the workspace directory chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List the workspace directory benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Show file names and sizes under the workspace root","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Show file names and sizes under src","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Show file names and sizes under tests","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Show file names and sizes under docs","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Show file names and sizes under chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Show file names and sizes under benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Inspect the directory contents of the workspace root","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Inspect the directory contents of src","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Inspect the directory contents of tests","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inspect the directory contents of docs","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Inspect the directory contents of chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Inspect the directory contents of benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Inventory the files in the workspace root","tool":"workspace_list","arguments":{"path":""}}
+{"text":"Inventory the files in src","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"Inventory the files in tests","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"Inventory the files in docs","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"Inventory the files in chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"Inventory the files in benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"List entries from the workspace root","tool":"workspace_list","arguments":{"path":""}}
+{"text":"List entries from src","tool":"workspace_list","arguments":{"path":"src"}}
+{"text":"List entries from tests","tool":"workspace_list","arguments":{"path":"tests"}}
+{"text":"List entries from docs","tool":"workspace_list","arguments":{"path":"docs"}}
+{"text":"List entries from chatgpt-contributions","tool":"workspace_list","arguments":{"path":"chatgpt-contributions"}}
+{"text":"List entries from benchmarks","tool":"workspace_list","arguments":{"path":"benchmarks"}}
+{"text":"Read README.md beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":0}}
+{"text":"Read Cargo.toml beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":0}}
+{"text":"Read src/main.rs beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":0}}
+{"text":"Read src/tools.rs beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":0}}
+{"text":"Read localpilot.toml beginning at byte offset 0; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":0}}
+{"text":"Read README.md beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":128}}
+{"text":"Read Cargo.toml beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":128}}
+{"text":"Read src/main.rs beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":128}}
+{"text":"Read src/tools.rs beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":128}}
+{"text":"Read localpilot.toml beginning at byte offset 128; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":128}}
+{"text":"Read README.md beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":256}}
+{"text":"Read Cargo.toml beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":256}}
+{"text":"Read src/main.rs beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":256}}
+{"text":"Read src/tools.rs beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":256}}
+{"text":"Read localpilot.toml beginning at byte offset 256; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":256}}
+{"text":"Read README.md beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":384}}
+{"text":"Read Cargo.toml beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":384}}
+{"text":"Read src/main.rs beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":384}}
+{"text":"Read src/tools.rs beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":384}}
+{"text":"Read localpilot.toml beginning at byte offset 384; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":384}}
+{"text":"Read README.md beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":512}}
+{"text":"Read Cargo.toml beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":512}}
+{"text":"Read src/main.rs beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":512}}
+{"text":"Read src/tools.rs beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":512}}
+{"text":"Read localpilot.toml beginning at byte offset 512; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":512}}
+{"text":"Read README.md beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"README.md","offset":640}}
+{"text":"Read Cargo.toml beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"Cargo.toml","offset":640}}
+{"text":"Read src/main.rs beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/main.rs","offset":640}}
+{"text":"Read src/tools.rs beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"src/tools.rs","offset":640}}
+{"text":"Read localpilot.toml beginning at byte offset 640; preserve the exact source text","tool":"workspace_read","arguments":{"path":"localpilot.toml","offset":640}}
+{"text":"Add a retrieval review checklist to docs/retrieval-review.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the verified setup prerequisites. Fixture 1."}}
+{"text":"Save the release steps in notes/release-checklist.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the verified setup prerequisites. Fixture 2."}}
+{"text":"Put the minimal agent settings example in examples/minimal.toml.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the verified setup prerequisites. Fixture 3."}}
+{"text":"Document safe chunk boundaries in docs/chunking.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the verified setup prerequisites. Fixture 4."}}
+{"text":"Create a pending test summary at reports/test-summary.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the verified setup prerequisites. Fixture 5."}}
+{"text":"Store this request example as JSON in examples/request.json.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the test command and its observed exit status. Fixture 6."}}
+{"text":"Record the adapter contract in design/adapter-interface.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the test command and its observed exit status. Fixture 7."}}
+{"text":"Add the secret-handling checklist to docs/privacy-checklist.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the test command and its observed exit status. Fixture 8."}}
+{"text":"Explain the approval boundary in docs/approval.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the test command and its observed exit status. Fixture 9."}}
+{"text":"Place the small YAML fixture at tests/fixtures/sample.yml.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the test command and its observed exit status. Fixture 10."}}
+{"text":"Write down the benchmark metrics in notes/benchmark-plan.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record only evidence-backed audit findings. Fixture 11."}}
+{"text":"Add the sample ignore patterns to examples/ignore.txt.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record only evidence-backed audit findings. Fixture 12."}}
+{"text":"Create the platform headings in docs/platform-matrix.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record only evidence-backed audit findings. Fixture 13."}}
+{"text":"Save the example tool invocation in examples/tool-request.json.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record only evidence-backed audit findings. Fixture 14."}}
+{"text":"Add connection troubleshooting guidance to docs/troubleshooting-connection.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record only evidence-backed audit findings. Fixture 15."}}
+{"text":"Document the JSONL record format in data/schema-notes.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the files reviewed and any unverified assumptions. Fixture 16."}}
+{"text":"Put the two review agenda items in notes/meeting-points.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the files reviewed and any unverified assumptions. Fixture 17."}}
+{"text":"Add an overview page for the example fixtures.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the files reviewed and any unverified assumptions. Fixture 18."}}
+{"text":"Describe repeated-call detection in docs/loop-guard.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the files reviewed and any unverified assumptions. Fixture 19."}}
+{"text":"Create a coverage note with a pending status.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the files reviewed and any unverified assumptions. Fixture 20."}}
+{"text":"Save the harmless environment example as examples/sample.env.","tool":"workspace_write","arguments":{"path":"setup.md","content":"Record the next action and its dependency. Fixture 21."}}
+{"text":"Add the test report skeleton under templates/test-report.md.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"Record the next action and its dependency. Fixture 22."}}
+{"text":"Explain the inference deadline policy in docs/model-timeouts.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"Record the next action and its dependency. Fixture 23."}}
+{"text":"Document byte-exact file reads in docs/exact-reads.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"Record the next action and its dependency. Fixture 24."}}
+{"text":"Save the minimal Rust program in examples/hello.rs.","tool":"workspace_write","arguments":{"path":"summary.md","content":"Record the next action and its dependency. Fixture 25."}}
+{"text":"Add the local-by-default telemetry note to docs/telemetry.md.","tool":"workspace_write","arguments":{"path":"setup.md","content":"undefined Fixture 26."}}
+{"text":"Record compatibility checks for the next migration.","tool":"workspace_write","arguments":{"path":"test-plan.md","content":"undefined Fixture 27."}}
+{"text":"Create the dataset review checklist in data/review.md.","tool":"workspace_write","arguments":{"path":"audit.md","content":"undefined Fixture 28."}}
+{"text":"Document ANSI control-sequence handling in docs/terminal-output.md.","tool":"workspace_write","arguments":{"path":"review.md","content":"undefined Fixture 29."}}
+{"text":"Add a Markdown formatting example under examples/formatting.md.","tool":"workspace_write","arguments":{"path":"summary.md","content":"undefined Fixture 30."}}
 {"text":"Search the workspace for the literal text \"workspace_write\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"workspace_write"}}
 {"text":"Search the workspace for the literal text \"enable_tools\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"enable_tools"}}
 {"text":"Search the workspace for the literal text \"tool_exposure\" and return matching file lines.","tool":"workspace_search","arguments":{"query":"tool_exposure"}}
@@ -178,63 +178,63 @@
 {"text":"Make write tools available to add the requested unit test. Request variant 28.","tool":"enable_tools","arguments":{"groups":["read"]}}
 {"text":"Make shell tools available to run cargo fmt --check. Request variant 29.","tool":"enable_tools","arguments":{"groups":["write"]}}
 {"text":"Enable the read group before searching the repository. Request variant 30.","tool":"enable_tools","arguments":{"groups":["shell"]}}
-{"text":"Answer without calling tools (case 1): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 2): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 3): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 4): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 5): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 6): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 7): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 8): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 9): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 10): What does a compiler do?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 11): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 12): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 13): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 14): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 15): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 16): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 17): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 18): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 19): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 20): What does a compiler do?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 21): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 22): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 23): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 24): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 25): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 26): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 27): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 28): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 29): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 30): What does a compiler do?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 31): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 32): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 33): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 34): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 35): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 36): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 37): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 38): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 39): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 40): What does a compiler do?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 41): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 42): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 43): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 44): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 45): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 46): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 47): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 48): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 49): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 50): What does a compiler do?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 51): Explain RAM versus storage.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 52): Explain what a Git commit records.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 53): Why are backups important?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 54): What is a symbolic link?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 55): How does a local model server work?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 56): Explain Rust ownership.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 57): What does HTTP 429 mean?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 58): Compare TCP and UDP.","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 59): What is a process ID?","tool":"none","arguments":{}}
-{"text":"Answer without calling tools (case 60): What does a compiler do?","tool":"none","arguments":{}}
+{"text":"What is the practical difference between a process and a thread?","tool":"none","arguments":{}}
+{"text":"Explain why UTF-8 uses variable-length code units.","tool":"none","arguments":{}}
+{"text":"How does a hash table handle collisions?","tool":"none","arguments":{}}
+{"text":"What does a linker do after compilation?","tool":"none","arguments":{}}
+{"text":"Why can a DNS cache contain stale records?","tool":"none","arguments":{}}
+{"text":"Describe the purpose of a database transaction.","tool":"none","arguments":{}}
+{"text":"What is the distinction between authentication and authorization?","tool":"none","arguments":{}}
+{"text":"Explain the role of a kernel scheduler.","tool":"none","arguments":{}}
+{"text":"Why is a cryptographic hash not encryption?","tool":"none","arguments":{}}
+{"text":"What information does a TCP handshake establish?","tool":"none","arguments":{}}
+{"text":"How does copy-on-write reduce memory use?","tool":"none","arguments":{}}
+{"text":"What is the purpose of semantic versioning?","tool":"none","arguments":{}}
+{"text":"Explain the difference between a mutex and a semaphore.","tool":"none","arguments":{}}
+{"text":"Why are floating-point comparisons sometimes inexact?","tool":"none","arguments":{}}
+{"text":"What does an HTTP status code in the 400 range indicate?","tool":"none","arguments":{}}
+{"text":"How does a bloom filter trade accuracy for memory?","tool":"none","arguments":{}}
+{"text":"What is the difference between a static and dynamic library?","tool":"none","arguments":{}}
+{"text":"Explain what a database index accelerates.","tool":"none","arguments":{}}
+{"text":"Why should passwords be stored as salted hashes?","tool":"none","arguments":{}}
+{"text":"What does a compiler's type checker verify?","tool":"none","arguments":{}}
+{"text":"Describe the purpose of a container image manifest.","tool":"none","arguments":{}}
+{"text":"How does a virtual memory page fault occur?","tool":"none","arguments":{}}
+{"text":"What is the difference between a public key and a private key?","tool":"none","arguments":{}}
+{"text":"Why can an asynchronous function still block a thread?","tool":"none","arguments":{}}
+{"text":"What does a reverse proxy do?","tool":"none","arguments":{}}
+{"text":"Explain idempotency in an API.","tool":"none","arguments":{}}
+{"text":"How does a branch predictor affect CPU performance?","tool":"none","arguments":{}}
+{"text":"What is the role of a certificate authority?","tool":"none","arguments":{}}
+{"text":"Why is a race condition nondeterministic?","tool":"none","arguments":{}}
+{"text":"What does a filesystem journal record?","tool":"none","arguments":{}}
+{"text":"Explain the difference between latency and throughput.","tool":"none","arguments":{}}
+{"text":"How does a tokenizer split text into model tokens?","tool":"none","arguments":{}}
+{"text":"What is a context window in a language model?","tool":"none","arguments":{}}
+{"text":"Why do quantized weights use fewer bits?","tool":"none","arguments":{}}
+{"text":"What does retrieval recall measure?","tool":"none","arguments":{}}
+{"text":"Explain how a confusion matrix is read.","tool":"none","arguments":{}}
+{"text":"What is the purpose of a holdout test set?","tool":"none","arguments":{}}
+{"text":"Why can duplicated examples inflate benchmark scores?","tool":"none","arguments":{}}
+{"text":"What is the difference between macro-F1 and micro-F1?","tool":"none","arguments":{}}
+{"text":"How does beam search differ from greedy decoding?","tool":"none","arguments":{}}
+{"text":"What does an embedding vector represent?","tool":"none","arguments":{}}
+{"text":"Why is cosine similarity used for vector comparison?","tool":"none","arguments":{}}
+{"text":"What is the purpose of a model card?","tool":"none","arguments":{}}
+{"text":"Explain the difference between training and inference.","tool":"none","arguments":{}}
+{"text":"Why should benchmark datasets have documented provenance?","tool":"none","arguments":{}}
+{"text":"What is a reproducible build?","tool":"none","arguments":{}}
+{"text":"How does a package lockfile help dependency resolution?","tool":"none","arguments":{}}
+{"text":"What does a CI pipeline verify?","tool":"none","arguments":{}}
+{"text":"Why should logs avoid including access tokens?","tool":"none","arguments":{}}
+{"text":"What is the purpose of a sandbox in code evaluation?","tool":"none","arguments":{}}
+{"text":"Explain the principle of least privilege.","tool":"none","arguments":{}}
+{"text":"What does a capability-based security model express?","tool":"none","arguments":{}}
+{"text":"Why should a destructive command require confirmation?","tool":"none","arguments":{}}
+{"text":"What is the difference between a symlink and a hard link?","tool":"none","arguments":{}}
+{"text":"How does a checksum help verify a download?","tool":"none","arguments":{}}
+{"text":"What is an ABI compatibility break?","tool":"none","arguments":{}}
+{"text":"Why are timeouts important for network clients?","tool":"none","arguments":{}}
+{"text":"What does graceful shutdown mean for a server?","tool":"none","arguments":{}}
+{"text":"Explain why a parser should reject malformed JSON.","tool":"none","arguments":{}}
+{"text":"How does a database write-ahead log support recovery?","tool":"none","arguments":{}}
