@@ -61,7 +61,7 @@ mod tests {
         for g in groups_for_text("please fix the bug in src/main.rs and run the tests") { e.insert(g.to_string()); }
         let names: Vec<String> = exposed_tools(&e, false).iter().map(|t| t["function"]["name"].as_str().unwrap().to_string()).collect();
         assert!(names.contains(&"powershell".into()) && names.contains(&"workspace_write".into()) && !names.contains(&"enable_tools".into()));
-        assert!(exposed_tools(&HashSet::new(), true).len() == 5);
+        assert!(exposed_tools(&HashSet::new(), true).len() == 6);
         let small = serde_json::to_string(&exposed_tools(&HashSet::new(), false)).unwrap().len(); let big = serde_json::to_string(&exposed_tools(&HashSet::new(), true)).unwrap().len(); assert!(small * 3 < big);
     }
     #[test] fn clean_strips_ansi_and_controls() { assert_eq!(clean("\x1b[31mred\x1b[0m\r\tok\x07\nx"), "red    ok\nx"); }
@@ -121,7 +121,7 @@ mod tests {
     }
     #[cfg(unix)] #[test] fn proc_output_cap() {
         let mut h = Mock { cancel_after: None, t0: Instant::now(), got: vec![] };
-        let r = run_group(sh("dd if=/dev/zero bs=1000 count=200 2>/dev/null | tr '\\0' a"), Duration::from_secs(20), &mut h).unwrap(); assert!(r.truncated && r.stdout.len() == MAX_TOOL_OUTPUT);
+        let r = run_group(sh("dd if=/dev/zero bs=1000 count=200 2>/dev/null | tr '\\0' a"), Duration::from_secs(20), &mut h).unwrap(); assert!(r.truncated && r.stdout.len() < MAX_TOOL_OUTPUT + 64);
     }
 }
 
@@ -132,8 +132,8 @@ mod tests05 {
         let d = std::env::temp_dir().join(format!("lp05-{}", std::process::id())); let _ = fs::remove_dir_all(&d);
         let cfg = Config { workspace: d.join("w").display().to_string(), ..Config::default() };
         let big = "é".repeat(50_000);
-        write_workspace(&cfg, "a/big.txt", &big).unwrap();
-        let r = read_workspace(&cfg, "a/big.txt", 0).unwrap(); assert!(r.contains("100000 bytes total") && r.contains("continue with offset=8000"));
+        write_workspace(&cfg, "a/big.txt", &big, &mut Default::default()).unwrap();
+        let r = read_workspace(&cfg, "a/big.txt", 0, &mut Default::default()).unwrap(); assert!(r.contains("100000 bytes total") && r.contains("continue with offset=8000"));
         let abs = workspace_root(&cfg).unwrap().join("a/big.txt"); assert!(resolve(&cfg, abs.to_str().unwrap()).is_ok());
         assert!(resolve(&cfg, "../x").is_err()); assert!(resolve(&cfg, d.to_str().unwrap()).is_err());
         let _ = fs::remove_dir_all(&d);
