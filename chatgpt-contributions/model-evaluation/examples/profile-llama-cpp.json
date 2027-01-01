@@ -1,0 +1,11 @@
+{
+  "profile_schema_version": 1,
+  "model": "replace-with-your-model-id",
+  "architecture": "unknown-unverified",
+  "family": "unknown-unverified",
+  "format": "GGUF",
+  "runtime": "llama.cpp OpenAI-compatible server",
+  "runtime_version": "record-the-server-version",
+  "capabilities": ["question_answering"],
+  "provenance": "User must replace placeholders with verified model/runtime metadata."
+}

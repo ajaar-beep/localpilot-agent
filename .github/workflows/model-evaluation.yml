@@ -1,0 +1,42 @@
+name: model-evaluation
+on:
+  push:
+    paths:
+      - "chatgpt-contributions/model-evaluation/**"
+      - ".github/workflows/model-evaluation.yml"
+  pull_request:
+    paths:
+      - "chatgpt-contributions/model-evaluation/**"
+      - ".github/workflows/model-evaluation.yml"
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile evaluator and adapters
+        run: |
+          python -m py_compile chatgpt-contributions/model-evaluation/evaluate.py
+          python -m py_compile chatgpt-contributions/model-evaluation/adapters/*.py
+      - name: Run unit tests
+        run: python -m unittest discover -s chatgpt-contributions/model-evaluation/tests -v
+      - name: Run metric self-test
+        run: python chatgpt-contributions/model-evaluation/evaluate.py --self-test
+      - name: Run classification fixture
+        run: |
+          python chatgpt-contributions/model-evaluation/evaluate.py \
+            --profile chatgpt-contributions/model-evaluation/examples/profile-bert.json \
+            --predictions chatgpt-contributions/model-evaluation/examples/predictions-classification.jsonl \
+            --output ${{ runner.temp }}/classification-results.json
+      - name: Run retrieval fixture
+        run: |
+          python chatgpt-contributions/model-evaluation/evaluate.py \
+            --profile chatgpt-contributions/model-evaluation/examples/profile-embeddings.json \
+            --predictions chatgpt-contributions/model-evaluation/examples/predictions-retrieval.jsonl \
+            --output ${{ runner.temp }}/retrieval-results.json
