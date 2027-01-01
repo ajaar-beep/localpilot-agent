@@ -1,5 +1,7 @@
 # Tiny models for LocalPilot v0.16.1
 
+> PCs with no internet: download everything on your phone using `PHONE.md`.
+
 **Usable today:** picker (embedding) models, and any chat `.gguf` in `models\`. **Not usable:** tool-calling, planner and other tiny models (no code for them yet).
 
 ## 1. Picker models (drop-in)

@@ -19,4 +19,11 @@ curl -fsSL --retry 3 -o "$dir/engine/LICENSE-llama.cpp.txt" "https://raw.githubu
 curl -fsSL --retry 3 -o "$dir/models/picker/LICENSE-Apache-2.0.txt" https://www.apache.org/licenses/LICENSE-2.0.txt
 echo "all-MiniLM-L6-v2 (sentence-transformers), GGUF by second-state. Apache-2.0." > "$dir/models/picker/SOURCE.txt"
 echo "Put your main chat model (.gguf) in this folder, not in picker/. LocalPilot then starts it by itself." > "$dir/models/PUT-YOUR-MODEL-HERE.txt"
+# llama.cpp's Linux build needs OpenSSL 3, which Fedora 45 no longer ships.
+if [ "$(uname -s)" = Linux ]; then
+  command -v patchelf >/dev/null || sudo apt-get install -y -q patchelf >/dev/null
+  cp -L /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 "$dir/engine/"
+  chmod 755 "$dir/engine/libssl.so.3" "$dir/engine/libcrypto.so.3"
+  patchelf --set-rpath '$ORIGIN' "$dir/engine/libssl.so.3"
+fi
 rm -rf kit

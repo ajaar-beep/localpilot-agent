@@ -1,5 +1,7 @@
 # LocalPilot offline handbook (v0.16.1, Windows x64)
 
+> PCs with no internet: download everything on your phone using `PHONE.md`.
+
 ## 1. Download while online
 
 | What | Link |
