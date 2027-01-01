@@ -32,7 +32,7 @@ jobs:
           {
           rustup toolchain install $RUST --profile minimal
           mkdir -p .cargo && cargo +$RUST vendor vendor > .cargo/config.toml
-          7z a -bd -xr'!.git' -xr'!target' -x'!ci.log' /c/kit/LocalPilot-source-offline.zip . > /dev/null
+          7z a -bd -xr'!.git' -x'!ci.log' /c/kit/LocalPilot-source-offline.zip . > /dev/null
           ls -l /c/kit
           } 2>&1 | tee -a ci.log
       - name: Build with no internet, using only the three downloads

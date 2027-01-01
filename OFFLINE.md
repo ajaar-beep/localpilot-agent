@@ -6,8 +6,8 @@
 |---|---|
 | App + llama.cpp + picker model | https://github.com/ajaar-beep/localpilot-agent/releases/download/v0.16.1/LocalPilot-windows-x64.zip |
 | Source + all Rust libraries | https://github.com/ajaar-beep/localpilot-agent/releases/download/v0.16.1/LocalPilot-source-offline.zip |
-| Rust 1.100.1 (GNU) | https://static.rust-lang.org/dist/rust-1.100.1-x86_64-pc-windows-gnu.msi |
-| C compiler: file `w64devkit-x64-*` | https://github.com/skeeto/w64devkit/releases/tag/v2.12.1 |
+| Rust 1.100.1 GNU (383 MB) | https://static.rust-lang.org/dist/rust-1.100.1-x86_64-pc-windows-gnu.msi |
+| C compiler (w64devkit 2.12.1, 70 MB) | https://github.com/skeeto/w64devkit/releases/download/v2.12.1/w64devkit-x64-2.12.1.7z.exe |
 | Only if the app or engine will not start | https://aka.ms/vs/17/release/vc_redist.x64.exe |
 | Checksums | https://github.com/ajaar-beep/localpilot-agent/releases/download/v0.16.1/SHA256-devkit.txt |
 
