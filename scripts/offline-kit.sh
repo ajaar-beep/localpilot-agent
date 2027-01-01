@@ -8,7 +8,8 @@ MODEL=all-MiniLM-L6-v2-Q8_0.gguf
 SHA=263215c3cadd6e16740741a7624ab4cbb6c8e777688bd5331ecfbf5681c2f8ed
 mkdir -p "$dir/engine" "$dir/models/picker" kit
 gh release download "$LLAMA" -R ggml-org/llama.cpp -p "$2" -D kit
-for f in kit/*.zip; do [ -f "$f" ] && unzip -q "$f" -d kit; done
+# Git Bash on Windows has no unzip; 7z is there instead.
+for f in kit/*.zip; do [ -f "$f" ] || continue; if command -v unzip >/dev/null; then unzip -q "$f" -d kit; else 7z x -y -okit "$f" >/dev/null; fi; done
 for f in kit/*.tar.gz; do [ -f "$f" ] && tar -xzf "$f" -C kit; done
 server=$(find kit -type f \( -name llama-server -o -name llama-server.exe \) | head -n 1)
 cp -a "$(dirname "$server")"/. "$dir/engine/"
