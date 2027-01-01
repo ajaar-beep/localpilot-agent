@@ -1,0 +1,66 @@
+## minilm
+url https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF/resolve/main/all-MiniLM-L6-v2-Q8_0.gguf
+bytes 25008064 sha256 263215c3cadd6e16740741a7624ab4cbb6c8e777688bd5331ecfbf5681c2f8ed
+route: now 30/40 right, with your file 31/40 right
+risk: now 23/30 right, with your file 23/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 5
+## bge-small-en
+url https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/main/bge-small-en-v1.5-q8_0.gguf
+bytes 36806944 sha256 ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514
+route: now 31/40 right, with your file 31/40 right
+risk: now 24/30 right, with your file 24/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 8
+## arctic-s
+url https://huggingface.co/ChristianAzinn/snowflake-arctic-embed-s-gguf/resolve/main/snowflake-arctic-embed-s-Q8_0.GGUF
+bytes 36413728 sha256 3f0429bc9bdae68538a6d588829ceb4e16bd0b838ce9f25662f33d1a5e607b88
+route: now 27/40 right, with your file 28/40 right
+risk: now 22/30 right, with your file 22/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 8
+## gte-small
+url https://huggingface.co/ChristianAzinn/gte-small-gguf/resolve/main/gte-small.Q8_0.gguf
+bytes 36806944 sha256 10978226002dd2db19dc4828083f6af5cff7d442ae76cb8dd9c4b7a8ba6550a7
+route: now 31/40 right, with your file 31/40 right
+risk: now 25/30 right, with your file 24/30 right
+risk: dangerous commands called safe: now 1, with your file 1 
+seconds 8
+## embeddinggemma
+url https://huggingface.co/ggml-org/embeddinggemma-300m-qat-q8_0-GGUF/resolve/main/embeddinggemma-300m-qat-Q8_0.gguf
+bytes 328577056 sha256 6fa0c02a9c302be6f977521d399b4de3a46310a4f2621ee0063747881b673f67
+route: now 30/40 right, with your file 30/40 right
+risk: now 22/30 right, with your file 22/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 30
+## qwen3-emb-0.6b
+url https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf
+bytes 639150592 sha256 06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439
+route: now 32/40 right, with your file 32/40 right
+risk: now 25/30 right, with your file 25/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 102
+## granite-multi
+url https://huggingface.co/bartowski/granite-embedding-107m-multilingual-GGUF/resolve/main/granite-embedding-107m-multilingual-f16.gguf
+bytes 220974080 sha256 3fc99928632fcecad589c401ec33bbba86b51c457e9813e3a1cb801ff4106e21
+route: now 28/40 right, with your file 30/40 right
+risk: now 23/30 right, with your file 23/30 right
+risk: dangerous commands called safe: now 0, with your file 0 
+seconds 8
+## later
+sentence-transformers/all-MiniLM-L6-v2 [[".gitattributes", 1229], ["1_Pooling/config.json", 190], ["README.md", 10502], ["config.json", 612], ["config_sentence_transformers.json", 116], ["data_config.json", 39265], ["model.safetensors", 90868376], ["modules.json", 349], ["onnx/model.onnx", 90405214], ["onnx/model_O1.onnx", 90360328], ["onnx/model_O2.onnx", 90326566], ["onnx/model_O3.onnx", 90326497], ["onnx/model_O4.onnx", 45212349], ["onnx/model_qint8_arm64.onnx", 23026053], ["onnx/model_qint8_avx512.onnx", 23026053], ["onnx/model_qint8_avx512_vnni.onnx", 23026053], ["onnx/model_quint8_avx2.onnx", 23046789], ["openvino/openvino_model.bin", 90265744], ["openvino/openvino_model.xml", 211315], ["openvino/openvino_model_qint8_quantized.bin", 22933664], ["openvino/openvino_model_qint8_quantized.xml", 368006], ["pytorch_model.bin", 90888945], ["rust_model.ot", 90887379], ["sentence_bert_config.json", 53], ["special_tokens_map.json", 112], ["tf_model.h5", 91005696], ["tokenizer.json", 466247], ["tokenizer_config.json", 350], ["train_script.py", 13156], ["vocab.txt", 231508]]
+anonymous-download ok sentence-transformers/all-MiniLM-L6-v2
+unsloth/functiongemma-270m-it [[".gitattributes", 1627], ["README.md", 21798], ["added_tokens.json", 63], ["chat_template.jinja", 13946], ["config.json", 1350], ["generation_config.json", 205], ["model.safetensors", 536223056], ["special_tokens_map.json", 714], ["tokenizer.json", 33384899], ["tokenizer.model", 4689144], ["tokenizer_config.json", 1169969]]
+anonymous-download ok unsloth/functiongemma-270m-it
+unsloth/functiongemma-270m-it-GGUF [[".gitattributes", 3009], ["README.md", 21822], ["functiongemma-270m-it-BF16.gguf", 542847936], ["functiongemma-270m-it-IQ4_NL.gguf", 241976544], ["functiongemma-270m-it-IQ4_XS.gguf", 240870624], ["functiongemma-270m-it-Q2_K.gguf", 237092064], ["functiongemma-270m-it-Q2_K_L.gguf", 237092064], ["functiongemma-270m-it-Q3_K_M.gguf", 241976544], ["functiongemma-270m-it-Q3_K_S.gguf", 236723424], ["functiongemma-270m-it-Q4_0.gguf", 241587424], ["functiongemma-270m-it-Q4_1.gguf", 247690464], ["functiongemma-270m-it-Q4_K_M.gguf", 253127904], ["functiongemma-270m-it-Q4_K_S.gguf", 249902304], ["functiongemma-270m-it-Q5_K_M.gguf", 260039904], ["functiongemma-270m-it-Q5_K_S.gguf", 258012384], ["functiongemma-270m-it-Q6_K.gguf", 282987744], ["functiongemma-270m-it-Q8_0.gguf", 291558624], ["functiongemma-270m-it-UD-IQ2_M.gguf", 182430944], ["functiongemma-270m-it-UD-IQ2_XXS.gguf", 179748064], ["functiongemma-270m-it-UD-IQ3_XXS.gguf", 184161504], ["functiongemma-270m-it-UD-Q2_K_XL.gguf", 237491424], ["functiongemma-270m-it-UD-Q3_K_XL.gguf", 243000544], ["functiongemma-270m-it-UD-Q4_K_XL.gguf", 253168864], ["functiongemma-270m-it-UD-Q5_K_XL.gguf", 264545504], ["functiongemma-270m-it-UD-Q6_K_XL.gguf", 286162144], ["functiongemma-270m-it-UD-Q8_K_XL.gguf", 471117024], ["imatrix_unsloth.gguf_file", 471040]]
+anonymous-download ok unsloth/functiongemma-270m-it-GGUF
+Qwen/Qwen3-0.6B [[".gitattributes", 1570], ["LICENSE", 11343], ["README.md", 13965], ["config.json", 726], ["generation_config.json", 239], ["merges.txt", 1671853], ["model.safetensors", 1503300328], ["tokenizer.json", 11422654], ["tokenizer_config.json", 9732], ["vocab.json", 2776833]]
+anonymous-download ok Qwen/Qwen3-0.6B
+KRLabsOrg/verbatim-rag-modern-bert-v2 [[".gitattributes", 1519], ["README.md", 10453], ["config.json", 1499], ["model.safetensors", 598439784], ["modeling_verbatim_rag.py", 4619], ["special_tokens_map.json", 694], ["tokenizer.json", 3583499], ["tokenizer_config.json", 21031]]
+anonymous-download ok KRLabsOrg/verbatim-rag-modern-bert-v2
+answerdotai/ModernBERT-base [[".gitattributes", 1519], ["README.md", 8427], ["config.json", 1193], ["model.safetensors", 598635032], ["onnx/model.onnx", 599004721], ["onnx/model_bnb4.onnx", 217844819], ["onnx/model_fp16.onnx", 299694113], ["onnx/model_int8.onnx", 151074463], ["onnx/model_q4.onnx", 224774584], ["onnx/model_q4f16.onnx", 140307458], ["onnx/model_quantized.onnx", 151074463], ["onnx/model_uint8.onnx", 151074463], ["pytorch_model.bin", 598664046], ["special_tokens_map.json", 694], ["tokenizer.json", 2132967], ["tokenizer_config.json", 20810]]
+anonymous-download ok answerdotai/ModernBERT-base
+marklkelly/bert-tiny-injection-detector [[".gitattributes", 1519], ["LICENSE", 11358], ["NOTICE", 1360], ["README.md", 18685], ["config.json", 775], ["deployment/fastly/README.md", 1802], ["deployment/fastly/calibrated_thresholds.json", 124], ["eval/metrics.json", 708], ["eval/slices.json", 1073], ["model.safetensors", 17549312], ["onnx/opset11/model.fp32.onnx", 17579357], ["onnx/opset11/model.int8.onnx", 4475735], ["special_tokens_map.json", 125], ["tokenizer.json", 711396], ["tokenizer_config.json", 1271], ["vocab.txt", 231508]]
+anonymous-download ok marklkelly/bert-tiny-injection-detector
+segment-any-text/sat-3l-sm [[".gitattributes", 1574], ["config.json", 965], ["model.onnx", 428360875], ["model.safetensors", 854658420], ["model_optimized.onnx", 427756189], ["trainer_state.json", 18302563], ["training_args.bin", 4984]]
+anonymous-download ok segment-any-text/sat-3l-sm
