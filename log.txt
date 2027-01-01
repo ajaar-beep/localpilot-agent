@@ -1,0 +1,51 @@
++ sudo apt-get install -y -q patchelf
++ mkdir t
++ curl -sfL https://github.com/ajaar-beep/localpilot-agent/releases/download/v0.16.1/LocalPilot-linux-x64.tar.gz
++ tar xz -C t
++ cp -L /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 t/engine/
++ chmod 755 t/engine/libssl.so.3 t/engine/libcrypto.so.3
++ patchelf --set-rpath '$ORIGIN' t/engine/libssl.so.3
++ tar czf LocalPilot-linux-x64.tar.gz -C t .
++ for v in 44 45
++ mkdir r44
++ tar xzf LocalPilot-linux-x64.tar.gz -C r44
++ docker run --rm --network none -v /home/runner/work/localpilot-agent/localpilot-agent/r44:/kit -w /kit fedora:44 bash -c 'ldd engine/llama-server | grep -E "ssl|crypto|not found"; ./localpilot --selftest'
+Unable to find image 'fedora:44' locally
+44: Pulling from library/fedora
+74c6c6c29499: Pulling fs layer
+b829c175e852: Download complete
+74c6c6c29499: Download complete
+172ab9654052: Download complete
+74c6c6c29499: Pull complete
+Digest: sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
+Status: Downloaded newer image for fedora:44
+	libssl.so.3 => /kit/engine/libssl.so.3 (0x00007ff602ae7000)
+	libcrypto.so.3 => /kit/engine/libcrypto.so.3 (0x00007ff602400000)
+picker server: ok
+tool choice: 30/40 right
+command risk: 23/30 right, dangerous commands called safe: 0
++ for v in 44 45
++ mkdir r45
++ tar xzf LocalPilot-linux-x64.tar.gz -C r45
++ docker run --rm --network none -v /home/runner/work/localpilot-agent/localpilot-agent/r45:/kit -w /kit fedora:45 bash -c 'ldd engine/llama-server | grep -E "ssl|crypto|not found"; ./localpilot --selftest'
+Unable to find image 'fedora:45' locally
+45: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Download complete
+4c4b1e79eb2f: Download complete
+68dc595a1976: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:45
+	libssl.so.3 => /kit/engine/libssl.so.3 (0x00007fed6e037000)
+	libcrypto.so.3 => /kit/engine/libcrypto.so.3 (0x00007fed6c800000)
+picker server: ok
+tool choice: 30/40 right
+command risk: 23/30 right, dangerous commands called safe: 0
++ sha256sum LocalPilot-linux-x64.tar.gz
++ cat SHA256-linux.txt
+67e5f64a5cc2d38c1f307cf09a6fd4eac6aefa1988f17ef73a08314af4444ae0  LocalPilot-linux-x64.tar.gz
++ gh release upload v0.16.1 LocalPilot-linux-x64.tar.gz SHA256-linux.txt --clobber
++ echo KIT-OK
+KIT-OK
+EXIT 0
