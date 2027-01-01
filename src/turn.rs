@@ -272,6 +272,7 @@ async fn run_turn(client: &reqwest::Client, terminal: &mut Term, app: &mut App, 
             if name == "powershell" {
                 let command = args["command"].as_str().unwrap_or("(missing command)").to_string();
                 app.log("┌── EXACT POWERSHELL COMMAND REQUESTED BY MODEL ──┐"); for line in command.lines() { app.log(format!("│ {}", line)); } app.log("└─────────────────────────────────────────────────┘");
+                if let Some(w) = command_warning(client, app, &command).await { app.log(w); }
                 let approved = app.perm(&name) == "allow" || { app.approval = Some(command.clone()); app.status = "Review exact command".into(); app.scroll = 0; let a = wait_for_approval(terminal, app)?; app.approval = None; app.busy_since = Instant::now(); a };
                 if !approved {
                     app.log("[command denied by user; nothing was executed]"); app.store.begin_tool(&id, &name, Some(&command), Some(false), "denied")?;

@@ -15,7 +15,7 @@ mod tests10 {
         assert!(find_in(&[d.clone()], None).unwrap().is_none());
         fs::create_dir_all(d.join("engine")).unwrap(); fs::create_dir_all(d.join("models")).unwrap();
         fs::write(d.join("engine").join(if cfg!(windows) { "llama-server.exe" } else { "llama-server" }), "x").unwrap();
-        assert!(find_in(&[d.clone()], None).is_err());
+        assert!(find_in(&[d.clone()], None).unwrap().is_none());
         fs::write(d.join("models").join("a.gguf"), "x").unwrap();
         assert!(find_in(&[d.clone()], None).unwrap().unwrap().1.ends_with("a.gguf"));
         fs::write(d.join("models").join("b.gguf"), "x").unwrap();
