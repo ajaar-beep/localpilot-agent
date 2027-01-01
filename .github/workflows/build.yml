@@ -18,7 +18,7 @@ jobs:
       - run: cargo build --release
       - run: |
           mkdir dist
-          cp target/release/localpilot.exe, localpilot.toml, README.md, LICENSE dist
+          cp target/release/localpilot.exe, localpilot.toml, README.md, OFFLINE.md, LICENSE dist
           cp -r skills dist
           cp -r benchmarks dist
       - name: Offline kit
@@ -42,7 +42,7 @@ jobs:
       - run: sh scripts/get-benchmarks.sh benchmarks
       - run: cargo test --release --target x86_64-unknown-linux-musl
       - run: cargo build --release --target x86_64-unknown-linux-musl
-      - run: mkdir dist && cp -r localpilot.toml README.md LICENSE skills benchmarks target/x86_64-unknown-linux-musl/release/localpilot dist
+      - run: mkdir dist && cp -r localpilot.toml README.md OFFLINE.md LICENSE skills benchmarks target/x86_64-unknown-linux-musl/release/localpilot dist
       - name: Offline kit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,7 +66,7 @@ jobs:
           run: |
             cargo test --release
             cargo build --release
-            tar -czf LocalPilot-openbsd-x64.tar.gz localpilot.toml README.md LICENSE skills benchmarks -C target/release localpilot
+            tar -czf LocalPilot-openbsd-x64.tar.gz localpilot.toml README.md OFFLINE.md LICENSE skills benchmarks -C target/release localpilot
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-openbsd-x64
