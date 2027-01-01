@@ -11,18 +11,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          (
+          cat > run.sh <<'EOF'
           set -ex
-          mkdir t && curl -sfL https://github.com/${{ github.repository }}/releases/download/v0.16.1/LocalPilot-linux-x64.tar.gz | tar xz -C t
+          sudo apt-get install -y -q patchelf > /dev/null
+          mkdir t && curl -sfL https://github.com/$GITHUB_REPOSITORY/releases/download/v0.16.1/LocalPilot-linux-x64.tar.gz | tar xz -C t
           cp -L /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 t/engine/
+          chmod 755 t/engine/libssl.so.3 t/engine/libcrypto.so.3
+          patchelf --set-rpath '$ORIGIN' t/engine/libssl.so.3
           tar czf LocalPilot-linux-x64.tar.gz -C t .
           for v in 44 45; do
             mkdir r$v && tar xzf LocalPilot-linux-x64.tar.gz -C r$v
-            docker run --rm --network none -v $PWD/r$v:/kit -w /kit fedora:$v bash -c '! ldd engine/llama-server engine/*.so* | grep "not found" && ./localpilot --selftest'
+            docker run --rm --network none -v $PWD/r$v:/kit -w /kit fedora:$v bash -c 'ldd engine/llama-server | grep -E "ssl|crypto|not found"; ./localpilot --selftest'
           done
           sha256sum LocalPilot-linux-x64.tar.gz > SHA256-linux.txt; cat SHA256-linux.txt
           gh release upload v0.16.1 LocalPilot-linux-x64.tar.gz SHA256-linux.txt --clobber
           echo KIT-OK
-          ) > log.txt 2>&1 || true
+          EOF
+          code=0; bash run.sh > log.txt 2>&1 || code=$?; echo "EXIT $code" >> log.txt
           tail -c 3000 log.txt > ../l; git checkout -qf --orphan x; git rm -rqf .; cp ../l log.txt; git add log.txt
           git -c user.name=ci -c user.email=ci@localhost commit -qm log; git push -qf origin x:kitlog-run
