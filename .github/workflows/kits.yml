@@ -1,0 +1,109 @@
+# Offline kits: built online, each proven offline, then attached to the release.
+name: kits
+on:
+  push:
+    branches: [kits]
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: v0.16.1
+  BASE: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main
+  PKGS: torch==2.16.0 transformers==4.57.6 gguf sentencepiece protobuf
+permissions:
+  contents: write
+jobs:
+  windows-train:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - shell: bash
+        run: |
+          (
+          set -ex
+          k=/c/kit; mkdir -p $k/base/1_Pooling $k/source/src $k/source/chatgpt-contributions
+          cp src/pick_check.json $k/source/src/; cp -r chatgpt-contributions/data $k/source/chatgpt-contributions/
+          cp kits/run-train.cmd tools/finetune_picker.py MODELS.md OFFLINE.md $k/
+          git bundle create $k/localpilot-repo.bundle --all
+          for f in config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json vocab.txt modules.json sentence_bert_config.json config_sentence_transformers.json 1_Pooling/config.json; do curl -sfL -o $k/base/$f $BASE/$f; done
+          curl -sfL -o llama.zip https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13865.zip && 7z x -bd -y -o$k llama.zip > /dev/null
+          curl -sfL -o $k/python-3.13.17-amd64.exe https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe
+          curl -sfL -o $k/vc_redist.x64.exe https://aka.ms/vs/17/release/vc_redist.x64.exe
+          python -m pip download -q -d $k/wheels $PKGS
+          7z a -bd -mx3 LocalPilot-train-windows.zip 'C:\kit\*' > /dev/null
+          # prove it: unpack elsewhere and run with pip unable to reach any index
+          7z x -bd -y -oC:/t LocalPilot-train-windows.zip > /dev/null
+          MSYS2_ARG_CONV_EXCL='*' PIP_NO_INDEX=1 HTTPS_PROXY=http://127.0.0.1:9 cmd /c 'C:\t\run-train.cmd'
+          test -s /c/t/tuned-picker.gguf
+          ls -l LocalPilot-train-windows.zip
+          sha256sum LocalPilot-train-windows.zip > SHA256-train-windows.txt; cat SHA256-train-windows.txt
+          gh release upload $TAG LocalPilot-train-windows.zip SHA256-train-windows.txt --clobber
+          echo KIT-OK
+          ) > log.txt 2>&1
+      - if: always()
+        shell: bash
+        run: |
+          tail -c 4000 log.txt > ../l; git checkout -qf --orphan x; git rm -rqf .; cp ../l log.txt; git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log; git push -qf origin x:kitlog-win
+  linux-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          (
+          set -ex
+          k=$PWD/../kit; mkdir -p $k/base/1_Pooling $k/source/src $k/source/chatgpt-contributions
+          cp src/pick_check.json $k/source/src/; cp -r chatgpt-contributions/data $k/source/chatgpt-contributions/
+          cp kits/run-train.sh tools/finetune_picker.py MODELS.md OFFLINE.md $k/
+          git bundle create $k/localpilot-repo.bundle --all
+          for f in config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json vocab.txt modules.json sentence_bert_config.json config_sentence_transformers.json 1_Pooling/config.json; do curl -sfL -o $k/base/$f $BASE/$f; done
+          curl -sfL https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13865.tar.gz | tar xz -C $k
+          gh release download -R astral-sh/python-build-standalone -p 'cpython-3.13.*-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz' -D $k
+          mkdir ../py && tar xzf $k/cpython-*.tar.gz -C ../py
+          p=$PWD/../py/python/bin/python3
+          $p -m pip download -q -d $k/wheels --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+          $p -m pip download -q -d $k/wheels --find-links $k/wheels $PKGS
+          tar cf LocalPilot-train-linux.tar -C $k .
+          mkdir ../t && tar xf LocalPilot-train-linux.tar -C ../t
+          docker run --rm --network none -v $PWD/../t:/kit fedora:latest bash /kit/run-train.sh
+          test -s ../t/tuned-picker.gguf
+          ls -l LocalPilot-train-linux.tar
+          sha256sum LocalPilot-train-linux.tar > SHA256-train-linux.txt; cat SHA256-train-linux.txt
+          gh release upload $TAG LocalPilot-train-linux.tar SHA256-train-linux.txt --clobber
+          echo KIT-OK
+          ) > log.txt 2>&1
+      - if: always()
+        run: |
+          tail -c 4000 log.txt > ../l; git checkout -qf --orphan x; git rm -rqf .; cp ../l log.txt; git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log; git push -qf origin x:kitlog-lt
+  linux-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (
+          set -ex
+          k=$PWD/../kit; mkdir -p $k
+          cp kits/build.sh $k/
+          curl -sfL -o $k/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz https://static.rust-lang.org/dist/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz
+          u=https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs
+          f=$(curl -sfL $u/ | grep -o 'x86-64--glibc--stable-[0-9.-]*\.tar\.xz' | sort -uV | tail -n 1)
+          curl -sfL -o $k/$f $u/$f
+          rustup toolchain install 1.100.1 --profile minimal
+          mkdir -p ../src && git archive HEAD | tar x -C ../src
+          (cd ../src && mkdir -p .cargo && cargo +1.100.1 vendor vendor > .cargo/config.toml && tar czf $k/source-offline.tar.gz .)
+          tar cf LocalPilot-build-linux.tar -C $k .
+          mkdir ../t && tar xf LocalPilot-build-linux.tar -C ../t
+          docker run --rm --network none -v $PWD/../t:/kit fedora:latest bash /kit/build.sh
+          test -x ../t/source/target/release/localpilot
+          ls -l LocalPilot-build-linux.tar
+          sha256sum LocalPilot-build-linux.tar > SHA256-build-linux.txt; cat SHA256-build-linux.txt
+          gh release upload $TAG LocalPilot-build-linux.tar SHA256-build-linux.txt --clobber
+          echo KIT-OK
+          ) > log.txt 2>&1
+      - if: always()
+        run: |
+          tail -c 4000 log.txt > ../l; git checkout -qf --orphan x; git rm -rqf .; cp ../l log.txt; git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log; git push -qf origin x:kitlog-lb
