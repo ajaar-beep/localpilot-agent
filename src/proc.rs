@@ -63,8 +63,13 @@ fn run_group(mut cmd: Command, timeout: Duration, host: &mut dyn Host) -> Result
     let truncated = stdout.omitted + stderr.omitted > 0;
     Ok(RunOut { stdout: stdout.finish(), stderr: stderr.finish(), code: exit.flatten(), ms: start.elapsed().as_millis(), status: outcome, truncated, leftover_killed })
 }
+/// UTF-8 output, and the failing program's own exit code instead of a plain 1.
+#[cfg(windows)]
+fn windows_script(command: &str) -> String {
+    format!("[Console]::OutputEncoding = $OutputEncoding = [System.Text.UTF8Encoding]::new($false); $ProgressPreference = 'SilentlyContinue'\n{}\nif (-not $?) {{ if ($LASTEXITCODE) {{ exit $LASTEXITCODE }}; exit 1 }}", command)
+}
 fn powershell_command(command: &str) -> Result<Command> {
-    #[cfg(windows)] { let mut c = Command::new("powershell.exe"); c.args(["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", command]); Ok(c) }
+    #[cfg(windows)] { let mut c = Command::new("powershell.exe"); c.args(["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", &windows_script(command)]); Ok(c) }
     #[cfg(not(windows))] { let mut c = Command::new("sh"); c.args(["-c", command]); Ok(c) }
 }
 
