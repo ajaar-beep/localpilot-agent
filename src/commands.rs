@@ -47,9 +47,9 @@ fn handle_command(app: &mut App, terminal: &mut Term, server: &mut Option<Child>
         }
         "/pick" => match arg {
             "report" => { let text = fs::read_to_string(Path::new(DATA_DIR).join(DECISIONS)).unwrap_or_default(); app.log(format!("[{}]", pick_report(&text))); }
-            "on" => { app.store.set_setting("pick", "on")?; app.log("[picker on: put all-MiniLM-L6-v2 (.gguf) in models/picker/, or run llama-server --embeddings on picker_endpoint]"); }
+            "on" => { app.store.set_setting("pick", "on")?; app.picker_broken = false; app.heads = None; app.log("[picker on: put all-MiniLM-L6-v2 (.gguf) in models/picker/, or run llama-server --embeddings on picker_endpoint]"); }
             "off" => { app.store.set_setting("pick", "off")?; if let Some(mut p) = app.picker_server.take() { let _ = p.kill(); let _ = p.wait(); } app.log("[picker off]"); }
-            _ => app.log(format!("[picker: {} — /pick on|off|report]", app.store.setting("pick").unwrap_or_else(|| "off".into()))),
+            _ => app.log(format!("[picker: {} — /pick on|off|report]", if picking(app) { "on" } else { "off" })),
         },
         "/stats" => { let s = &app.stats; let line = format!("[since launch: {} requests · {} tokens in · {} out · {:.0}s waiting and generating]", s.requests, s.prompt, s.output, s.seconds); app.log(line); }
         "/task" => {

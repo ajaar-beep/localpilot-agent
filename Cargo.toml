@@ -1,6 +1,6 @@
 [package]
 name = "localpilot"
-version = "0.15.1"
+version = "0.16.0"
 edition = "2021"
 description = "Offline-first terminal agent for local OpenAI-compatible model servers"
 license = "MIT"

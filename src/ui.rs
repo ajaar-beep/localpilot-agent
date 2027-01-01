@@ -46,6 +46,7 @@ struct App {
     cal: Cal,
     /// The picker: its server if we started it, vectors already computed.
     picker_server: Option<Child>, vectors: std::collections::HashMap<String, Vec<f32>>,
+    heads: Option<Heads>, picker_broken: bool,
     read_log: ReadLog,
     bench: bool, compacted: bool,
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
@@ -59,7 +60,7 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { cal: Cal::default(), picker_server: None, vectors: Default::default(), read_log: Default::default(), anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let mut app = Self { cal: Cal::default(), picker_server: None, vectors: Default::default(), heads: None, picker_broken: false, read_log: Default::default(), anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · wheel, PgUp/PgDn, Ctrl-Up/Down scroll · F2 mouse · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
