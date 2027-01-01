@@ -1,0 +1,15 @@
+name: kittest
+on:
+  push:
+    branches: [kittest]
+permissions: {contents: write}
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir t && curl -sfL https://github.com/${{ github.repository }}/releases/download/v0.16.1/LocalPilot-linux-x64.tar.gz | tar xz -C t
+          docker run --rm --network none -v $PWD/t:/kit -w /kit fedora:latest bash -c 'rpm -q libgomp openssl-libs; ldd engine/llama-server engine/*.so* | grep "not found" | sort -u; ./localpilot --selftest' > log.txt 2>&1 || echo "EXIT $?" >> log.txt
+          cp log.txt ../l; git checkout -qf --orphan x; git rm -rqf .; cp ../l log.txt; git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log; git push -qf origin x:kitlog-run
