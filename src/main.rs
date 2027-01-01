@@ -188,6 +188,7 @@ async fn main() -> Result<()> {
     let (config, cfg_warn) = load_config("localpilot.toml");
     let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
     if std::env::args().any(|a| a == "--selftest") { return selftest(&client, &config).await; }
+    if std::env::args().any(|a| a == "--train") { return train_files(&client, &config).await; }
     let store = Store::open(&config.database)?;
     store.init_extras()?;
     let mut managed_server: Option<Child> = None;

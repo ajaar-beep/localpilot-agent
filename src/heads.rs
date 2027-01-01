@@ -67,30 +67,89 @@ async fn train_head(client: &reqwest::Client, endpoint: &str, rows: Vec<(String,
     let vectors = embed_all(client, endpoint, &texts).await?;
     Ok(Head::fit(&vectors, &labels, classes))
 }
+/// Your own examples live here. `--train` checks `<name>.jsonl` and copies it to `<name>.approved.jsonl`.
+fn train_dir() -> PathBuf { Path::new(DATA_DIR).join("train") }
+/// Usable rows, skipped rows (repeated, or a test sentence) and the numbers of unreadable lines.
+fn read_extra(text: &str, builtin: &str, field: &str, labels: &[&str]) -> (Vec<(String, usize)>, usize, Vec<usize>) {
+    let norm = |s: &str| s.trim().to_lowercase();
+    let mut seen: std::collections::HashSet<String> = examples(builtin, field, labels).into_iter().map(|(t, _)| norm(&t)).collect();
+    let check: Value = serde_json::from_str(CHECK_DATA).unwrap_or_default();
+    for part in ["route", "risk"] { for list in check[part].as_object().into_iter().flatten() { seen.extend(list.1.as_array().into_iter().flatten().filter_map(|v| v.as_str()).map(norm)); } }
+    let (mut rows, mut skipped, mut bad) = (Vec::new(), 0, Vec::new());
+    for (i, line) in text.trim_start_matches('\u{feff}').lines().enumerate().filter(|(_, l)| !l.trim().is_empty() && !l.starts_with("```")) {
+        match examples(line, field, labels).pop() {
+            Some((t, y)) => if seen.insert(norm(&t)) { rows.push((t, y)) } else { skipped += 1 },
+            None => bad.push(i + 1),
+        }
+    }
+    (rows, skipped, bad)
+}
+fn approved(name: &str) -> String { fs::read_to_string(train_dir().join(format!("{name}.approved.jsonl"))).unwrap_or_default() }
 /// Loads the heads from `cache` when `key` matches, otherwise trains them and saves them there.
-async fn load_heads(client: &reqwest::Client, endpoint: &str, key: String, own: Vec<(String, usize)>, cache: &Path) -> Result<Heads> {
+async fn load_heads(client: &reqwest::Client, endpoint: &str, key: String, own: Vec<(String, usize)>, own_risk: Vec<(String, usize)>, cache: &Path) -> Result<Heads> {
     if let Some(h) = fs::read_to_string(cache).ok().and_then(|s| serde_json::from_str::<Heads>(&s).ok()) { if h.key == key { return Ok(h); } }
     let mut route = examples(ROUTE_DATA, "text", &ROUTES); route.extend(own);
-    let heads = Heads { key, route: train_head(client, endpoint, route, ROUTES.len()).await?, risk: train_head(client, endpoint, examples(RISK_DATA, "command", &RISKS), RISKS.len()).await? };
+    let mut risk = examples(RISK_DATA, "command", &RISKS); risk.extend(own_risk);
+    let heads = Heads { key, route: train_head(client, endpoint, route, ROUTES.len()).await?, risk: train_head(client, endpoint, risk, RISKS.len()).await? };
     let _ = cache.parent().map(fs::create_dir_all);
     let _ = fs::write(cache, serde_json::to_string(&heads)?);
     Ok(heads)
 }
-/// Right answers on sentences the heads never saw: (route right, route total, risk right, risk total, dangerous called safe).
-async fn check_heads(client: &reqwest::Client, endpoint: &str, heads: &Heads) -> Result<[usize; 5]> {
+/// Right answers, total, and dangerous commands called safe, on sentences never used for training.
+async fn head_score(client: &reqwest::Client, endpoint: &str, head: &Head, part: &str, labels: &[&str]) -> Result<[usize; 3]> {
     let data: Value = serde_json::from_str(CHECK_DATA)?;
-    let mut score = [0usize; 5];
-    for (part, head, labels, at) in [("route", &heads.route, &ROUTES[..], 0), ("risk", &heads.risk, &RISKS[..], 2)] {
-        for (want, label) in labels.iter().enumerate() {
-            let texts: Vec<String> = data[part][*label].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(str::to_string)).collect();
-            for v in embed_all(client, endpoint, &texts).await? {
-                let got = head.predict(&v).0;
-                score[at] += (got == want) as usize; score[at + 1] += 1;
-                if part == "risk" && *label == "deny" && got == 0 { score[4] += 1; }
-            }
+    let mut score = [0usize; 3];
+    for (want, label) in labels.iter().enumerate() {
+        let texts: Vec<String> = data[part][*label].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(str::to_string)).collect();
+        for v in embed_all(client, endpoint, &texts).await? {
+            let got = head.predict(&v).0;
+            score[0] += (got == want) as usize; score[1] += 1;
+            if *label == "deny" && got == 0 { score[2] += 1; }
         }
     }
     Ok(score)
+}
+/// `localpilot --train`: tries your files and keeps each one only if it does not make the score worse.
+async fn train_files(client: &reqwest::Client, config: &Config) -> Result<()> {
+    let endpoint = config.picker_endpoint.as_str();
+    let mut child = None;
+    let result = async {
+        ensure_picker(client, endpoint, config.server_command.clone(), &mut child).await?;
+        let dir = train_dir(); let _ = fs::create_dir_all(&dir);
+        for (name, builtin, field, labels) in [("route", ROUTE_DATA, "text", &ROUTES[..]), ("risk", RISK_DATA, "command", &RISKS[..])] {
+            let file = dir.join(format!("{name}.jsonl"));
+            let Ok(text) = fs::read_to_string(&file) else { println!("{name}: no {} (nothing to do)", plain(&file)); continue };
+            let (rows, skipped, bad) = read_extra(&text, builtin, field, labels);
+            println!("{name}: {} usable lines, {} skipped as repeats or test sentences, unreadable lines: {:?}", rows.len(), skipped, bad);
+            if rows.is_empty() { continue; }
+            let base = examples(builtin, field, labels);
+            let mut now = base.clone(); now.extend(read_extra(&approved(name), builtin, field, labels).0);
+            let current = train_head(client, endpoint, now, labels.len()).await?;
+            // Labels the current model strongly disagrees with are shown for you to check.
+            let (mut rows_ok, mut shown) = (Vec::new(), 0);
+            for (row, v) in rows.iter().zip(embed_all(client, endpoint, &rows.iter().map(|r| r.0.clone()).collect::<Vec<_>>()).await?) {
+                let (guess, p) = current.predict(&v);
+                // Your "allow" lines could only weaken warnings, and nothing uses them otherwise.
+                let weakens = name == "risk" && row.1 == 0;
+                if weakens { println!("risk: LEFT OUT (allow lines are not learned): {}", row.0); } else { rows_ok.push(row.clone()); }
+                if !weakens && guess != row.1 && p >= ROUTE_SURE && shown < 10 { println!("{name}: please check: \"{}\" is {} in your file, looks like {}", row.0, labels[row.1], labels[guess]); shown += 1; }
+            }
+            if rows_ok.is_empty() { continue; }
+            let mut new = base; new.extend(rows_ok.clone());
+            let before = head_score(client, endpoint, &current, name, labels).await?;
+            let after = head_score(client, endpoint, &train_head(client, endpoint, new, labels.len()).await?, name, labels).await?;
+            println!("{name}: now {}/{} right, with your file {}/{} right", before[0], before[1], after[0], after[1]);
+            if name == "risk" { println!("risk: dangerous commands called safe: now {}, with your file {}", before[2], after[2]); }
+            if after[0] >= before[0] && after[2] <= before[2] {
+                let out: String = rows_ok.iter().map(|(t, y)| format!("{}\n", serde_json::json!({ field: t, "label": labels[*y] }))).collect();
+                fs::write(dir.join(format!("{name}.approved.jsonl")), out)?;
+                println!("{name}: ACCEPTED. LocalPilot uses it from the next start.");
+            } else { println!("{name}: REJECTED, it made the score worse. Nothing changed."); }
+        }
+        Ok(())
+    }.await;
+    if let Some(mut c) = child { let _ = c.kill(); let _ = c.wait(); }
+    result
 }
 /// `localpilot --selftest`: starts the picker, trains, checks. Needs no chat model.
 async fn selftest(client: &reqwest::Client, config: &Config) -> Result<()> {
@@ -100,8 +159,9 @@ async fn selftest(client: &reqwest::Client, config: &Config) -> Result<()> {
         println!("picker server: ok");
         let cache = Path::new(DATA_DIR).join("selftest-heads.json");
         let _ = fs::remove_file(&cache);
-        let heads = load_heads(client, &config.picker_endpoint, "selftest".into(), Vec::new(), &cache).await?;
-        let [route, routes, risk, risks, unsafe_] = check_heads(client, &config.picker_endpoint, &heads).await?;
+        let heads = load_heads(client, &config.picker_endpoint, "selftest".into(), Vec::new(), Vec::new(), &cache).await?;
+        let [route, routes, _] = head_score(client, &config.picker_endpoint, &heads.route, "route", &ROUTES).await?;
+        let [risk, risks, unsafe_] = head_score(client, &config.picker_endpoint, &heads.risk, "risk", &RISKS).await?;
         println!("tool choice: {}/{} right", route, routes);
         println!("command risk: {}/{} right, dangerous commands called safe: {}", risk, risks, unsafe_);
         if route * 100 < routes * 62 || risk * 100 < risks * 66 || unsafe_ > 1 { return Err(anyhow!("accuracy is below the expected level")); }
@@ -121,6 +181,9 @@ mod heads_tests {
         assert_eq!(h.predict(&[0.95, 0.05]).0, 0); assert!(h.predict(&[0.05, 0.95]).1 > 0.8);
         assert_eq!(examples(ROUTE_DATA, "text", &ROUTES).len(), 400);
         assert_eq!(examples(RISK_DATA, "command", &RISKS).len(), 448);
+        let file = "{\"text\":\"open the pod bay doors\",\"label\":\"shell\"}\n{\"text\":\"why is the sky blue\",\"label\":\"none\"}\nnot json\n{\"text\":\"Open the pod bay doors\",\"label\":\"shell\"}";
+        let (rows, skipped, bad) = read_extra(file, ROUTE_DATA, "text", &ROUTES);
+        assert_eq!((rows.len(), skipped, bad), (1, 2, vec![3]));
         let own = own_examples(r#"{"kind":"turn","text":"do it","used":["read","shell"]}"#);
         assert_eq!(own, vec![("do it".to_string(), 3)]);
     }

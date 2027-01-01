@@ -70,11 +70,14 @@ async fn propose(client: &reqwest::Client, app: &mut App, text: &str) -> Result<
     let endpoint = app.config.picker_endpoint.clone();
     ensure_picker(client, &endpoint, app.home.0.server_command.clone(), &mut app.picker_server).await?;
     if app.heads.is_none() {
-        let own = own_examples(&fs::read_to_string(Path::new(DATA_DIR).join(DECISIONS)).unwrap_or_default());
+        let mut own = own_examples(&fs::read_to_string(Path::new(DATA_DIR).join(DECISIONS)).unwrap_or_default());
+        let (mine, mine_risk) = (approved("route"), approved("risk"));
         // Retrain after every 20 new examples of your own, or when the model or the data changes.
-        let key = format!("{}|{}|{}|{}", picker_model().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_else(|| endpoint.clone()), ROUTE_DATA.len(), RISK_DATA.len(), own.len() / 20);
+        let mut hash = std::collections::hash_map::DefaultHasher::new(); std::hash::Hash::hash(&(&mine, &mine_risk), &mut hash);
+        let key = format!("{:x}|{}|{}|{}|{}", std::hash::Hasher::finish(&hash), picker_model().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_else(|| endpoint.clone()), ROUTE_DATA.len(), RISK_DATA.len(), own.len() / 20);
         app.status = "Training the picker (first time only)".into();
-        app.heads = Some(load_heads(client, &endpoint, key, own, &Path::new(DATA_DIR).join("heads.json")).await?);
+        own.extend(read_extra(&mine, ROUTE_DATA, "text", &ROUTES).0);
+        app.heads = Some(load_heads(client, &endpoint, key, own, read_extra(&mine_risk, RISK_DATA, "command", &RISKS).0, &Path::new(DATA_DIR).join("heads.json")).await?);
     }
     let active = app.active_skills();
     let skills: Vec<(String, String)> = skills(&app.config).into_iter().filter(|s| !active.contains(&s.name)).map(|s| { let about = format!("{}: {}", s.name, s.description); (s.name, about) }).collect();
