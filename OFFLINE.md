@@ -84,9 +84,9 @@ unclear: line number, current label, your label. If all are right, reply OK.
 
 Fix or delete those lines. The final judge is `--train`, not the model. Read a sample yourself: one model writing and checking shares its own blind spots.
 
-## 6. Optional: real fine-tuning (untested)
+## 6. Other models and real fine-tuning
 
-LocalPilot **cannot load** a fine-tuned model today, so this is only for future work. Install https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe, then while online: `py -m pip download -d wheels torch transformers sentence-transformers datasets numpy`. Later offline: `py -m pip install --no-index --find-links wheels torch transformers sentence-transformers datasets numpy`. Base models must also be downloaded in advance.
+See `MODELS.md`: drop-in picker models with measured scores, and offline fine-tuning of the picker model (LocalPilot **can** load the result).
 
 ## 7. Data flow
 
