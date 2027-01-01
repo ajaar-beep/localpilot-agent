@@ -179,15 +179,17 @@ include!("bench.rs");
 include!("picker.rs");
 include!("ui.rs");
 include!("turn.rs");
+include!("heads.rs");
 include!("commands.rs");
 include!("server.rs");
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let (config, cfg_warn) = load_config("localpilot.toml");
+    let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
+    if std::env::args().any(|a| a == "--selftest") { return selftest(&client, &config).await; }
     let store = Store::open(&config.database)?;
     store.init_extras()?;
-    let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(10)).build()?;
     let mut managed_server: Option<Child> = None;
     let cpu = store.setting("cpu").filter(|m| !m.is_empty());
     let launch = launch_config(&config, cpu.as_deref())?;
@@ -278,3 +280,15 @@ include!("tests.rs");
 include!("tests08.rs");
 include!("tests09.rs");
 include!("tests10.rs");
+include!("tests11.rs");
+#[cfg(all(test, windows))]
+mod windows_shell_tests {
+    use super::*;
+    #[test]
+    fn exit_codes_and_utf8_survive_powershell() {
+        let run = |script: &str| { let mut c = powershell_command(script).unwrap(); let o = c.output().unwrap(); (o.status.code(), String::from_utf8_lossy(&o.stdout).into_owned()) };
+        assert_eq!(run("cmd /c exit 3").0, Some(3));
+        let (code, out) = run("Write-Output 'سلام'");
+        assert_eq!(code, Some(0)); assert!(out.contains("سلام"), "{out}");
+    }
+}

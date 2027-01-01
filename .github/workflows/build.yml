@@ -21,6 +21,14 @@ jobs:
           cp target/release/localpilot.exe, localpilot.toml, README.md, LICENSE dist
           cp -r skills dist
           cp -r benchmarks dist
+      - name: Offline kit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/offline-kit.sh dist '*bin-win-cpu-x64.zip'
+      - name: Self-test the packaged folder with the real models
+        shell: bash
+        run: cd dist && ./localpilot.exe --selftest && rm -rf localpilot-data
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-windows-x64
@@ -34,7 +42,14 @@ jobs:
       - run: sh scripts/get-benchmarks.sh benchmarks
       - run: cargo test --release --target x86_64-unknown-linux-musl
       - run: cargo build --release --target x86_64-unknown-linux-musl
-      - run: tar -czf LocalPilot-linux-x64.tar.gz localpilot.toml README.md LICENSE skills benchmarks -C target/x86_64-unknown-linux-musl/release localpilot
+      - run: mkdir dist && cp -r localpilot.toml README.md LICENSE skills benchmarks target/x86_64-unknown-linux-musl/release/localpilot dist
+      - name: Offline kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/offline-kit.sh dist '*bin-ubuntu-x64.tar.gz'
+      - name: Self-test the packaged folder with the real models
+        run: cd dist && ./localpilot --selftest && rm -rf localpilot-data
+      - run: tar -czf LocalPilot-linux-x64.tar.gz -C dist .
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-linux-x64

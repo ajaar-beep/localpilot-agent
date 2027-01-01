@@ -78,15 +78,20 @@ Keep the server port consistent with `endpoint`. Leave `server_command` unset wh
 
 Keyboard: **Alt+Enter** inserts a new line; **Tab** completes slash commands.
 
-## Optional embedding picker
+## Offline use
 
-The picker uses an embedding model to suggest skills; it does not generate or execute tool calls.
+The Windows and Linux downloads contain LocalPilot, llama.cpp (`engine/`) and the small picker model (`models/picker/`). Put your chat model (`.gguf`) in `models/` and start LocalPilot; it starts the server itself. If you already run your own server, keep using it. Run `localpilot --selftest` to check the setup without a chat model.
 
-1. Download one GGUF quantization of [all-MiniLM-L6-v2](https://huggingface.co/second-state/All-MiniLM-L6-v2-Embedding-GGUF). Q4_K_M is about 21 MB; the cited GGUF repository declares Apache-2.0.
-2. Put the GGUF file in `models/picker/` under the LocalPilot folder.
-3. Run `/pick on`.
+## Picker
 
-The default picker endpoint is `http://127.0.0.1:8081/v1`. If no server answers there and a `.gguf` file is present, LocalPilot starts `llama-server` with `--embeddings`. It uses `server_command`, an executable in `engine/`, or `llama-server` on `PATH`. You can override the endpoint with `picker_endpoint` in `localpilot.toml`. Picker suggestions are advisory; you decide whether to load a skill.
+A small embedding model (all-MiniLM-L6-v2) with classifiers that LocalPilot trains on your computer the first time they are used. It is on when a model is in `models/picker/`; `/pick off` turns it off.
+
+- **Tool choice:** when it is confident, the matching tools are ready without the model asking for them. Approvals do not change.
+- **Command warning:** commands that look destructive or sensitive get a warning at approval. It is a hint; it never marks a command as safe.
+- **Skills:** it suggests a skill and you decide.
+- **Your own data:** every 20 new messages where tools were used, it retrains with them. The data stays in `localpilot-data/`.
+
+In the self-test (40 tool-choice and 30 command sentences not used for training) it got about 7 of 10 and 8 of 10 right, so treat it as a helper, not a judge.
 
 ## Data and privacy
 

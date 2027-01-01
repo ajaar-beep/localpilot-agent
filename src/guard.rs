@@ -1,4 +1,27 @@
 // ───────────────────────────── loop guard, input splitting, statistics ─────────────────────────────
+/// Which parts of which files the model has seen, so it cannot overwrite a file blind.
+#[derive(Default)]
+struct ReadLog { files: std::collections::HashMap<PathBuf, (u64, Option<std::time::SystemTime>, Vec<(u64, u64)>)> }
+impl ReadLog {
+    fn stamp(path: &Path) -> Option<(u64, Option<std::time::SystemTime>)> { fs::metadata(path).ok().map(|m| (m.len(), m.modified().ok())) }
+    fn read(&mut self, path: &Path, start: u64, end: u64) {
+        let Some((len, time)) = Self::stamp(path) else { return };
+        let entry = self.files.entry(path.to_path_buf()).or_insert_with(|| (len, time, Vec::new()));
+        if (entry.0, entry.1) != (len, time) { *entry = (len, time, Vec::new()); }
+        entry.2.push((start, end)); entry.2.sort_unstable();
+    }
+    /// The model wrote this content itself.
+    fn wrote(&mut self, path: &Path) { if let Some((len, time)) = Self::stamp(path) { self.files.insert(path.to_path_buf(), (len, time, vec![(0, len)])); } }
+    fn may_overwrite(&self, path: &Path) -> bool {
+        let Some((len, time)) = Self::stamp(path) else { return true };
+        if len == 0 { return true; }
+        let Some((l, t, ranges)) = self.files.get(path) else { return false };
+        let mut covered = 0; for &(start, end) in ranges { if start <= covered { covered = covered.max(end); } }
+        (*l, *t) == (len, time) && covered >= len
+    }
+}
+const UNREAD: &str = "Not written: this file exists and you have not read all of it. Change part of it with workspace_edit, or read it to the end with workspace_read first.";
+
 #[derive(Default)]
 struct LoopGuard { seen: Vec<String> }
 impl LoopGuard {

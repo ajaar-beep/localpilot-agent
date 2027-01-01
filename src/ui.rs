@@ -46,6 +46,8 @@ struct App {
     cal: Cal,
     /// The picker: its server if we started it, vectors already computed.
     picker_server: Option<Child>, vectors: std::collections::HashMap<String, Vec<f32>>,
+    heads: Option<Heads>, picker_broken: bool,
+    read_log: ReadLog,
     bench: bool, compacted: bool,
     input: String, cursor: usize, history: Vec<String>, hist_pos: Option<usize>, draft: String,
     lines: Vec<(Kind, String)>, messages: Vec<ChatMessage>, status: String, busy: bool, busy_since: Instant, quit: bool,
@@ -58,7 +60,7 @@ impl App {
         if let Some(d) = store.setting("extra_dirs").and_then(|v| serde_json::from_str(&v).ok()) { config.extra_dirs = d; }
         let history = store.history();
         let home = (config.clone(), n_ctx);
-        let mut app = Self { cal: Cal::default(), picker_server: None, vectors: Default::default(), anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
+        let mut app = Self { cal: Cal::default(), picker_server: None, vectors: Default::default(), heads: None, picker_broken: false, read_log: Default::default(), anchor: None, seen: 0, no_mouse: false, bench: false, compacted: false, stats: Stats::default(), once: Vec::new(), profile: "local".into(), home, input: String::new(), cursor: 0, history, hist_pos: None, draft: String::new(), lines: Vec::new(), messages: Vec::new(), status: "Ready".into(), busy: false, busy_since: Instant::now(), quit: false, config, store, approval: None, live: String::new(), scroll: 0, enabled: HashSet::new(), skills: Vec::new(), n_ctx, cpt: CHARS_PER_TOKEN_DEFAULT, ctx_tokens: 0 };
         app.log(format!("[LocalPilot {} — /help for commands · Up/Down history · wheel, PgUp/PgDn, Ctrl-Up/Down scroll · F2 mouse · Ctrl-C cancel/quit]", VERSION));
         let wd = workspace_root(&app.config).map(|p| plain(&p)).unwrap_or_else(|e| e.to_string()); app.log(format!("[working directory: {}]", wd));
         for n in notes { app.log(n); }
@@ -74,14 +76,14 @@ impl App {
     fn reload(&mut self) -> Result<()> {
         self.messages = self.store.load_messages()?;
         if self.messages.is_empty() { let sys = ChatMessage::simple("system", self.config.system_prompt.clone()); self.store.save_message(&sys)?; self.messages.push(sys); }
-        self.enabled.clear(); self.scroll = 0; self.compacted = false;
+        self.enabled.clear(); self.scroll = 0; self.compacted = false; self.read_log = Default::default();
         Ok(())
     }
     fn push_message(&mut self, msg: ChatMessage) -> Result<()> { self.store.save_message(&msg)?; self.messages.push(msg); Ok(()) }
     /// "allow" | "ask" | "deny". Shell can never be silently defaulted to allow.
     fn perm(&self, tool: &str) -> String {
         if self.bench { return if tool == "powershell" { "deny".into() } else { "allow".into() }; }
-        self.store.setting(&format!("perm.{}", tool)).unwrap_or_else(|| if tool == "powershell" || tool == "workspace_write" { "ask".into() } else { "allow".into() })
+        self.store.setting(&format!("perm.{}", tool)).unwrap_or_else(|| if tool == "powershell" || tool == "workspace_write" || tool == "workspace_edit" { "ask".into() } else { "allow".into() })
     }
     fn tools(&self) -> Vec<Value> {
         let mut v = exposed_tools(&self.enabled, self.config.tool_exposure == "all");

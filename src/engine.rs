@@ -15,7 +15,8 @@ fn find_in(roots: &[PathBuf], wanted: Option<&str>) -> Result<Option<(PathBuf, P
     let found: Vec<PathBuf> = fs::read_dir(&models).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x.eq_ignore_ascii_case("gguf"))).collect();
     match found.as_slice() {
         [one] => Ok(Some((root.join("engine").join(exe), one.clone()))),
-        [] => Err(anyhow!("engine/ found but no .gguf file in {}", models.display())),
+        // No chat model yet: a server may already be running, so this is not an error.
+        [] => Ok(None),
         _ => Err(anyhow!("Several models in {}; set server_model = \"file.gguf\" in localpilot.toml", models.display())),
     }
 }

@@ -2,13 +2,6 @@
 const DECISIONS: &str = "decisions.jsonl";
 const PICKER_CHARS: usize = 800; // MiniLM reads about 256 word pieces
 const SKILL_MIN: f32 = 0.35; // a starting value; tune it from the scores kept in decisions.jsonl
-/// Example requests for each kind of tool need.
-const EXAMPLES: [(&str, [&str; 5]); 4] = [
-    ("none", ["What is a mutex?", "Explain this idea in simple words.", "Thank you, that is all.", "What do you think about this approach?", "Say hello."]),
-    ("read", ["Show me what this file says.", "Which files are in the folder?", "Search the project for this word.", "Review the code and tell me the problem.", "Summarize the document."]),
-    ("write", ["Create a new file with this text.", "Fix the bug in the code.", "Rename the function everywhere.", "Add a section to the README.", "Change the value in the configuration file."]),
-    ("shell", ["Run the tests.", "Build the project.", "Install this package.", "Which processes are running?", "Execute this command and show the result."]),
-];
 fn kind_groups(kind: &str) -> Vec<&'static str> { match kind { "read" => vec!["read"], "write" => vec!["read", "write"], "shell" => vec!["read", "shell"], _ => Vec::new() } }
 /// Secrets removed, long text cut.
 fn kept(text: &str) -> String { head(&redact(text), PICKER_CHARS).to_string() }
@@ -20,34 +13,37 @@ fn record(app: &App, kind: &str, mut data: Value) {
     let _ = fs::create_dir_all(DATA_DIR);
     let _ = fs::OpenOptions::new().create(true).append(true).open(Path::new(DATA_DIR).join(DECISIONS)).and_then(|mut f| io::Write::write_all(&mut f, line.as_bytes()));
 }
-fn picking(app: &App) -> bool { !app.bench && app.store.setting("pick").as_deref() == Some("on") }
+/// On when you said so, or by default when a model is in models/picker/.
+fn picking(app: &App) -> bool {
+    !app.bench && match app.store.setting("pick").as_deref() { Some("on") => true, Some("off") => false, _ => picker_model().is_some() }
+}
 fn picker_model() -> Option<PathBuf> {
     app_roots().iter().flat_map(|r| fs::read_dir(r.join("models").join("picker")).into_iter().flatten().flatten().map(|e| e.path()))
         .find(|p| p.extension().map_or(false, |x| x.eq_ignore_ascii_case("gguf")))
 }
 /// Makes sure the embedding server answers; starts it from models/picker/ when it can.
-async fn ensure_picker(client: &reqwest::Client, app: &mut App) -> Result<()> {
-    let endpoint = app.config.picker_endpoint.trim_end_matches('/').to_string();
+async fn ensure_picker(client: &reqwest::Client, endpoint: &str, server_command: Option<String>, server: &mut Option<Child>) -> Result<()> {
+    let endpoint = endpoint.trim_end_matches('/').to_string();
     if !is_local(&endpoint) { return Err(anyhow!("picker_endpoint must be on this computer")); }
     let health = format!("{}/health", endpoint.strip_suffix("/v1").unwrap_or(&endpoint));
     let ready = || client.get(&health).timeout(Duration::from_secs(2)).send();
     if ready().await.map_or(false, |r| r.status().is_success()) { return Ok(()); }
-    if app.picker_server.as_mut().map_or(true, |c| !matches!(c.try_wait(), Ok(None))) {
+    if server.as_mut().map_or(true, |c| !matches!(c.try_wait(), Ok(None))) {
         let model = picker_model().ok_or_else(|| anyhow!("no server at {} and no .gguf in models/picker/", endpoint))?;
         let exe = if cfg!(windows) { "llama-server.exe" } else { "llama-server" };
-        let server = app.home.0.server_command.clone().filter(|c| !c.trim().is_empty()).map(PathBuf::from)
+        let exe_path = server_command.filter(|c| !c.trim().is_empty()).map(PathBuf::from)
             .or_else(|| app_roots().iter().map(|r| r.join("engine").join(exe)).find(|p| p.is_file())).unwrap_or_else(|| PathBuf::from(exe));
         let port = reqwest::Url::parse(&endpoint)?.port_or_known_default().unwrap_or(8081).to_string();
         fs::create_dir_all(DATA_DIR)?;
         let log = fs::File::create(Path::new(DATA_DIR).join("picker.log"))?;
-        let child = Command::new(&server).arg("-m").arg(&model).args(["--embeddings", "-t", "2", "--host", "127.0.0.1", "--port", &port])
-            .stdin(Stdio::null()).stdout(log.try_clone()?).stderr(log).spawn().with_context(|| format!("starting {}", server.display()))?;
-        app.picker_server = Some(child);
+        let child = Command::new(&exe_path).arg("-m").arg(&model).args(["--embeddings", "-t", "2", "--host", "127.0.0.1", "--port", &port])
+            .stdin(Stdio::null()).stdout(log.try_clone()?).stderr(log).spawn().with_context(|| format!("starting {}", exe_path.display()))?;
+        *server = Some(child);
     }
     for _ in 0..150 {
         tokio::time::sleep(Duration::from_millis(200)).await;
         if ready().await.map_or(false, |r| r.status().is_success()) { return Ok(()); }
-        if app.picker_server.as_mut().map_or(false, |c| !matches!(c.try_wait(), Ok(None))) { break; }
+        if server.as_mut().map_or(false, |c| !matches!(c.try_wait(), Ok(None))) { break; }
     }
     Err(anyhow!("the picker server did not start (see {}/picker.log)", DATA_DIR))
 }
@@ -71,21 +67,43 @@ fn closest<'a>(query: &[f32], labelled: impl Iterator<Item = (&'a str, &'a Vec<f
 }
 struct Proposal { kind: String, score: f32, skill: Option<(String, f32)> }
 async fn propose(client: &reqwest::Client, app: &mut App, text: &str) -> Result<Proposal> {
-    ensure_picker(client, app).await?;
+    let endpoint = app.config.picker_endpoint.clone();
+    ensure_picker(client, &endpoint, app.home.0.server_command.clone(), &mut app.picker_server).await?;
+    if app.heads.is_none() {
+        let own = own_examples(&fs::read_to_string(Path::new(DATA_DIR).join(DECISIONS)).unwrap_or_default());
+        // Retrain after every 20 new examples of your own, or when the model or the data changes.
+        let key = format!("{}|{}|{}|{}", picker_model().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_else(|| endpoint.clone()), ROUTE_DATA.len(), RISK_DATA.len(), own.len() / 20);
+        app.status = "Training the picker (first time only)".into();
+        app.heads = Some(load_heads(client, &endpoint, key, own, &Path::new(DATA_DIR).join("heads.json")).await?);
+    }
     let active = app.active_skills();
     let skills: Vec<(String, String)> = skills(&app.config).into_iter().filter(|s| !active.contains(&s.name)).map(|s| { let about = format!("{}: {}", s.name, s.description); (s.name, about) }).collect();
-    let examples = EXAMPLES.iter().flat_map(|(_, list)| list.iter().map(|s| s.to_string()));
-    let missing: Vec<String> = examples.chain(skills.iter().map(|(_, about)| about.clone())).filter(|t| !app.vectors.contains_key(t)).collect();
-    let endpoint = app.config.picker_endpoint.clone();
+    let missing: Vec<String> = skills.iter().map(|(_, about)| about.clone()).filter(|t| !app.vectors.contains_key(t)).collect();
     for batch in missing.chunks(16) {
         let found = embed(client, &endpoint, batch).await?;
         app.vectors.extend(batch.iter().cloned().zip(found));
     }
     let query = embed(client, &endpoint, &[kept(text)]).await?.remove(0);
+    let (index, score) = app.heads.as_ref().map_or((0, 0.0), |h| h.route.predict(&query));
     let known = &app.vectors;
-    let (kind, score) = closest(&query, EXAMPLES.iter().flat_map(|(kind, list)| list.iter().filter_map(move |s| known.get(*s).map(|v| (*kind, v))))).unwrap_or(("none", 0.0));
     let skill = closest(&query, skills.iter().filter_map(|(name, about)| known.get(about).map(|v| (name.as_str(), v)))).map(|(n, s)| (n.to_string(), s));
-    Ok(Proposal { kind: kind.to_string(), score, skill })
+    Ok(Proposal { kind: ROUTES[index].to_string(), score, skill })
+}
+/// A warning for a command that looks destructive. It never says a command is safe.
+async fn command_warning(client: &reqwest::Client, app: &App, command: &str) -> Option<String> {
+    let heads = app.heads.as_ref()?;
+    let v = embed(client, &app.config.picker_endpoint, &[kept(command)]).await.ok()?.pop()?;
+    let deny = heads.risk.probs(&v)[2];
+    (deny >= 0.5).then(|| format!("[picker warning: this command looks destructive or sensitive ({:.0}%). This is a hint, read it yourself.]", deny * 100.0))
+}
+/// What really happened in this turn, from the tool records, not from what the model says.
+fn evidence(app: &App, skip: usize, wanted_action: bool) -> Option<String> {
+    let runs: Vec<ToolRun> = app.store.tool_runs(&app.store.session_id).unwrap_or_default().into_iter().skip(skip).collect();
+    let changes = runs.iter().filter(|t| (t.tool == "workspace_write" || t.tool == "workspace_edit") && t.status == "completed").count();
+    let commands = runs.iter().filter(|t| t.tool == "powershell" && matches!(t.status.as_str(), "completed" | "failed")).count();
+    let failed = runs.iter().filter(|t| !matches!(t.status.as_str(), "completed")).count();
+    if changes + commands + failed > 0 { return Some(format!("[check: {} file change(s), {} command(s) run, {} call(s) not successful]", changes, commands, failed)); }
+    wanted_action.then(|| "[check: no file was changed and no command was run in this turn]".to_string())
 }
 /// Tool groups the model asked for in these messages (a request to enable a group counts too).
 fn used_groups(messages: &[ChatMessage]) -> Vec<&'static str> {
@@ -115,8 +133,13 @@ async fn run_labelled(client: &reqwest::Client, terminal: &mut Term, app: &mut A
     let mut proposal = None;
     if picking(app) {
         app.status = "Asking the picker".into(); app.busy = true; app.busy_since = Instant::now(); let _ = draw(terminal, app);
-        match propose(client, app, &text).await { Ok(p) => proposal = Some(p), Err(e) => app.log(format!("[picker unavailable: {:#}]", e)) }
+        if app.picker_broken { } else { match propose(client, app, &text).await { Ok(p) => proposal = Some(p), Err(e) => { app.picker_broken = true; app.log(format!("[picker unavailable: {:#}. /pick on tries again]", e)) } } }
         app.busy = false;
+    }
+    // A confident guess makes those tools ready at once. Approvals stay as they are.
+    if let Some(p) = proposal.as_ref().filter(|p| p.score >= ROUTE_SURE && p.kind != "none") {
+        for group in kind_groups(&p.kind) { app.enabled.insert(group.to_string()); }
+        app.log(format!("[picker: {} tools ready ({:.0}%)]", p.kind, p.score * 100.0));
     }
     let mut added = None;
     if let Some((name, score)) = proposal.as_ref().and_then(|p| p.skill.clone()).filter(|s| s.1 >= SKILL_MIN) {
@@ -131,6 +154,8 @@ async fn run_labelled(client: &reqwest::Client, terminal: &mut Term, app: &mut A
     run_one(client, terminal, app, text).await;
     if let Some(name) = added { app.once.retain(|n| *n != name); }
     record_tools(app, runs, &message);
+    let wanted = groups_for_text(&message).iter().any(|g| *g != "read") || proposal.as_ref().is_some_and(|p| p.score >= ROUTE_SURE && (p.kind == "write" || p.kind == "shell"));
+    if let Some(line) = evidence(app, runs, wanted) { app.log(line); }
     record(app, "turn", json!({"text": kept(&message), "rules": groups_for_text(&message), "used": used_groups(app.messages.get(before..).unwrap_or_default()),
         "picker": proposal.as_ref().map(|p| kind_groups(&p.kind)), "picker_score": proposal.as_ref().map(|p| p.score), "status": app.status}));
 }
