@@ -1,0 +1,71 @@
+# Proves that three downloads are enough to build LocalPilot with no internet, and publishes the source pack.
+name: devkit
+on:
+  push:
+    branches: [devkit]
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUST: 1.100.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the two tools exactly as a user would
+        shell: bash
+        run: |
+          {
+          mkdir -p /c/kit && cd /c/kit
+          msi=rust-$RUST-x86_64-pc-windows-gnu.msi
+          curl -fsSLO https://static.rust-lang.org/dist/$msi
+          curl -fsSLO https://static.rust-lang.org/dist/$msi.sha256
+          sha256sum -c $msi.sha256
+          gh release download -R skeeto/w64devkit -p 'w64devkit-x64-*'
+          ls -l
+          } 2>&1 | tee -a "$GITHUB_WORKSPACE/ci.log"
+      - name: Pack the source with every library
+        shell: bash
+        run: |
+          {
+          rustup toolchain install $RUST --profile minimal
+          mkdir -p .cargo && cargo +$RUST vendor vendor > .cargo/config.toml
+          7z a -bd -xr'!.git' -xr'!target' -x'!ci.log' /c/kit/LocalPilot-source-offline.zip . > /dev/null
+          ls -l /c/kit
+          } 2>&1 | tee -a ci.log
+      - name: Build with no internet, using only the three downloads
+        shell: bash
+        run: |
+          {
+          cd /c/kit
+          MSYS2_ARG_CONV_EXCL='*' msiexec /i "C:\\kit\\rust-$RUST-x86_64-pc-windows-gnu.msi" /qn INSTALLDIR="C:\\kit\\rust"
+          7z x -bd -y -oC:/kit w64devkit-x64-*.exe > /dev/null
+          7z x -bd -y -oC:/kit/src LocalPilot-source-offline.zip > /dev/null
+          cd src
+          cargo=$(find /c/kit/rust -name cargo.exe | head -n 1)
+          test -n "$cargo"
+          # w64devkit has no libgcc_eh; Rust asks for it, libgcc already holds that code.
+          gcclib=$(dirname "$(/c/kit/w64devkit/bin/gcc -print-libgcc-file-name | tr '\\' '/')")
+          [ -f "$gcclib/libgcc_eh.a" ] || cp "$gcclib/libgcc.a" "$gcclib/libgcc_eh.a"
+          env PATH="$(dirname "$cargo"):/c/kit/w64devkit/bin:/c/Windows/System32" CARGO_HOME=C:/kit/cargo-home "$cargo" build --release --offline
+          ls -l target/release/localpilot.exe
+          } 2>&1 | tee -a "$GITHUB_WORKSPACE/ci.log"
+      - name: Add the source pack to the release
+        shell: bash
+        run: |
+          {
+          tag="v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
+          for i in $(seq 60); do gh release view "$tag" >/dev/null 2>&1 && break; sleep 30; done
+          (cd /c/kit && sha256sum w64devkit-x64-*.exe *.msi LocalPilot-source-offline.zip) > SHA256-devkit.txt
+          cat SHA256-devkit.txt
+          gh release upload "$tag" /c/kit/LocalPilot-source-offline.zip SHA256-devkit.txt --clobber
+          } 2>&1 | tee -a ci.log
+      - name: Keep the error log
+        if: failure()
+        shell: bash
+        run: |
+          tail -c 6000 ci.log > ../ci-log.txt
+          git checkout -qf --orphan ci-log && git rm -rqf . && cp ../ci-log.txt .
+          git add ci-log.txt && git -c user.name=ci -c user.email=ci@localhost commit -qm log && git push -qf origin ci-log
