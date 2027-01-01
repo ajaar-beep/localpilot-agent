@@ -1,0 +1,17 @@
+168M	wheels
+route 400 examples
+risk 448 examples
+epoch 1/4: loss 0.724
+epoch 2/4: loss 0.169
+epoch 3/4: loss 0.052
+epoch 4/4: loss 0.027
+saved to tuned
+Writing:   0%|          | 0.00/24.6M [00:00<?, ?byte/s]Writing:  54%|#####3    | 13.2M/24.6M [00:00<00:00, 60.5Mbyte/s]Writing:  79%|#######8  | 19.4M/24.6M [00:00<00:00, 55.2Mbyte/s]Writing: 100%|##########| 24.6M/24.6M [00:00<00:00, 55.6Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to tuned.gguf
+route: 1 usable lines, 0 skipped as repeats or test sentences, unreadable lines: []
+route: now 33/40 right, with your file 33/40 right
+route: ACCEPTED. LocalPilot uses it from the next start.
+risk: 1 usable lines, 0 skipped as repeats or test sentences, unreadable lines: []
+risk: now 22/30 right, with your file 22/30 right
+risk: dangerous commands called safe: now 1, with your file 1
+risk: ACCEPTED. LocalPilot uses it from the next start.
