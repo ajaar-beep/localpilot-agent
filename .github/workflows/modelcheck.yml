@@ -1,0 +1,51 @@
+name: modelcheck
+on:
+  push:
+    branches: [modelcheck]
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd modelcheck
+          mkdir kit && curl -sfL https://github.com/${{ github.repository }}/releases/download/v0.16.1/LocalPilot-linux-x64.tar.gz | tar xz -C kit
+          python3 eval_models.py 2>&1 | tee ../log.txt
+      - if: always()
+        run: |
+          cp log.txt /tmp/l && git checkout -qf --orphan x && git rm -rqf . && cp /tmp/l log.txt && git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log && git push -qf origin x:ci-log
+  windows-finetune:
+    runs-on: windows-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - shell: bash
+        run: |
+          {
+          set -e
+          cd modelcheck
+          python -m pip download -q -d wheels torch==2.16.0 transformers==4.57.6 gguf sentencepiece protobuf
+          python -m venv v && v/Scripts/python -m pip install -q --no-index --find-links wheels torch==2.16.0 transformers==4.57.6 gguf sentencepiece protobuf
+          du -sh wheels
+          mkdir -p base/1_Pooling
+          for f in config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json vocab.txt modules.json sentence_bert_config.json config_sentence_transformers.json 1_Pooling/config.json; do
+            curl -sfL -o base/$f https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/$f; done
+          curl -sfL -o llama.zip https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13865.zip && 7z x -bd -y llama.zip > /dev/null
+          HF_HUB_OFFLINE=1 v/Scripts/python finetune_picker.py --base base --source ..
+          HF_HUB_OFFLINE=1 v/Scripts/python llama.cpp-b13865/convert_hf_to_gguf.py tuned --outfile tuned.gguf --outtype q8_0 2>&1 | tail -2
+          mkdir app && curl -sfL -o app.zip https://github.com/${{ github.repository }}/releases/download/v0.16.1/LocalPilot-windows-x64.zip && 7z x -bd -y -oapp app.zip > /dev/null
+          cd app && rm models/picker/*.gguf && cp ../tuned.gguf models/picker/tuned-picker.gguf && mkdir -p localpilot-data/train
+          echo '{"text":"zzq unique line about nothing","label":"none"}' > localpilot-data/train/route.jsonl
+          echo '{"command":"zzq-unique-command","label":"ask"}' > localpilot-data/train/risk.jsonl
+          ./localpilot.exe --train
+          } 2>&1 | tee log.txt
+          exit ${PIPESTATUS[0]}
+      - if: always()
+        shell: bash
+        run: |
+          tail -c 5000 log.txt > ../l && git checkout -qf --orphan x && git rm -rqf . && cp ../l log.txt && git add log.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm log && git push -qf origin x:ci-log-win
