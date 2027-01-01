@@ -10,16 +10,12 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: sh scripts/get-benchmarks.sh benchmarks
         shell: bash
-      - run: cargo test --release 2>&1 | tee -a ci.log
-        shell: bash
-      - run: cargo build --release 2>&1 | tee -a ci.log
-        shell: bash
+      - run: cargo test --release
+      - run: cargo build --release
       - run: |
           mkdir dist
           cp target/release/localpilot.exe, localpilot.toml, README.md, LICENSE dist
@@ -29,21 +25,14 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: sh scripts/offline-kit.sh dist '*bin-win-cpu-x64.zip' 2>&1 | tee -a ci.log
+        run: sh scripts/offline-kit.sh dist '*bin-win-cpu-x64.zip'
       - name: Self-test the packaged folder with the real models
         shell: bash
-        run: (cd dist && ./localpilot.exe --selftest && rm -rf localpilot-data) 2>&1 | tee -a ci.log
+        run: cd dist && ./localpilot.exe --selftest && rm -rf localpilot-data
       - uses: actions/upload-artifact@v4
         with:
           name: LocalPilot-windows-x64
           path: dist
-      - name: Keep the error log
-        if: failure()
-        shell: bash
-        run: |
-          tail -c 6000 ci.log > ../ci-log.txt
-          git checkout -q --orphan ci-log && git rm -rqf . && cp ../ci-log.txt .
-          git add ci-log.txt && git -c user.name=ci -c user.email=ci@localhost commit -qm log && git push -qf origin ci-log
   linux:
     runs-on: ubuntu-latest
     steps:
